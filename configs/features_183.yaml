@@ -1,0 +1,28 @@
+feature_set_name: toddler_accel_183_v1
+sampling_hz: 50
+context_seconds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+window_overlap_fraction: 0.5
+input_axes: [X, Y, Z]
+input_units: g
+legacy_features: 124
+added_features: 59
+total_features: 183
+legacy_fft_bins:
+  count: 10
+  range_hz: [0, 25]
+  width_hz: 2.5
+  aggregation: summed single-sided FFT amplitude
+orientation_names:
+  pitch_legacy_alias: Inclination_X
+  yaw_legacy_alias: Inclination_Y
+  roll_legacy_alias: Inclination_Z
+  caution: accelerometer-only inclination is not yaw/heading
+enmo_gravity_reference_g: 1.0
+hfen_highpass_hz: 0.2
+hfen_filter_order: 4
+wavelet: db4
+wavelet_level: 3
+wavelet_short_window_padding: reflect to 56 samples
+autocorrelation_peak_frequency_range_hz: [0.25, 10]
+finite_value_policy: mathematically undefined constant-signal summaries map to 0
+multicollinearity_policy: diagnosed here; pruning must be learned within each future training fold

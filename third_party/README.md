@@ -1,0 +1,49 @@
+# Upstream code (not included)
+
+The models build on code and pretrained weights published by other groups. They
+are not redistributed here; clone each into this folder at the commit used in
+the paper and follow its own licence.
+
+| Needed for | Repository | Commit | Place at |
+|---|---|---|---|
+| HARNet5 (training and inference) | [OxWearables/ssl-wearables](https://github.com/OxWearables/ssl-wearables) | `150550ea5d41800229c95e36f88f5bf0d2e7cf04` | `third_party/ssl-wearables` |
+| Annotated block files (script 11) | [mariusbock/tal_for_har](https://github.com/mariusbock/tal_for_har) | `c0a14d2bbd950194ca698f12f3b86f374261b518` | `11_tal_repository_adapter_audit/third_party/tal_for_har` |
+| MonoSelfPAB (script 63) | [ntnu-ai-lab/SelfPAB](https://github.com/ntnu-ai-lab/SelfPAB) | see below | `36_monoselfpab_compatibility_audit/upstream/SelfPAB` |
+
+MS-TCN++ ([sj-li/MS-TCN2](https://github.com/sj-li/MS-TCN2), commit
+`f423a9e65f4ccb1cd7322eb9f94946a19e787993`) is re-implemented in
+`src/toddler_ar/deep_models.py` and does not need to be cloned.
+
+## HARNet5
+
+```bash
+git clone https://github.com/OxWearables/ssl-wearables third_party/ssl-wearables
+git -C third_party/ssl-wearables checkout 150550ea5d41800229c95e36f88f5bf0d2e7cf04
+```
+
+The pretrained checkpoint `model_check_point/mtl_5_best.mdl` is part of that
+repository. Training scripts check its SHA-256
+(`74ffaefbafb467b7253d121ef71fe734ee03bc802ba33c33a6aa1aef7f91de5e`).
+Inference with the released fine-tuned weights only needs the architecture file
+`sslearning/models/accNet.py` from the same checkout.
+
+ssl-wearables is distributed under the University of Oxford Academic Use
+Licence (non-commercial research use). Copyright © 2022, University of Oxford.
+
+## TAL for HAR
+
+`scripts/11_prepare_tal_adapter.py` reads the `wear_loso.yaml` baseline
+configurations of this repository to write the annotated-block files that the
+leave-one-subject-out experiments use to define contiguous recording blocks.
+
+## SelfPAB
+
+Script 63 expects the SelfPAB repository and the released MonoSelfPAB
+checkpoint and HUNT4 normalization parameters at
+
+```
+36_monoselfpab_compatibility_audit/upstream/SelfPAB/params/MonoSelfPAB_upstream/upstream_model.ckpt
+36_monoselfpab_compatibility_audit/upstream/SelfPAB/params/norm_params/HUNT4_B/normalization_params_STFT_feats78_seqlen599/{mean,std}.csv
+```
+
+Obtain them as described in the SelfPAB README.

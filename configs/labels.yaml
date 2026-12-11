@@ -1,0 +1,32 @@
+class_names:
+  0: Carried
+  1: Sedentary
+  2: Postural_Nonlocomotion
+  3: Non_Walking_Movement
+  4: Walk_Run
+
+fine_labels:
+  0: {name: carried by adult, class_id: 0, transient: false}
+  1: {name: climb down, class_id: 3, transient: false}
+  2: {name: climb up, class_id: 3, transient: false}
+  3: {name: crawl, class_id: 3, transient: false}
+  4: {name: falling, class_id: null, transient: false, excluded: true}
+  5: {name: held by adult, class_id: 1, transient: false}
+  6: {name: jumping, class_id: 3, transient: false}
+  7: {name: kneeling, class_id: 2, transient: false}
+  8: {name: lie down, class_id: 1, transient: false}
+  9: {name: picked up, class_id: 0, transient: true}
+  10: {name: pushed on toy, class_id: 0, transient: false}
+  11: {name: ride a ride-on toy, class_id: 3, transient: false}
+  12: {name: roll around, class_id: 3, transient: false}
+  13: {name: run, class_id: 4, transient: false}
+  14: {name: set down, class_id: 0, transient: true}
+  15: {name: sit down (stand to sit), class_id: 3, transient: true}
+  16: {name: sitting, class_id: 1, transient: false}
+  17: {name: slide down a surface, class_id: 3, transient: true}
+  18: {name: slide down slide, class_id: 3, transient: true}
+  19: {name: squatting, class_id: 2, transient: false}
+  20: {name: stand up (sit to stand), class_id: 3, transient: true}
+  21: {name: standing, class_id: 2, transient: false}
+  22: {name: supported walking, class_id: 4, transient: false}
+  23: {name: walk, class_id: 4, transient: false}

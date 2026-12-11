@@ -1,0 +1,16 @@
+# Python 3.10 or newer.
+# The deep models in the paper were trained with PyTorch 2.6.0 and CUDA 11.8. For a GPU build,
+# install PyTorch first by following https://pytorch.org/get-started/previous-versions/ .
+torch==2.6.0
+numpy>=1.26,<2.4      # numpy 2.4 removed np.trapz, which the feature code uses
+scipy>=1.11
+pandas>=2.0,<3
+scikit-learn>=1.3
+h5py>=3.9
+PyYAML>=6.0
+pyarrow>=14
+PyWavelets>=1.4
+lightgbm>=4.0
+xgboost>=2.0
+matplotlib>=3.7       # only for the diagnostic plots of scripts/11_prepare_tal_adapter.py
+pytest>=7.0

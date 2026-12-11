@@ -1,0 +1,94 @@
+experiment_id: 10
+experiment_name: canonical_dense_acausal_mstcnpp_behavior
+output_directory: mstcnpp_behavior
+
+data:
+  timeline_h5: 02_timeline_50hz/toddler_continuous_50hz.h5
+  outer_folds_csv: 03_subject_splits/outer_folds.csv
+  inner_folds_csv: 03_subject_splits/inner_folds.csv
+  sampling_hz: 50
+  chunk_samples: 1024
+  chunk_seconds: 20.48
+  chunk_overlap_samples: 512
+  training_overlap_fraction: 0.5
+  inference_emission_samples: 512
+  common_prediction_grid_seconds: 0.5
+  common_edge_support_seconds: 7.5
+  inner_validation_fold: 0
+
+model:
+  name: MS-TCN++
+  role: canonical_dense_acausal_temporal_segmentation
+  input_channels: 3
+  classes: 5
+  channels: 64
+  prediction_layers: 6
+  refinement_layers: 5
+  refinement_stages: 3
+  kernel_size: 3
+  dropout: 0.5
+
+parameter_rationale:
+  pooled_toddler_bout_percentile: 0.75
+  pooled_toddler_bout_seconds: 8.22
+  temporal_radius_samples: 205
+  temporal_radius_seconds_each_direction: 4.10
+  receptive_field_samples: 411
+  receptive_field_seconds: 8.22
+  acausal_context: symmetric_past_and_future
+  architecture_source: Li_et_al_MSTCNPP_TPAMI_2020_scaled_to_observed_bouts
+
+training:
+  seed: 20260813
+  outer_folds: 5
+  batch_size: 16
+  inference_batch_size: 16
+  optimizer: AdamW
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  warmup_epochs: 5
+  warmup_start_fraction: 0.1
+  scheduler: ReduceLROnPlateau
+  scheduler_mode: max
+  scheduler_patience: 10
+  scheduler_factor: 0.5
+  minimum_learning_rate: 1.0e-6
+  early_stopping_patience: 35
+  meaningful_macro_f1_delta: 0.001
+  maximum_epochs: 300
+  gradient_clip_norm: 5.0
+  automatic_mixed_precision: true
+  amp_dtype: bfloat16
+  class_weighting: square_root_inverse_frequency
+  class_weight_maximum: 2.0
+  classification_loss: weighted_cross_entropy_all_stages_context_valid_center
+  temporal_smoothing_weight: 0.15
+  temporal_smoothing_clip: 16.0
+  supervision_margin_samples: 256
+  label_smoothing: 0.0
+
+compute:
+  environment: torch2
+  device: cuda
+  cpu_threads: all
+  dataloader_workers: 4
+  prefetch_factor: 2
+  persistent_workers: true
+  pin_memory: true
+  deterministic_algorithms: best_effort
+  cudnn_benchmark: false
+
+evaluation:
+  primary_metric: participant_macro_f1_present_classes_on_common_grid
+  checkpoint_output: final_refinement_stage
+  native_sampling_hz: 50
+  common_grid_seconds: 0.5
+  segmental_f1_iou: [0.10, 0.25, 0.50]
+  participant_bootstrap_replicates: 10000
+  test_use: once_after_checkpoint_lock_per_outer_fold
+  raw_predictions_no_postprocessing: true
+  endpoint_policy: replicate_padding_only_at_true_recording_endpoints
+  interior_policy: emit_only_512_sample_context_valid_chunk_centers
+  purity_reference_seconds: 3
+  purity_diagnostic_only: true
+  purity_strata: ["100%", "90-<100%", "75-<90%", "50-<75%", "<50%"]

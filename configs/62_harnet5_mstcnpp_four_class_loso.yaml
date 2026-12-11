@@ -1,0 +1,78 @@
+experiment_id: 62
+experiment_name: harnet5_mstcnpp_four_class_loso
+output_directory: 62_harnet5_mstcnpp_four_class_loso
+
+# Four-class LOSO HARNet5 + MS-TCN++. MS-TCN++ architecture, optimisation and refit policy are copied
+# unchanged from Experiment 56 (configs/harnet5_mstcnpp_corrected_selection.yaml); only the class count
+# (5 -> 4) and the outer protocol (LOSO, Experiment-61 feature caches) change.
+
+data:
+  harnet5_loso_root: 61_harnet5_four_class_loso
+  timeline_h5: 57_four_group_onefold/data/toddler_continuous_50hz_four_group.h5
+  outer_folds_csv: 03_subject_splits/outer_folds.csv
+  feature_dimension: 512
+  feature_stride_samples: 25
+
+selection:
+  # Must match Experiment 61 (the selection-encoder feature caches exist per Experiment-61 selection key).
+  scheme: shared
+
+upstream:
+  repository: sj-li/MS-TCN2
+  commit: f423a9e65f4ccb1cd7322eb9f94946a19e787993
+  implementation: faithful_modern_pytorch_port
+  model_internals_modified: false
+
+model:
+  name: MS-TCN++
+  role: shared_harnet5_dense_acausal_temporal_segmentation
+  input_channels: 512
+  classes: 4
+  class_names: [CARRIED, SED, LPA, MVPA]
+  channels: 64
+  prediction_layers: 4
+  refinement_layers: 3
+  refinement_stages: 3
+  kernel_size: 3
+  dropout: 0.5
+
+parameter_rationale:
+  temporal_radius_tokens: 45
+  receptive_field_tokens: 91
+
+training:
+  seed: 20260830
+  physical_batch_size: 1
+  gradient_accumulation_blocks: 4
+  optimizer: Adam
+  learning_rate: 0.0005
+  weight_decay: 0.0
+  warmup_epochs: 5
+  warmup_start_fraction: 0.1
+  scheduler: ReduceLROnPlateau
+  scheduler_mode: max
+  scheduler_patience: 10
+  scheduler_factor: 0.5
+  minimum_learning_rate: 0.000001
+  early_stopping_patience: 35
+  meaningful_macro_f1_delta: 0.001
+  maximum_epochs: 300
+  gradient_clip_norm: 5.0
+  automatic_mixed_precision: true
+  amp_dtype: bfloat16
+  class_weighting: square_root_inverse_frequency
+  class_weight_maximum: 2.0
+  classification_loss: token_weighted_cross_entropy_all_stages
+  temporal_smoothing_weight: 0.15
+  temporal_smoothing_clip: 16.0
+  label_smoothing: 0.0
+  refit_policy: restart_and_replay_locked_epoch_and_lr_trajectory_on_all_47_development_children
+
+compute:
+  environment: tf-torch2
+  device: cuda
+  feature_loading_workers: 8
+
+evaluation:
+  raw_predictions_no_postprocessing: true
+  grid: identical_to_experiment_61_held_out_child_predictions

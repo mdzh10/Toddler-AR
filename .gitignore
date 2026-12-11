@@ -1,48 +1,43 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
-*.py[codz]
-*$py.class
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Sphinx documentation
-docs/_build/
-
-# PyBuilder
-.pybuilder/
-target/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IPython
-profile_default/
-ipython_config.py
-
-
-# Environments
-.env
-.envrc
-.venv
-env/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
 venv/
-ENV/
-env.bak/
-venv.bak/
 
-checkpoints/
-catboost_info/
-figures/
-input_bins/
-**logs**
-lime_explanations/
-NAF/
-*.m
-*.mlx
-*.jpg
-*.png
+# Study data and anything derived from it: never commit
+*.h5
+*.hdf5
+*.npz
+*.npy
+*.parquet
 *.csv
-*.mat
+!tests/**/*.csv
+toddler_har_data_v4.h5
+Growth-Data.csv
 
+# Experiment output folders written by the scripts (00_..., 61_..., etc.)
+/[0-9][0-9]_*/
+/[0-9][0-9][a-z]_*/
+
+# Model weights: distributed as a release asset, not in git
+*.pt
+*.pth
+*.ckpt
+*.mdl
+/weights/*
+!/weights/README.md
+
+# Upstream repositories cloned by the user
+/third_party/*
+!/third_party/README.md
+
+# Inference outputs
+/results/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

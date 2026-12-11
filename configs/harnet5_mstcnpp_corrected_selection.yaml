@@ -1,0 +1,103 @@
+experiment_id: 56
+experiment_name: harnet5_mstcnpp_corrected_selection
+output_directory: 56_harnet5_mstcnpp_corrected_selection
+
+data:
+  selection_root: 26_harnet5_final_tridet_parent_fivefold
+  selection_label_field: annotations_unshifted
+  final_cache_root: 25_harnet5_final_outer_refit_cache/feature_cache_v2_global_grid
+  final_reference_oof: 25_harnet5_final_outer_refit_cache/harnet5_final_oof_predictions_harnet5_final_v2_global_grid.csv
+  outer_folds_csv: 03_subject_splits/outer_folds.csv
+  inner_folds_csv: 03_subject_splits/inner_folds.csv
+  inner_validation_fold: 0
+  feature_dimension: 512
+  feature_grid_seconds: 0.5
+  sampling_hz: 50
+  feature_stride_samples: 25
+  selection_manifest_sha256:
+    - 9257cac87803c120f44c77e6c37c38298c5da5a7994a7389f6eb522f6fb22047
+    - 41584370b06a49a0006c8283bcec78883735ae47f141428ca60d5bf2eab06ab2
+    - 52042b08f5aa425a1707cf3c3cbe5b4c41067ed54bafb1ea37f4fe7c6022327a
+    - eccf79d52c612c79054f12af6d117fafa5a923e06a18fd9ad90a784ff741eba3
+    - 9c2cba408f91709715299d664302c53b605bde360f7b9e25cdbf9f0a33b10cef
+  final_manifest_sha256: a328abc9c797cce457dbe3cbdb1595c687fc8928f39279cb3b1d0c4936b417e0
+  final_content_index_sha256: b95828de38804de6e8ad4051124cce8866c45f6833546d9f376d4de10a29131d
+
+upstream:
+  repository: sj-li/MS-TCN2
+  commit: f423a9e65f4ccb1cd7322eb9f94946a19e787993
+  implementation: faithful_modern_pytorch_port
+  model_internals_modified: false
+
+model:
+  name: MS-TCN++
+  role: shared_harnet5_dense_acausal_temporal_segmentation
+  input_channels: 512
+  classes: 5
+  channels: 64
+  prediction_layers: 4
+  refinement_layers: 3
+  refinement_stages: 3
+  kernel_size: 3
+  dropout: 0.5
+
+parameter_rationale:
+  pooled_parent_bout_p95_seconds: 24.518
+  maximum_class_specific_p90_seconds: 37.38
+  temporal_radius_tokens: 45
+  temporal_radius_seconds_each_direction: 22.5
+  receptive_field_tokens: 91
+  receptive_field_seconds: 45.5
+  effective_raw_support_seconds: 50.0
+
+training:
+  seed: 20260830
+  outer_folds: 5
+  physical_batch_size: 1
+  gradient_accumulation_blocks: 4
+  optimizer: Adam
+  learning_rate: 0.0005
+  weight_decay: 0.0
+  warmup_epochs: 5
+  warmup_start_fraction: 0.1
+  scheduler: ReduceLROnPlateau
+  scheduler_mode: max
+  scheduler_patience: 10
+  scheduler_factor: 0.5
+  minimum_learning_rate: 0.000001
+  early_stopping_patience: 35
+  meaningful_macro_f1_delta: 0.001
+  maximum_epochs: 300
+  gradient_clip_norm: 5.0
+  automatic_mixed_precision: true
+  amp_dtype: bfloat16
+  class_weighting: square_root_inverse_frequency
+  class_weight_maximum: 2.0
+  classification_loss: token_weighted_cross_entropy_all_stages
+  temporal_smoothing_weight: 0.15
+  temporal_smoothing_clip: 16.0
+  label_smoothing: 0.0
+  refit_policy: restart_and_replay_locked_epoch_and_lr_trajectory_on_all_outer_development_subjects
+
+compute:
+  environment: torch2
+  device: cuda
+  cpu_threads: all
+  feature_loading_workers: 4
+  deterministic_algorithms: best_effort
+  cudnn_benchmark: false
+
+evaluation:
+  target: parent_five_class
+  primary_metric: participant_macro_f1_present_classes_on_exact_common_grid
+  final_stage_only: true
+  common_grid_seconds: 0.5
+  segmental_f1_iou: [0.10, 0.25, 0.50]
+  participant_bootstrap_replicates: 10000
+  test_use: declared_protocol_correction_after_original_test_results_seen
+  raw_predictions_no_postprocessing: true
+  endpoint_policy: official_symmetric_zero_padding_at_true_block_endpoints
+  sequence_policy: complete_valid_annotation_blocks_no_cropping_no_joining
+  purity_reference_seconds: 3
+  purity_diagnostic_only: true
+  purity_strata: ["100%", "90-<100%", "75-<90%", "50-<75%", "<50%"]

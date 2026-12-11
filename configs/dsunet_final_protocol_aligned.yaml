@@ -1,0 +1,104 @@
+experiment_id: 29
+experiment_name: dsunet_final_protocol_aligned
+output_directory: 29_dsunet_final_protocol_aligned
+
+data:
+  timeline_h5: 02_timeline_50hz/toddler_continuous_50hz.h5
+  outer_folds_csv: 03_subject_splits/outer_folds.csv
+  inner_folds_csv: 03_subject_splits/inner_folds.csv
+  final_annotation_root: 25_harnet5_final_outer_refit_cache/feature_cache_v2_global_grid
+  final_reference_oof: 25_harnet5_final_outer_refit_cache/harnet5_final_oof_predictions_harnet5_final_v2_global_grid.csv
+  sampling_hz: 50
+  chunk_samples: 512
+  chunk_seconds: 10.24
+  chunk_overlap_samples: 256
+  training_overlap_fraction: 0.5
+  inference_emission_samples: 256
+  common_prediction_grid_seconds: 0.5
+  common_edge_support_seconds: 2.5
+  inner_validation_fold: 0
+
+model:
+  name: DSU-Net
+  role: canonical_dense_acausal_behavior_segmentation
+  reference: "Lee YK, Son CS, Kang WS. Applied Sciences. 2025;15:9134. doi:10.3390/app15169134"
+  implementation: paper_faithful_pytorch_reimplementation
+  input_channels: 3
+  classes: 5
+  base_channels: 32
+  depth: 4
+  stem_kernel_size: 5
+  transpose_kernel_size: 3
+
+parameter_rationale:
+  receptive_field_samples: 234
+  receptive_field_seconds: 4.68
+  temporal_radius_samples: 117
+  temporal_radius_seconds_each_direction: 2.34
+  chunk_selection: power_of_two_multiple_of_16_with_context_valid_center
+  acausal_context: symmetric_past_and_future
+  architecture_source: Lee_et_al_depthwise_separable_unet_HAR_2025
+
+training:
+  seed: 20260827
+  outer_folds: 5
+  batch_size: 32
+  inference_batch_size: 64
+  optimizer: Adam
+  learning_rate: 0.001
+  weight_decay: 0.0
+  warmup_epochs: 5
+  warmup_start_fraction: 0.1
+  scheduler: ReduceLROnPlateau
+  scheduler_mode: max
+  scheduler_patience: 10
+  scheduler_factor: 0.5
+  minimum_learning_rate: 1.0e-6
+  early_stopping_patience: 35
+  meaningful_macro_f1_delta: 0.001
+  maximum_epochs: 300
+  gradient_clip_norm: 1.0
+  automatic_mixed_precision: true
+  amp_dtype: bfloat16
+  class_weighting: square_root_inverse_frequency
+  class_weight_maximum: 2.0
+  classification_loss: weighted_cross_entropy_context_valid_center
+  supervision_margin_samples: 128
+  label_smoothing: 0.0
+  temporal_smoothing_weight: 0.0
+  temporal_smoothing_clip: 0.0
+  refit_policy: restart_and_replay_locked_epoch_and_lr_trajectory_on_all_outer_development_subjects
+
+compute:
+  environment: torch2
+  device: cuda
+  cpu_threads: all
+  dataloader_workers: 4
+  prefetch_factor: 2
+  persistent_workers: true
+  pin_memory: true
+  deterministic_algorithms: best_effort
+  cudnn_benchmark: false
+
+evaluation:
+  target: parent_five_class
+  primary_metric: participant_macro_f1_present_classes_on_common_grid
+  native_sampling_hz: 50
+  common_grid_seconds: 0.5
+  segmental_f1_iou: [0.10, 0.25, 0.50]
+  participant_bootstrap_replicates: 10000
+  test_use: once_after_final_refit_checkpoint_per_outer_fold
+  raw_predictions_no_postprocessing: true
+  endpoint_policy: replicate_padding_only_at_true_recording_endpoints
+  interior_policy: emit_only_256_sample_context_valid_chunk_centers
+  purity_reference_seconds: 3
+  purity_diagnostic_only: true
+  purity_strata: ["100%", "90-<100%", "75-<90%", "50-<75%", "<50%"]
+  excluded_components:
+    - transient_head
+    - attention
+    - magnitude_channel
+    - augmentation
+    - dropout
+    - temporal_smoothing_loss
+    - heuristic_postprocessing

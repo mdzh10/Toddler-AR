@@ -1,0 +1,100 @@
+experiment_id: 68
+experiment_name: harnet5_scratch_four_class_loso
+output_directory: 68_harnet5_scratch_four_class_loso
+data:
+  timeline_h5: 57_four_group_onefold/data/toddler_continuous_50hz_four_group.h5
+  outer_folds_csv: 03_subject_splits/outer_folds.csv
+  inner_folds_csv: 03_subject_splits/inner_folds.csv
+  block_annotation_glob: 11_tal_repository_adapter_audit/full_cache/annotations/outer_fold_*_sealed_test.json
+  source_sampling_hz: 50
+  model_sampling_hz: 50
+  context_seconds: 5
+  training_overlap_fraction: 0.5
+  prediction_grid_seconds: 0.5
+  common_edge_support_seconds: 7.5
+  clip_g: 3.0
+  resampling: identity_50hz
+selection:
+  scheme: shared
+upstream:
+  repository: OxWearables/ssl-wearables
+  paper: Yuan et al. npj Digital Medicine. 2024;7:91. doi:10.1038/s41746-024-01062-3
+  commit: 150550ea5d41800229c95e36f88f5bf0d2e7cf04
+  model: harnet5
+  root: third_party/ssl-wearables
+  architecture_source: sslearning/models/accNet.py
+  checkpoint: model_check_point/mtl_5_best.mdl
+  checkpoint_sha256: 74ffaefbafb467b7253d121ef71fe734ee03bc802ba33c33a6aa1aef7f91de5e
+  license: Academic use license; local LICENSE.md applies
+  pretraining_data: UK Biobank, >700000 person-days from >100000 participants
+model:
+  arms:
+  - scratch
+  input_channels: 3
+  classes: 4
+  class_names:
+  - CARRIED
+  - SED
+  - LPA
+  - MVPA
+  embedding_dimension: 512
+  adaptive_temporal_pool: true
+training:
+  seed: 20260812
+  batch_size: 128
+  embedding_batch_size: 256
+  optimizer: AdamW
+  encoder_learning_rate: 0.0001
+  classifier_learning_rate: 0.001
+  weight_decay: 0.0003
+  warmup_epochs: 5
+  warmup_start_fraction: 0.1
+  scheduler: ReduceLROnPlateau
+  scheduler_mode: max
+  scheduler_patience: 10
+  scheduler_factor: 0.5
+  minimum_learning_rate: 1.0e-06
+  early_stopping_patience: 35
+  meaningful_macro_f1_delta: 0.001
+  maximum_epochs: 300
+  gradient_clip_norm: 1.0
+  automatic_mixed_precision: true
+  class_weight_minimum: 0.25
+  class_weight_maximum: 4.0
+  loss: weighted_cross_entropy
+  label_smoothing: 0.0
+  refit_schedule: replay_selection_learning_rates_for_locked_epoch_count
+  early_stopping_during_refit: false
+compute:
+  environment: tf-torch2
+  device: cuda
+  cpu_threads: all
+  dataloader_workers: 4
+  prefetch_factor: 2
+  persistent_workers: true
+  pin_memory: true
+  deterministic_algorithms: best_effort
+  cudnn_benchmark: false
+evaluation:
+  primary_metric: participant_macro_f1_present_classes
+  participant_bootstrap_replicates: 10000
+  paired_participant_bootstrap_replicates: 10000
+  purity_reference_seconds: 3
+  purity_strata:
+  - 100%
+  - 90-<100%
+  - 75-<90%
+  - 50-<75%
+  - <50%
+  raw_predictions_no_postprocessing: true
+  test_policy: load_held_out_child_only_after_final_refit_checkpoint
+cache:
+  feature_dtype: float16
+  save_selection_features: false
+  save_final_development_features: false
+ablation:
+  reference: 61_harnet5_four_class_loso
+  learning_difference: encoder initialization only
+  selection: same rules and splits, independently selected epochs/LR trajectory
+  retain_all_final_weights: true
+  comparison: 69_harnet5_pretraining_loso_comparison

@@ -1,0 +1,11 @@
+project_root: .
+h5_path: toddler_har_data_v4.h5
+demographics_path: Growth-Data.csv
+h5_wave: W1
+source_sampling_hz: 100
+target_sampling_hz: 50
+prediction_resolution_seconds: 0.5
+context_seconds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+window_overlap_fraction: 0.5
+unknown_label: -1
+audit_output_dir: 01_data_audit

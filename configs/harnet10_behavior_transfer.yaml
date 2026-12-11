@@ -1,0 +1,81 @@
+experiment_id: 9
+experiment_name: harnet10_behavior_transfer
+output_directory: 09_harnet10_behavior_transfer
+
+data:
+  timeline_h5: 02_timeline_50hz/toddler_continuous_50hz.h5
+  outer_folds_csv: 03_subject_splits/outer_folds.csv
+  inner_folds_csv: 03_subject_splits/inner_folds.csv
+  source_sampling_hz: 50
+  model_sampling_hz: 30
+  context_seconds: 10
+  training_overlap_fraction: 0.5
+  prediction_grid_seconds: 0.5
+  common_edge_support_seconds: 7.5
+  clip_g: 3.0
+  resampling: scipy_signal_resample_poly_antialias
+  inner_validation_fold: 0
+
+upstream:
+  repository: OxWearables/ssl-wearables
+  paper: "Yuan et al. npj Digital Medicine. 2024;7:91. doi:10.1038/s41746-024-01062-3"
+  commit: 150550ea5d41800229c95e36f88f5bf0d2e7cf04
+  model: harnet10
+  root: third_party/ssl-wearables
+  architecture_source: sslearning/models/accNet.py
+  checkpoint: model_check_point/mtl_best.mdl
+  checkpoint_sha256: c64f9135d99e2dcdfc9ae7cc0672f2bcc438df9ceb8215665882f92cddd162a6
+  license: Academic use license; local LICENSE.md applies
+  pretraining_data: UK Biobank, >700000 person-days from >100000 participants
+
+model:
+  arms: [scratch, pretrained_frozen, pretrained_finetune]
+  input_channels: 3
+  classes: 5
+
+training:
+  seed: 20260812
+  outer_folds: 5
+  batch_size: 128
+  optimizer: AdamW
+  encoder_learning_rate: 0.0001
+  classifier_learning_rate: 0.001
+  weight_decay: 0.0003
+  warmup_epochs: 5
+  warmup_start_fraction: 0.1
+  scheduler: ReduceLROnPlateau
+  scheduler_mode: max
+  scheduler_patience: 10
+  scheduler_factor: 0.5
+  minimum_learning_rate: 1.0e-6
+  early_stopping_patience: 35
+  meaningful_macro_f1_delta: 0.001
+  maximum_epochs: 300
+  gradient_clip_norm: 1.0
+  automatic_mixed_precision: true
+  class_weight_minimum: 0.25
+  class_weight_maximum: 4.0
+  loss: weighted_cross_entropy
+  label_smoothing: 0.0
+
+compute:
+  environment: torch2
+  device: cuda
+  cpu_threads: all
+  dataloader_workers: 4
+  prefetch_factor: 2
+  persistent_workers: true
+  pin_memory: true
+  deterministic_algorithms: best_effort
+  cudnn_benchmark: false
+
+evaluation:
+  primary_metric: participant_macro_f1_present_classes
+  primary_pretraining_contrast: pretrained_finetune_minus_scratch
+  secondary_contrasts: [pretrained_frozen_minus_scratch, pretrained_finetune_minus_pretrained_frozen]
+  paired_participant_bootstrap_replicates: 10000
+  participant_bootstrap_replicates: 10000
+  test_use: once_after_checkpoint_lock_per_outer_fold_and_arm
+  purity_diagnostic_only: true
+  purity_strata: ["100%", "90-<100%", "75-<90%", "50-<75%", "<50%"]
+  raw_predictions_no_postprocessing: true
