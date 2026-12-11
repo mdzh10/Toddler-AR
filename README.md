@@ -27,6 +27,12 @@ pretrained HARNet5 followed by MS-TCN++ (HARNet5 + MS-TCN++).
 All results reported in the paper, with links to the tables they come from, are in
 [`results/RESULTS.md`](results/RESULTS.md).
 
+> **Trained model weights will be released later.** The weights of the models trained in this
+> study (HARNet5 and HARNet5 + MS-TCN++, one model pair for each of the 48 leave-one-subject-out
+> folds) are not yet available in this repository. They will be published later as a GitHub
+> release asset. The analysis code, configurations and result tables do not depend on them;
+> only the inference script in `inference/` needs them.
+
 ## Contents
 
 ```
@@ -37,10 +43,11 @@ results/          aggregate result tables and RESULTS.md
 paper_tools/      scripts that draw manuscript figures
 tools/            helper tools (reference data, statistics from the supporting data,
                   results summary, export of trained weights)
-inference/        applies the trained models to new recordings
+inference/        applies the trained models to new recordings (needs the trained weights,
+                  to be released later)
 tests/            unit tests
 third_party/      where upstream repositories are placed (not included)
-weights/          where the trained weights are placed (not included)
+weights/          where the trained weights will be placed once released (not included)
 ```
 
 ## Pretrained models
@@ -53,9 +60,17 @@ accelerometry datasets. Their weights are published by their authors:
 | HARNet5 ([OxWearables/ssl-wearables](https://github.com/OxWearables/ssl-wearables); Yuan et al., 2024) | More than 700,000 person-days of wrist accelerometry from over 100,000 UK Biobank participants, multi-task self-supervised learning | [`model_check_point/mtl_5_best.mdl`](https://github.com/OxWearables/ssl-wearables/blob/150550ea5d41800229c95e36f88f5bf0d2e7cf04/model_check_point/mtl_5_best.mdl) at commit `150550e` (SHA-256 `74ffaefbafb467b7253d121ef71fe734ee03bc802ba33c33a6aa1aef7f91de5e`); also available with `torch.hub.load("OxWearables/ssl-wearables", "harnet5", class_num=5, pretrained=True)` | HARNet5, pretrained; HARNet5 + MS-TCN++ (scripts 61, 62, 89) |
 | MonoSelfPAB ([ntnu-ai-lab/SelfPAB](https://github.com/ntnu-ai-lab/SelfPAB); Logacjov and Bach, 2024) | Unlabeled accelerometer recordings from the HUNT4 study, self-supervised masked reconstruction | [`params/MonoSelfPAB_upstream/upstream_model.ckpt`](https://github.com/ntnu-ai-lab/SelfPAB/blob/main/params/MonoSelfPAB_upstream/upstream_model.ckpt) (Git LFS) | MonoSelfPAB (script 63) |
 
-HARNet5 from scratch and MS-TCN++ on raw acceleration use no pretrained weights. The models
-trained in this study will be distributed separately from the code, as a GitHub release asset
-(see [`weights/README.md`](weights/README.md)).
+If you use these pretrained weights, cite their original publications:
+
+* Yuan H, Chan S, Creagh AP, Tong C, Acquah A, Clifton DA, et al. Self-supervised learning for
+  human activity recognition using 700,000 person-days of wearable data. *npj Digit Med.*
+  2024;7:91.
+* Logacjov A, Bach K. Self-supervised learning with randomized cross-sensor masked
+  reconstruction for human activity recognition. *Eng Appl Artif Intell.* 2024;128:107478.
+
+HARNet5 from scratch and MS-TCN++ on raw acceleration use no pretrained weights. These
+pretrained weights are the starting point for training; the weights of the models trained in
+this study will be released later (see [`weights/README.md`](weights/README.md)).
 
 ## Checking the published results without the study data
 
@@ -282,7 +297,7 @@ same names.
   the primary summary instead of redrawing them; all other intervals are drawn by the script
   that reports them.
 - The error analyses (74, 80) were originally run together with exploratory models that are not
-  reported in the paper. For this release they were restricted to the paper's configurations;
+  reported in the paper. For the public code release they were restricted to the paper's configurations;
   because the bootstrap intervals share one random stream across models, the draws of the
   removed model that preceded scratch HARNet5 are replayed (`REPLAY_AFTER` in
   `src/toddler_ar/error_analysis4.py`), so every reported value is reproduced unchanged.
@@ -292,12 +307,14 @@ same names.
 
 ## Applying the trained models to a new recording
 
-Once the trained weights are released:
+The trained weights are not yet available; they will be released later as a GitHub release
+asset. This section describes how to use them once they are released. Until then, the steps
+above reproduce the models from the study data.
 
 ```bash
 git clone https://github.com/OxWearables/ssl-wearables third_party/ssl-wearables
 git -C third_party/ssl-wearables checkout 150550ea5d41800229c95e36f88f5bf0d2e7cf04
-# download and unzip the weights into weights/ (see weights/README.md), then:
+# after the release: download and unzip the weights into weights/ (see weights/README.md), then:
 python inference/predict.py --input my_recording.csv --sampling-rate 100 --output predictions/my_recording
 ```
 
@@ -326,13 +343,13 @@ checks of study outputs are skipped without the restricted data.
 
 ## Changes from the analysis code used for the paper
 
-Model code, training settings and evaluation are unchanged. For the public release:
+Model code, training settings and evaluation are unchanged. For the public code release:
 
 - upstream paths point to `third_party/`;
 - the participant ID used as the default example subject in `11_prepare_tal_adapter.py` was
   removed (`--subject` is now required);
 - `57_prepare_four_group_data.py` gained `--timeline-only` (its default run also rebuilds
-  annotation files for a development experiment that is not part of this release);
+  annotation files for a development experiment that is not part of this repository);
 - the error analyses 74 and 80 were restricted to the reported configurations, as described
   above, and 74 no longer selects example cases for an internal report;
 - the folders of the published reference values (`TODDLER_AR_REFERENCE`) and of the annotation
@@ -342,21 +359,9 @@ Model code, training settings and evaluation are unchanged. For the public relea
 ## Licence
 
 The code in this repository is released under the MIT Licence (see `LICENSE`). Upstream
-repositories keep their own licences. The trained HARNet5 weights, once released, are derived
-from the OxWearables ssl-wearables checkpoint and are distributed under the University of Oxford
-Academic Use Licence (non-commercial academic research).
-
-## Citation
-
-If you use this code or the trained models, please cite the paper (citation details will be
-added on publication) and the upstream models:
-
-* Yuan H, et al. Self-supervised learning for human activity recognition using 700,000
-  person-days of wearable data. *npj Digit Med.* 2024;7:91.
-* Li S, et al. MS-TCN++: Multi-stage temporal convolutional network for action segmentation.
-  *IEEE Trans Pattern Anal Mach Intell.* 2023;45:6647–6658.
-* Logacjov A, Bach K. Self-supervised learning with randomized cross-sensor masked
-  reconstruction for human activity recognition. *Eng Appl Artif Intell.* 2024;128:107478.
+repositories keep their own licences. The trained HARNet5 weights, to be released later, are derived
+from the OxWearables ssl-wearables checkpoint and will be distributed under the University of
+Oxford Academic Use Licence (non-commercial academic research).
 
 ## Funding
 
