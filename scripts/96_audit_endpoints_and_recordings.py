@@ -1,5 +1,6 @@
 """Resolve retained support endpoints and audit P02 against the full cohort."""
 from pathlib import Path
+import os
 import hashlib
 import json
 import sys
@@ -9,7 +10,7 @@ import pandas as pd
 from scipy.stats import percentileofscore
 
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'96_revision_closure'
-PAPER=ROOT.parent/'Plos One Submission'
+PAPER=Path(os.environ.get('TODDLER_AR_REFERENCE',ROOT.parent/'Plos One Submission'))
 
 def runs(mask):
     edges=np.flatnonzero(np.diff(np.r_[False,mask,False]));return list(zip(edges[::2],edges[1::2]))

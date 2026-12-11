@@ -1,5 +1,6 @@
 """Reviewer-requested duration, coverage and metric checks; no fitting or decoding."""
 from pathlib import Path
+import os
 import hashlib
 import json
 import sys
@@ -15,7 +16,7 @@ import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / '88_revision_validation'
-PAPER = ROOT.parent / 'Plos One Submission'
+PAPER = Path(os.environ.get('TODDLER_AR_REFERENCE', ROOT.parent / 'Plos One Submission'))
 NAMES = ['CARRIED', 'SED', 'LPA', 'MVPA']
 CENTRAL = ['HARNet5 pretrained', 'HARNet5+MS-TCN++', 'HARNet5 scratch']
 

@@ -8,6 +8,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+import os
 
 import numpy as np
 import pandas as pd
@@ -19,7 +20,7 @@ from toddler_ar.sequence_evaluation import run_length_segments, segment_f1_count
 
 RUN = ROOT / "140_retained_temporal_evaluation"
 OUT = RUN / "analysis"
-PAPER = ROOT.parent / "Plos One Submission"
+PAPER = Path(os.environ.get("TODDLER_AR_REFERENCE", ROOT.parent / "Plos One Submission"))
 PRIMARY = ["LightGBM", "RandomForest", "XGBoost", "HARNet5 pretrained", "HARNet5 scratch", "HARNet5+MS-TCN++", "MonoSelfPAB"]
 NAMES = ["CARRIED", "SED", "LPA", "MVPA"]
 MEAN = "HARNet5 probability mean"

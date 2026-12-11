@@ -38,6 +38,7 @@ Growth-Data.csv
 
 # Inference outputs
 /predictions/
+/reference/
 
 # OS / editors
 .DS_Store

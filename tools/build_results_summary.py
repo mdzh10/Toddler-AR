@@ -53,10 +53,16 @@ def section_data() -> str:
     d = read("58_four_class_descriptives/four_class_summary.csv").set_index("class").loc[GROUPS]
     rows = [[g, int(r.children_present), f"{r.minutes:.1f} ({r.pct:.1f})", int(r.bouts),
              f"{r.median_bout_s:.2f}", f"{r.pct_bouts_lt5s:.1f}"] for g, r in d.iterrows()]
+    c = read("supporting_data_statistics/evaluation_coverage.csv").iloc[0]
     return "\n\n".join([
-        "## 1. Annotated activity",
+        "## 1. Annotated activity and evaluation coverage",
         table(["Group", "Children", "Minutes (%)", "Bouts", "Median bout, s", "Bouts < 5 s (%)"], rows),
-        source("58_four_class_descriptives/four_class_summary.csv", "58_four_class_descriptives/fine_code_support.csv")])
+        f"The recordings provided {c.annotated_hours_total:.1f} hours of annotated free play "
+        f"(median {c.annotated_minutes_median:.2f} min per child; {c.annotated_minutes_min:.2f} to {c.annotated_minutes_max:.2f}). "
+        f"The common evaluation timeline of 110,582 timestamps covered {c.represented_percent_of_valid_annotated_time:.2f}% "
+        f"of valid annotated time ({c.child_min_percent:.2f}% to {c.child_max_percent:.2f}% across children).",
+        source("58_four_class_descriptives/four_class_summary.csv", "58_four_class_descriptives/fine_code_support.csv",
+               "supporting_data_statistics/evaluation_coverage.csv")])
 
 
 def section_performance() -> str:
@@ -79,6 +85,53 @@ def section_performance() -> str:
                "149_raw_mstcnpp_four_class_loso/analysis/model_summary.csv")])
 
 
+def section_pairwise() -> str:
+    f = read("supporting_data_statistics/friedman_tests.csv")
+    labels = {"macro_f1": "Macro-F1", "segment_f1_50": "F1@50", "edit": "Edit", "macro_mae_min": "Duration MAE, min",
+              "mvpa_abs_err_min_per_h": "MVPA error, min/h"}
+    friedman = [[labels[r.endpoint], f"{r.chi2:.1f}", int(r.df), f"{r.p:.2g}", f"{r.kendall_w:.2f}"] for r in f.itertuples()]
+    p = read("supporting_data_statistics/pairwise_tests.csv")
+    pairs = []
+    for (first, second), g in p.groupby(["first", "second"], sort=False):
+        g = g.set_index("endpoint")
+        cells = []
+        for endpoint in labels:
+            r = g.loc[endpoint]
+            fmt = "+.1f" if endpoint == "edit" else ("+.2f" if endpoint == "mvpa_abs_err_min_per_h" else "+.3f")
+            q = "<0.001" if r.p_holm < 0.001 else f"{r.p_holm:.3f}"
+            cells.append(f"{format(r.mean_difference, fmt)} ({q})")
+        pairs.append([f"{NAMES[first]} vs {NAMES[second]}"] + cells)
+    return "\n\n".join([
+        "## 3. Paired comparisons of the six feature-based and pretrained configurations",
+        "Friedman tests across the six configurations (48 children):",
+        table(["Endpoint", "Chi-square", "df", "p", "Kendall's W"], friedman),
+        "Mean difference between the first and second configuration across children, with the Holm-corrected p "
+        "value of a two-sided paired Wilcoxon signed-rank test (Holm correction over the 15 pairs for each endpoint). "
+        "Bootstrap intervals and the number of children favoring each configuration are in the source file.",
+        table(["Comparison"] + list(labels.values()), pairs),
+        "These tests were computed from the published S1 Data with SciPy's default handling of zero differences. "
+        "Script 64 uses Pratt's method, which differs only where two configurations give a child identical values; "
+        "it changes two non-significant MVPA-error p values (0.670 to 0.708 and 0.583 to 0.606), given in the "
+        "`p_holm_pratt` column.",
+        source("supporting_data_statistics/friedman_tests.csv", "supporting_data_statistics/pairwise_tests.csv")])
+
+
+def section_children() -> str:
+    c = sort_models(read("supporting_data_statistics/child_level_macro_f1.csv"))
+    rows = [[NAMES[r.model], f"{r.median_macro_f1:.3f}", f"{r.q25:.3f} to {r.q75:.3f}", f"{r['min']:.3f} to {r['max']:.3f}",
+             int(r["children_at_least_0.70"]), int(r["children_at_least_0.60"]), r.lowest_child]
+            for _, r in c.iterrows()]
+    k = read("supporting_data_statistics/child_counts_temporal_vs_window.csv").iloc[0]
+    return "\n\n".join([
+        "## 11. Child-level performance",
+        table(["Configuration", "Median macro-F1", "Interquartile range", "Range", "Children ≥ 0.70",
+               "Children ≥ 0.60", "Lowest child"], rows),
+        f"HARNet5 + MS-TCN++ had higher macro-F1 than standalone pretrained HARNet5 for {int(k.children_favoring_first)} "
+        f"children and lower for {int(k.children_favoring_second)}. Child-level results for every configuration are in S1 Data.",
+        source("supporting_data_statistics/child_level_macro_f1.csv",
+               "supporting_data_statistics/child_counts_temporal_vs_window.csv")])
+
+
 def section_pretraining() -> str:
     t = read("69_harnet5_pretraining_loso_comparison/paired_pretraining_tests.csv")
     t = t[t.evaluation == "common"]
@@ -86,7 +139,7 @@ def section_pretraining() -> str:
              ci(r.benefit_of_pretraining, r.benefit_ci_lo, r.benefit_ci_hi), int(r.children_pretrained_better),
              int(r.children_scratch_better), f"{r.p_holm:.2g}"] for r in t.itertuples()]
     return "\n\n".join([
-        "## 3. Effect of pretraining (HARNet5 pretrained versus scratch)",
+        "## 4. Effect of pretraining (HARNet5 pretrained versus scratch)",
         "Benefit of pretraining (positive favors the pretrained network), paired over children.",
         table(["Endpoint", "Benefit (95% CI)", "Children better with pretraining", "Children better from scratch",
                "Holm-adjusted p"], rows),
@@ -101,7 +154,7 @@ def section_raw() -> str:
              names[r.endpoint], ci(r.mean_difference, r.ci_low, r.ci_high, 4), f"{r.p_holm_six_exploratory_tests:.2g}"]
             for r in t.itertuples()]
     return "\n\n".join([
-        "## 4. MS-TCN++ on raw acceleration versus the pretrained configurations",
+        "## 5. MS-TCN++ on raw acceleration versus the pretrained configurations",
         "Paired differences across children (exploratory; Holm adjustment over these six tests). "
         "For duration MAE, positive differences favor the pretrained configuration.",
         table(["Contrast", "Endpoint", "Mean difference (95% CI)", "Holm-adjusted p"], rows),
@@ -115,7 +168,7 @@ def section_classes() -> str:
         part = part.set_index("class_name")
         rows.append([NAMES[model]] + [ci(part.loc[g, "f1"], part.loc[g, "f1_ci_lo"], part.loc[g, "f1_ci_hi"]) for g in GROUPS])
     return "\n\n".join([
-        "## 5. Class-specific F1",
+        "## 6. Class-specific F1",
         "Mean across children in whom the group was observed, with 95% participant-bootstrap intervals "
         "(the raw-acceleration MS-TCN++ is reported in the S1 Appendix).",
         table(["Configuration"] + GROUPS, rows),
@@ -128,7 +181,7 @@ def section_context() -> str:
     rows = [[r.contrast, f"{100 * r.pooled_first_error_rate:.1f}", f"{100 * r.pooled_second_error_rate:.1f}",
              ci(r.child_class_standardized_difference, r.ci_lo, r.ci_hi), int(r.eligible_children)] for r in c.itertuples()]
     return "\n\n".join([
-        "## 6. Where HARNet5 + MS-TCN++ makes errors",
+        "## 7. Where HARNet5 + MS-TCN++ makes errors",
         "Error rates (%) in the first versus second condition, and the child-and-class standardized difference.",
         table(["Contrast", "Error, first (%)", "Error, second (%)", "Difference (95% CI)", "Children"], rows),
         source("74_four_class_loso_error_analysis/context_contrasts.csv",
@@ -146,13 +199,27 @@ def section_duration() -> str:
              f"{e.loc[g, 'mae_minutes']:.3f}", f"{e.loc[g, 'mae_min_per_hour']:.2f}",
              f"{e.loc[g, 'ratio_sum_absolute_error_to_exposure_percent']:.1f}",
              f"{d.loc[g, 'loa_low_minutes']:.2f} to {d.loc[g, 'loa_high_minutes']:.2f}"] for g in GROUPS]
+    a = sort_models(read("supporting_data_statistics/total_activity_time_error.csv"))
+    active = [[NAMES[r.model], ci(r.abs_error_min_per_hour, r.ci_lo, r.ci_hi, 2)] for r in a.itertuples()]
+    s = sort_models(read("supporting_data_statistics/short_bouts_and_gross_mismatch.csv"))
+    gross = [[NAMES[r.model], f"{r.mean_class_net_absolute_error_minutes:.3f}", f"{r.mean_class_gross_mismatch_minutes:.3f}",
+              f"{r.short_reference_minutes:.3f}", f"{r.entirely_missed_short_minutes:.3f}"] for r in s.itertuples()]
     return "\n\n".join([
-        "## 7. Duration agreement for HARNet5 + MS-TCN++",
-        "Means across 48 children. Bias is predicted minus observed minutes.",
+        "## 8. Duration agreement",
+        "For HARNet5 + MS-TCN++; means across 48 children. Bias is predicted minus observed minutes.",
         table(["Group", "Observed, min", "Bias, min (95% CI)", "MAE, min", "MAE, min/h",
                "Error relative to exposure (%)", "95% limits of agreement, min"], rows),
+        "Limits of agreement and all duration outcomes for every configuration are in the source files.",
+        "Absolute error in total activity time (LPA + MVPA), minutes per evaluated hour:",
+        table(["Configuration", "Error, min/h (95% CI)"], active),
+        "Net versus gross duration error (mean per group and child, min) and observed time in bouts shorter than 5 s "
+        "(min per child), with the part in bouts that were missed entirely:",
+        table(["Configuration", "Net error (MAE)", "Gross mismatch (false positive + false negative)",
+               "Observed in bouts < 5 s", "In bouts missed entirely"], gross),
         source("88_revision_validation/duration_class_summary.csv",
-               "140_retained_temporal_evaluation/analysis/duration_exposure_summary.csv")])
+               "140_retained_temporal_evaluation/analysis/duration_exposure_summary.csv",
+               "supporting_data_statistics/total_activity_time_error.csv",
+               "supporting_data_statistics/short_bouts_and_gross_mismatch.csv")])
 
 
 def section_bouts() -> str:
@@ -168,7 +235,7 @@ def section_bouts() -> str:
                f"{r.missed_bout_fraction_child_mean:.3f}", f"{r.fragmented_fraction_child_mean:.3f}",
                f"{r.merged_fraction_child_mean:.3f}"] for r in s.itertuples()]
     return "\n\n".join([
-        "## 8. Bout recovery and timing",
+        "## 9. Bout recovery and timing",
         "Matched-bout recall and mean absolute onset and offset errors (s), averaged within and then across children.",
         table(["Configuration", "Matched-bout recall", "Onset error, s (95% CI)", "Offset error, s (95% CI)"], rows),
         "By observed bout duration, for HARNet5 + MS-TCN++ (child means):",
@@ -184,7 +251,7 @@ def section_activities() -> str:
              "" if pd.isna(r.supported_child_mean_recall) else f"{r.supported_child_mean_recall:.3f}",
              f"{r.pooled_recall:.3f}"] for r in a.itertuples()]
     return "\n\n".join([
-        "## 9. The 23 annotated activities (HARNet5 + MS-TCN++)",
+        "## 10. The 23 annotated activities (HARNet5 + MS-TCN++)",
         "Recall of the correct activity group for each annotated activity. Child-mean recall uses children "
         "with at least 20 timestamps of the activity.",
         table(["Activity", "Group", "Children observed", "Children with ≥ 20 timestamps",
@@ -206,7 +273,7 @@ def section_rate() -> str:
     contrasts = [[x.contrast.replace("pretrained_finetune", "HARNet5, pretrained").replace(": scratch", ": HARNet5, scratch")
                   .replace("mstcnpp", "HARNet5 + MS-TCN++"), ci(x.mean_difference, x.ci_lo, x.ci_hi, 4)] for x in c.itertuples()]
     return "\n\n".join([
-        "## 10. Sensitivity to the sampling rate (50 versus 30 Hz)",
+        "## 12. Sensitivity to the sampling rate (50 versus 30 Hz)",
         table(["Configuration", "Macro-F1, 50 Hz", "Macro-F1, 30 Hz", "Duration MAE, 50 Hz", "Duration MAE, 30 Hz"], rows),
         "Paired macro-F1 contrasts across children:",
         table(["Contrast", "Mean difference (95% CI)"], contrasts),
@@ -219,7 +286,7 @@ def section_windows() -> str:
     pivot = w.pivot(index="model", columns="window_seconds", values="selected_fits")
     rows = [[NAMES[m]] + [int(pivot.loc[m, s]) for s in pivot.columns] for m in ["RandomForest", "LightGBM", "XGBoost"]]
     return "\n\n".join([
-        "## 11. Window length selected for the feature-based classifiers",
+        "## 13. Window length selected for the feature-based classifiers",
         "Number of the 48 LOSO fits in which each window length was chosen on the development children.",
         table(["Classifier"] + [f"{s} s" for s in pivot.columns], rows),
         source("103_reviewer_reporting/window_selection_counts.csv", "103_reviewer_reporting/window_validation_summary.csv",
@@ -243,6 +310,7 @@ FILES = """## Files
 | `132_exclusion_audit/` | Included versus excluded children (synchronization problems) |
 | `140_retained_temporal_evaluation/analysis/` | Segment F1, bout recovery and timing, exposure-normalized duration errors |
 | `149_raw_mstcnpp_four_class_loso/analysis/` | MS-TCN++ on raw acceleration and its comparison with the pretrained configurations |
+| `supporting_data_statistics/` | Paired tests, child-level summaries, coverage and duration statistics recomputed from the published S1, S4 and S6 Data |
 
 Only aggregate tables are included. Child-level results are published, with pseudonymous child
 codes, as S1–S6 Data with the article.
@@ -253,10 +321,11 @@ def main() -> None:
     parts = [
         "# Results\n\nSummary of the results reported in the paper, generated by "
         "`tools/build_results_summary.py` from the tables in this folder. All configurations were "
-        "evaluated by leave-one-subject-out cross-validation over 48 children.",
-        section_data(), section_performance(), section_pretraining(), section_raw(), section_classes(),
-        section_context(), section_duration(), section_bouts(), section_activities(), section_rate(),
-        section_windows(), FILES]
+        "evaluated by leave-one-subject-out cross-validation over 48 children. Sections 3 and 11, and parts of "
+        "sections 1 and 8, are recomputed from the published S1, S4 and S6 Data by `tools/supporting_data_statistics.py`.",
+        section_data(), section_performance(), section_pairwise(), section_pretraining(), section_raw(),
+        section_classes(), section_context(), section_duration(), section_bouts(), section_activities(),
+        section_children(), section_rate(), section_windows(), FILES]
     (RES / "RESULTS.md").write_text("\n\n".join(parts).rstrip() + "\n", encoding="utf-8")
     print(f"Wrote {RES / 'RESULTS.md'}")
 

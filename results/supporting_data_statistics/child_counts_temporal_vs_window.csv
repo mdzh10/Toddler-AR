@@ -1,0 +1,2 @@
+comparison,children_favoring_first,children_favoring_second,ties
+HARNet5+MS-TCN++ vs HARNet5 pretrained (macro-F1),35,13,0

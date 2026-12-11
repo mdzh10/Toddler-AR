@@ -5,6 +5,7 @@ are intended for the manuscript. BORIS export spans are not verified recording
 lengths or aligned model support, especially when synchronization failed.
 """
 from pathlib import Path
+import os
 import hashlib
 import json
 import re
@@ -12,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT.parents[1] / "Data"
+DATA = Path(os.environ.get("TODDLER_AR_RAW_DATA", ROOT.parents[1] / "Data"))
 OUT = ROOT / "132_exclusion_audit"
 GROUPS = {
     "CARRIED": {"carried by adult", "picked up", "set down"},

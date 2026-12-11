@@ -1,5 +1,6 @@
 """Validate completed rate runs and reproduce the paper's original metric definitions."""
 from pathlib import Path
+import os
 import hashlib
 import json
 import sys
@@ -10,7 +11,7 @@ import yaml
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 from toddler_ar.sequence_evaluation import contiguous_blocks,run_length_segments,segment_f1_counts,normalized_edit_score
-PAPER=ROOT.parent/'Plos One Submission';OUT=ROOT/'96_revision_closure/rate_sensitivity'
+PAPER=Path(os.environ.get('TODDLER_AR_REFERENCE',ROOT.parent/'Plos One Submission'));OUT=ROOT/'96_revision_closure/rate_sensitivity'
 KEYS=['subject_id','center_sample_50hz'];NAMES=['CARRIED','SED','LPA','MVPA']
 METRICS=['macro_f1','accuracy','segment_f1_50','edit','macro_mae_min','mvpa_abs_err_min_per_h']
 BASE={

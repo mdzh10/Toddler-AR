@@ -38,12 +38,24 @@ leave-one-subject-out experiments use to define contiguous recording blocks.
 
 ## SelfPAB
 
-Script 63 expects the SelfPAB repository and the released MonoSelfPAB
-checkpoint and HUNT4 normalization parameters at
+Script 63 expects the SelfPAB repository, with the released MonoSelfPAB checkpoint and
+the HUNT4 normalization parameters, at
 
 ```
 36_monoselfpab_compatibility_audit/upstream/SelfPAB/params/MonoSelfPAB_upstream/upstream_model.ckpt
 36_monoselfpab_compatibility_audit/upstream/SelfPAB/params/norm_params/HUNT4_B/normalization_params_STFT_feats78_seqlen599/{mean,std}.csv
 ```
 
-Obtain them as described in the SelfPAB README.
+The checkpoint (about 790 MB) is stored with Git LFS, so install
+[Git LFS](https://git-lfs.com) before cloning:
+
+```bash
+git lfs install
+git clone https://github.com/ntnu-ai-lab/SelfPAB 36_monoselfpab_compatibility_audit/upstream/SelfPAB
+git -C 36_monoselfpab_compatibility_audit/upstream/SelfPAB lfs pull
+```
+
+Without Git LFS, `upstream_model.ckpt` is a 134-byte pointer file instead of the model.
+The Git LFS object of the released checkpoint has SHA-256
+`10d2dfe50b6e805b91b0ce70f75f2083381d37e4861ec6e2007924efcf8646c5`. SelfPAB is released
+under the MIT licence.
