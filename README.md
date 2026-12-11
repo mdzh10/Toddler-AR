@@ -15,9 +15,24 @@ This repository contains
 * the analysis and model-training code for the paper (`scripts/`, `src/`, `configs/`);
 * an inference script that applies the trained HARNet5 + MS-TCN++ or HARNet5
   models to new recordings (`inference/predict.py`);
+* the aggregate result tables behind the paper (`results/`) and the figure scripts (`paper_tools/`);
 * unit tests (`tests/`).
 
-The trained weights are published as a release asset (see [`weights/README.md`](weights/README.md)).
+The trained weights are distributed separately from the code, as a GitHub release asset (see [`weights/README.md`](weights/README.md)).
+A summary of all results, with links to the underlying tables, is in [`results/RESULTS.md`](results/RESULTS.md).
+
+## Pretrained models
+
+Two of the configurations start from models pretrained by other groups on large
+unlabeled adult accelerometry datasets. Their weights are published by their authors:
+
+| Model | Pretraining data | Pretrained weights | Used by |
+|---|---|---|---|
+| HARNet5 ([OxWearables/ssl-wearables](https://github.com/OxWearables/ssl-wearables); Yuan et al., 2024) | More than 700,000 person-days of wrist accelerometry from over 100,000 UK Biobank participants, multi-task self-supervised learning | [`model_check_point/mtl_5_best.mdl`](https://github.com/OxWearables/ssl-wearables/blob/150550ea5d41800229c95e36f88f5bf0d2e7cf04/model_check_point/mtl_5_best.mdl) at commit `150550e` (SHA-256 `74ffaefbafb467b7253d121ef71fe734ee03bc802ba33c33a6aa1aef7f91de5e`); also available with `torch.hub.load("OxWearables/ssl-wearables", "harnet5", class_num=5, pretrained=True)` | HARNet5, pretrained; HARNet5 + MS-TCN++ (scripts 61, 62, 89) |
+| MonoSelfPAB ([ntnu-ai-lab/SelfPAB](https://github.com/ntnu-ai-lab/SelfPAB); Logacjov and Bach, 2024) | Unlabeled accelerometer recordings from the HUNT4 study, self-supervised masked reconstruction | [`params/MonoSelfPAB_upstream/upstream_model.ckpt`](https://github.com/ntnu-ai-lab/SelfPAB/blob/main/params/MonoSelfPAB_upstream/upstream_model.ckpt) | MonoSelfPAB (script 63) |
+
+HARNet5 from scratch and MS-TCN++ on raw acceleration use no pretrained weights.
+Where to place each checkout is described in [`third_party/README.md`](third_party/README.md).
 
 ## Applying the trained models to a new recording
 
@@ -35,7 +50,7 @@ git clone https://github.com/OxWearables/ssl-wearables third_party/ssl-wearables
 git -C third_party/ssl-wearables checkout 150550ea5d41800229c95e36f88f5bf0d2e7cf04
 
 # download and unzip the weights into weights/ (see weights/README.md), then:
-python inference/predict.py --input my_recording.csv --sampling-rate 100 --output results/my_recording
+python inference/predict.py --input my_recording.csv --sampling-rate 100 --output predictions/my_recording
 ```
 
 `--input` accepts an ActiLife RAW `.csv` export (the 10-line file header is
@@ -95,7 +110,7 @@ and `pip install -e .`. The deep models need an NVIDIA GPU.
 | HARNet5 + MS-TCN++ (uses the HARNet5 embeddings of step 61) | `62_harnet5_mstcnpp_four_class_loso.py`; `62b_validate_four_class_loso.py --experiment 62` checks | `62_harnet5_mstcnpp_four_class_loso/` |
 | MonoSelfPAB | `63_monoselfpab_four_class_loso.py`; `62b_validate_four_class_loso.py --experiment 63` checks | `63_monoselfpab_four_class_loso/` |
 | HARNet5 trained from scratch | `68_harnet5_scratch_four_class_loso.py`; `68b_…` checks | `68_harnet5_scratch_four_class_loso/` |
-<!-- TODO before release: add the MS-TCN++ on raw acceleration configuration (Experiment 149) -->
+| MS-TCN++ on raw acceleration | `150_check_raw_mstcnpp_loso.py` (pre-launch checks) → `152_run_raw_mstcnpp_loso.py` (runs `149_raw_mstcnpp_four_class_loso.py` for each development group, then `151_analyze_raw_mstcnpp_loso.py`) | `149_raw_mstcnpp_four_class_loso/` |
 
 Scripts 60, 60b and 60c read their folders from environment variables:
 
@@ -108,7 +123,9 @@ export EXP60_FOLDS=03_subject_splits/outer_folds.csv
 ```
 
 `run_68_harnet5_pretraining_ablation.py` is a Windows-only wrapper that runs 68,
-68b and 69 in sequence; on other systems run those scripts directly.
+68b and 69 in sequence; on other systems run those scripts directly. The raw-acceleration
+MS-TCN++ scripts (149–152) use Windows file locking (`msvcrt`) to keep parallel
+workers apart and, as written, run on Windows only.
 
 ### 3. Comparisons
 
@@ -116,6 +133,45 @@ export EXP60_FOLDS=03_subject_splits/outer_folds.csv
 |---|---|---|
 | Comparison of the feature-based and pretrained models (Friedman test, pairwise Wilcoxon signed-rank tests with Holm correction, participant bootstrap) | `64_compare_four_class_loso.py` | `64_four_class_loso_comparison/` |
 | Pretrained versus scratch HARNet5 | `69_compare_harnet5_pretraining_loso.py` | `69_harnet5_pretraining_loso_comparison/` |
+| Raw-acceleration MS-TCN++ versus the pretrained models | `151_analyze_raw_mstcnpp_loso.py` | `149_raw_mstcnpp_four_class_loso/analysis/` |
+
+### 4. Further analyses reported in the paper
+
+| Analysis | Script | Output |
+|---|---|---|
+| Class-specific recognition, confusions, errors near group boundaries, in mixed-activity windows and in short bouts, signal descriptors of errors | `74_analyze_four_class_loso_errors.py` | `74_four_class_loso_error_analysis/` |
+| Recognition of the 23 annotated activities and of each child; paired signal examples | `80_analyze_subject_fine_activity_errors.py` | `80_subject_fine_activity_error_analysis/` |
+| Duration agreement (bias, limits of agreement), evaluation coverage, native HARNet5 timeline | `88_revision_saved_prediction_analysis.py` | `88_revision_validation/` |
+| Segment F1, bout recovery by duration, onset and offset errors, exposure-normalized and gross duration errors | `140_retained_temporal_evaluation.py` | `140_retained_temporal_evaluation/` |
+| 30 Hz sensitivity analysis | `89_run_rate_sensitivity_queue.py` (refits the three HARNet5 configurations at 30 Hz with `89_harnet_rate_loso.py` and script 62), then `96_analyze_rate_sensitivity.py` | `89_harnet_rate_loso/`, `96_revision_closure/rate_sensitivity/` |
+| Development-based window selection of the feature-based classifiers | `103_window_selection_audit.py` | `103_reviewer_reporting/` |
+| Recording-quality checks and evaluation endpoints | `96_audit_endpoints_and_recordings.py` | `96_revision_closure/` |
+| Characteristics of the children excluded for synchronization problems | `132_audit_synchronization_exclusions.py` | `132_exclusion_audit/` |
+
+Run 74 before 80, 88, 96 and 140, which read its aligned predictions. Scripts 88,
+96 and 140 also check their results against the published supporting data and
+expect the manuscript folder, with S1–S6 Data in its `data/` subfolder, next to
+the repository as `../Plos One Submission`. Script 132 reads the original
+annotation exports from `../../Data`.
+
+The error analyses (74, 80) were originally run together with exploratory models
+that are not reported in the paper. For this release they were restricted to the
+paper's configurations; because the bootstrap intervals share one random stream
+across models, the draws of the removed model that preceded scratch HARNet5 are
+replayed (`REPLAY_AFTER` in `src/toddler_ar/error_analysis4.py`), so every
+reported value is reproduced unchanged.
+
+### Figures
+
+`paper_tools/` holds the scripts that draw these manuscript figures from the
+analysis outputs and the supporting data: the workflow and model schematics
+(`render_methods_figures.py`), the sensor-placement signals (`render_placement_signals.py`,
+which also needs the placement illustration `assets/figure2_placement.png` from
+the manuscript folder), the paired signal examples (`render_full_context_signals.py`),
+the segmentation figure (`render_extended_segmentation.py`) and the child-level
+heat map (`render_seven_configuration_figures.py`). They are run with
+`--paper <manuscript folder>` and, where they read study outputs,
+`--project <repository folder>`.
 
 ### Shared code
 
@@ -125,6 +181,16 @@ training helpers and sequence metrics). Scripts 09, 10, 29, 30, 37 and 55 come
 from development experiments; the LOSO scripts import their training and
 inference functions, so they are included, but they are not run on their own
 for the paper.
+
+## Results
+
+`results/` contains the aggregate result tables produced by the scripts above,
+in folders named after each experiment, and [`results/RESULTS.md`](results/RESULTS.md),
+a summary of all results generated from those tables by
+`tools/build_results_summary.py`. Rows are limited to the eight
+configurations reported in the paper, and files with one row per child were left
+out: the child-level results are published, with pseudonymous child codes, as
+S1–S6 Data with the article.
 
 ## Tests
 
@@ -142,8 +208,10 @@ release, upstream paths were pointed to `third_party/`, the participant ID used
 as the default example subject in `11_prepare_tal_adapter.py` was removed (the
 `--subject` option is now required), `57_prepare_four_group_data.py` gained
 the `--timeline-only` option (its default run also rebuilds annotation files
-for a development experiment that is not part of this release), and tests that
-need the study outputs or upstream code now skip when those are absent.
+for a development experiment that is not part of this release), the error
+analyses 74 and 80 were restricted to the reported configurations as described
+above (dropping the selection of example cases for an internal report from 74),
+and tests that need the study outputs or upstream code now skip when those are absent.
 
 ## Licence
 

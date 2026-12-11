@@ -20,7 +20,7 @@ post-processing is applied to the predictions.
 Example
 -------
 python inference/predict.py --input recording.csv --sampling-rate 100 \
-    --weights weights --upstream third_party/ssl-wearables --output results/recording
+    --weights weights --upstream third_party/ssl-wearables --output predictions/recording
 """
 
 from __future__ import annotations
@@ -261,7 +261,7 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--input", type=Path, required=True, help=".csv or .npy file with X, Y, Z acceleration in g")
     parser.add_argument("--sampling-rate", type=float, required=True, help="sampling rate of the input in Hz")
-    parser.add_argument("--output", type=Path, required=True, help="output prefix, e.g. results/child01")
+    parser.add_argument("--output", type=Path, required=True, help="output prefix, e.g. predictions/child01")
     parser.add_argument("--weights", type=Path, default=REPOSITORY / "weights")
     parser.add_argument("--upstream", type=Path, default=REPOSITORY / "third_party" / "ssl-wearables",
                         help="ssl-wearables checkout (architecture code only)")

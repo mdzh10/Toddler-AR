@@ -2,6 +2,7 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
+.ipynb_checkpoints/
 .pytest_cache/
 .venv/
 venv/
@@ -14,12 +15,14 @@ venv/
 *.parquet
 *.csv
 !tests/**/*.csv
+!results/**/*.csv
 toddler_har_data_v4.h5
 Growth-Data.csv
 
 # Experiment output folders written by the scripts (00_..., 61_..., etc.)
 /[0-9][0-9]_*/
 /[0-9][0-9][a-z]_*/
+/[0-9][0-9][0-9]_*/
 
 # Model weights: distributed as a release asset, not in git
 *.pt
@@ -34,7 +37,7 @@ Growth-Data.csv
 !/third_party/README.md
 
 # Inference outputs
-/results/
+/predictions/
 
 # OS / editors
 .DS_Store

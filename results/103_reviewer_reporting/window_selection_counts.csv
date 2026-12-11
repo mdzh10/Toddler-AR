@@ -1,0 +1,16 @@
+model,window_seconds,selected_fits,total_fits
+LightGBM,1,0,48
+LightGBM,3,30,48
+LightGBM,5,18,48
+LightGBM,10,0,48
+LightGBM,15,0,48
+RandomForest,1,0,48
+RandomForest,3,32,48
+RandomForest,5,16,48
+RandomForest,10,0,48
+RandomForest,15,0,48
+XGBoost,1,0,48
+XGBoost,3,31,48
+XGBoost,5,17,48
+XGBoost,10,0,48
+XGBoost,15,0,48

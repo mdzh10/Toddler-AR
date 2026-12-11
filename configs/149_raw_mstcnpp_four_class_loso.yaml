@@ -1,0 +1,75 @@
+experiment_id: 149
+experiment_name: raw_xyz_mstcnpp_four_class_loso
+output_directory: 149_raw_mstcnpp_four_class_loso
+
+data:
+  timeline_h5: 57_four_group_onefold/data/toddler_continuous_50hz_four_group.h5
+  reference_root: 61_harnet5_four_class_loso
+  folds_csv: 03_subject_splits/outer_folds.csv
+  sampling_hz: 50
+  chunk_samples: 8192
+  emission_samples: 4096
+  normalization: axis_zscore_fitted_on_training_children_only
+  clipping: none
+  boundary_policy: replicate_only_within_each_physical_annotation_block
+
+model:
+  name: MS-TCN++
+  input_channels: 3
+  channels: 64
+  prediction_layers: 8
+  refinement_layers: 8
+  refinement_stages: 3
+  kernel_size: 3
+  dropout: 0.5
+  classes: 4
+  class_names: [CARRIED, SED, LPA, MVPA]
+
+context_rationale:
+  temporal_radius_samples: 1245
+  receptive_field_samples: 2491
+  receptive_field_seconds: 49.82
+  target: approximately_50_second_support_of_HARNet5_plus_MSTCNpp
+  parameter_choice: fixed_before_new_test_outcomes
+  note: Raw-sample dilations require different depth from the 2-Hz feature-input temporal head; this is a complete-pipeline comparison.
+
+selection:
+  scheme: five_shared_neural_development_splits_from_experiment_61
+  primary_metric: equal_child_macro_f1_on_reference_native_centers
+  final_refit: restart_same_initialization_replay_locked_epochs_and_learning_rates_on_other_47_children
+
+training:
+  seed: 20260830
+  batch_size: 8
+  inference_batch_size: 8
+  optimizer: Adam
+  learning_rate: 0.0005
+  weight_decay: 0.0
+  warmup_epochs: 5
+  warmup_start_fraction: 0.1
+  scheduler_factor: 0.5
+  scheduler_patience: 10
+  minimum_learning_rate: 0.000001
+  early_stopping_patience: 35
+  meaningful_macro_f1_delta: 0.001
+  maximum_epochs: 300
+  automatic_mixed_precision: true
+  temporal_smoothing_weight: 0.15
+  temporal_smoothing_clip: 16.0
+  class_weight_maximum: 2.0
+  gradient_clip_norm: 5.0
+  loss_supervision: all_stages_dense_center_samples
+  train_chunk_overlap_fraction: 0.5
+  retain_all_final_weights: true
+
+compute:
+  environment: tf-torch2
+  cpu_threads: 2
+  dataloader_workers: 0
+
+evaluation:
+  native_grid: exactly_experiment_61_112583_centers
+  common_grid: exactly_paper_110582_centers
+  predictions: raw_argmax_no_decoder
+  new_comparisons: exploratory_not_added_to_existing_inference_families
+  manuscript: unchanged_until_results_are_validated

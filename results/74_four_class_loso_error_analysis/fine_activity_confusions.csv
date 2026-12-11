@@ -1,0 +1,645 @@
+model,fine_label,fine_activity,true_class,predicted_class,children,support_timestamps,count,pooled_prediction_rate,child_mean_prediction_rate,interpretation
+LightGBM,0,carried by adult,CARRIED,CARRIED,45,5904,5057,0.8565379403794038,0.8505630996438782,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,0,carried by adult,CARRIED,SED,45,5904,568,0.0962059620596205,0.078401214927698,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,0,carried by adult,CARRIED,LPA,45,5904,203,0.0343834688346883,0.0533850008532925,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,0,carried by adult,CARRIED,MVPA,45,5904,76,0.0128726287262872,0.0176506845751312,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,1,climb down,MVPA,CARRIED,8,261,6,0.0229885057471264,0.0208333333333333,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,1,climb down,MVPA,SED,8,261,27,0.1034482758620689,0.1717789938556067,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,1,climb down,MVPA,LPA,8,261,87,0.3333333333333333,0.1764952956989247,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,1,climb down,MVPA,MVPA,8,261,141,0.5402298850574713,0.6308923771121352,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,2,climb up,MVPA,CARRIED,32,3024,51,0.0168650793650793,0.0246057499949018,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,2,climb up,MVPA,SED,32,3024,111,0.0367063492063492,0.0624032201608258,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,2,climb up,MVPA,LPA,32,3024,989,0.3270502645502645,0.36375440852974,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,2,climb up,MVPA,MVPA,32,3024,1873,0.6193783068783069,0.5492366213145323,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,3,crawl,MVPA,CARRIED,38,7670,121,0.0157757496740547,0.0120002194693912,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,3,crawl,MVPA,SED,38,7670,1246,0.16245110821382,0.0983508467107975,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,3,crawl,MVPA,LPA,38,7670,1087,0.1417209908735332,0.1482808699328869,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,3,crawl,MVPA,MVPA,38,7670,5216,0.6800521512385919,0.7413680638869242,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,5,held by adult,SED,CARRIED,35,3186,968,0.3038292529817953,0.4279796042315413,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,5,held by adult,SED,SED,35,3186,1690,0.5304456999372253,0.3913556265945712,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,5,held by adult,SED,LPA,35,3186,450,0.1412429378531073,0.128996123607744,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,5,held by adult,SED,MVPA,35,3186,78,0.0244821092278719,0.0516686455661434,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,6,jumping,MVPA,CARRIED,3,57,10,0.175438596491228,0.3333333333333333,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,6,jumping,MVPA,SED,3,57,3,0.0526315789473684,0.0999999999999999,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,6,jumping,MVPA,LPA,3,57,3,0.0526315789473684,0.027027027027027,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,6,jumping,MVPA,MVPA,3,57,41,0.7192982456140351,0.5396396396396397,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,7,kneeling,LPA,CARRIED,40,7464,244,0.032690246516613,0.0335817543406366,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,7,kneeling,LPA,SED,40,7464,2053,0.27505359056806,0.2319504851222895,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,7,kneeling,LPA,LPA,40,7464,4044,0.5418006430868167,0.5352009303246837,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,7,kneeling,LPA,MVPA,40,7464,1123,0.1504555198285102,0.1992668302123901,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,8,lie down,SED,CARRIED,20,488,12,0.0245901639344262,0.0697622513343037,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,8,lie down,SED,SED,20,488,114,0.2336065573770492,0.2519277932160028,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,8,lie down,SED,LPA,20,488,263,0.5389344262295082,0.2075879494963626,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,8,lie down,SED,MVPA,20,488,99,0.2028688524590164,0.4707220059533309,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,9,picked up,CARRIED,CARRIED,47,1163,969,0.8331900257953568,0.8615851949832317,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,9,picked up,CARRIED,SED,47,1163,41,0.0352536543422184,0.0334230385326726,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,9,picked up,CARRIED,LPA,47,1163,63,0.054170249355116,0.0440665265785343,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,9,picked up,CARRIED,MVPA,47,1163,90,0.0773860705073086,0.0609252399055613,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,10,pushed on toy,SED,CARRIED,2,149,1,0.0067114093959731,0.0052083333333333,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,10,pushed on toy,SED,SED,2,149,74,0.4966442953020134,0.4488011006289308,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,10,pushed on toy,SED,LPA,2,149,63,0.4228187919463087,0.4422169811320754,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,10,pushed on toy,SED,MVPA,2,149,11,0.0738255033557047,0.1037735849056603,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,11,ride a ride-on toy,MVPA,CARRIED,5,693,35,0.0505050505050505,0.0535974209503621,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,11,ride a ride-on toy,MVPA,SED,5,693,219,0.316017316017316,0.2711097231685467,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,11,ride a ride-on toy,MVPA,LPA,5,693,355,0.5122655122655123,0.5802539934892875,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,11,ride a ride-on toy,MVPA,MVPA,5,693,84,0.1212121212121212,0.0950388623918035,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,12,roll around,MVPA,CARRIED,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,12,roll around,MVPA,SED,1,4,4,1.0,1.0,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,12,roll around,MVPA,LPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,12,roll around,MVPA,MVPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,13,run,MVPA,CARRIED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,13,run,MVPA,SED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,13,run,MVPA,LPA,4,126,3,0.0238095238095238,0.0129310344827586,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,13,run,MVPA,MVPA,4,126,123,0.9761904761904762,0.9870689655172412,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,14,set down,CARRIED,CARRIED,47,1002,594,0.592814371257485,0.6022339319403537,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,14,set down,CARRIED,SED,47,1002,74,0.0738522954091816,0.0661671694979027,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,14,set down,CARRIED,LPA,47,1002,154,0.1536926147704591,0.1641248392715009,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,14,set down,CARRIED,MVPA,47,1002,180,0.1796407185628742,0.1674740592902426,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,15,sit down (stand to sit),LPA,CARRIED,36,463,55,0.1187904967602591,0.0990875206234912,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,15,sit down (stand to sit),LPA,SED,36,463,74,0.1598272138228941,0.1730160569356317,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,15,sit down (stand to sit),LPA,LPA,36,463,158,0.3412526997840173,0.3294757372790676,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,15,sit down (stand to sit),LPA,MVPA,36,463,176,0.3801295896328294,0.3984206851618093,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,16,sitting,SED,CARRIED,47,28218,611,0.0216528457013253,0.0255606275665037,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,16,sitting,SED,SED,47,28218,22677,0.8036359770359345,0.7711863841120611,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,16,sitting,SED,LPA,47,28218,4069,0.1441987383939329,0.1643922281475995,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,16,sitting,SED,MVPA,47,28218,861,0.0305124388688071,0.0388607601738356,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,17,slide down a surface,MVPA,CARRIED,23,420,77,0.1833333333333333,0.2161396391255316,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,17,slide down a surface,MVPA,SED,23,420,51,0.1214285714285714,0.1175465659983157,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,17,slide down a surface,MVPA,LPA,23,420,96,0.2285714285714285,0.1903670552003879,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,17,slide down a surface,MVPA,MVPA,23,420,196,0.4666666666666667,0.4759467396757647,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,18,slide down slide,MVPA,CARRIED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,18,slide down slide,MVPA,SED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,18,slide down slide,MVPA,LPA,1,7,1,0.1428571428571428,0.1428571428571428,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,18,slide down slide,MVPA,MVPA,1,7,6,0.8571428571428571,0.8571428571428571,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,19,squatting,LPA,CARRIED,39,2973,117,0.0393541876892028,0.0650281935601569,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,19,squatting,LPA,SED,39,2973,233,0.0783720147998654,0.1168731118881736,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,19,squatting,LPA,LPA,39,2973,1909,0.6421123444332324,0.6272060370391687,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,19,squatting,LPA,MVPA,39,2973,714,0.2401614530776993,0.1908926575125007,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,20,stand up (sit to stand),LPA,CARRIED,43,2356,217,0.0921052631578947,0.1071555212102437,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,20,stand up (sit to stand),LPA,SED,43,2356,180,0.0764006791171477,0.0767199848339069,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,20,stand up (sit to stand),LPA,LPA,43,2356,1078,0.4575551782682512,0.490144976877338,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,20,stand up (sit to stand),LPA,MVPA,43,2356,881,0.3739388794567063,0.3259795170785112,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,21,standing,LPA,CARRIED,44,24372,395,0.0162071229279501,0.0210388157923217,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,21,standing,LPA,SED,44,24372,2920,0.1198096175939602,0.107209033260763,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,21,standing,LPA,LPA,44,24372,17915,0.7350648284917118,0.7356473929641326,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,21,standing,LPA,MVPA,44,24372,3142,0.1289184309863778,0.1361047579827826,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,22,supported walking,MVPA,CARRIED,39,4594,69,0.0150195907705703,0.0173283736594479,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,22,supported walking,MVPA,SED,39,4594,44,0.0095777100565955,0.0193442033652058,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,22,supported walking,MVPA,LPA,39,4594,1344,0.2925555071832825,0.3038291288076032,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,22,supported walking,MVPA,MVPA,39,4594,3137,0.6828471919895516,0.659498294167743,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,23,walk,MVPA,CARRIED,25,15988,158,0.0098824118088566,0.0113517002790901,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,23,walk,MVPA,SED,25,15988,207,0.0129472104078058,0.0171320020093704,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,23,walk,MVPA,LPA,25,15988,1443,0.0902551913935451,0.1004291861912554,four-class prediction conditional on fine activity; not fine-activity classification
+LightGBM,23,walk,MVPA,MVPA,25,15988,14180,0.8869151863897924,0.871087111520284,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,0,carried by adult,CARRIED,CARRIED,45,5904,4988,0.8448509485094851,0.8393402321576674,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,0,carried by adult,CARRIED,SED,45,5904,588,0.0995934959349593,0.0807351100969307,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,0,carried by adult,CARRIED,LPA,45,5904,239,0.0404810298102981,0.0605181324516594,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,0,carried by adult,CARRIED,MVPA,45,5904,89,0.0150745257452574,0.0194065252937427,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,1,climb down,MVPA,CARRIED,8,261,6,0.0229885057471264,0.0208333333333333,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,1,climb down,MVPA,SED,8,261,26,0.0996168582375478,0.1670466909882232,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,1,climb down,MVPA,LPA,8,261,99,0.3793103448275862,0.2114855350742447,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,1,climb down,MVPA,MVPA,8,261,130,0.4980842911877394,0.6006344406041987,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,2,climb up,MVPA,CARRIED,32,3024,51,0.0168650793650793,0.0343028584172095,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,2,climb up,MVPA,SED,32,3024,113,0.0373677248677248,0.0601517633288629,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,2,climb up,MVPA,LPA,32,3024,967,0.3197751322751322,0.3434645562428388,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,2,climb up,MVPA,MVPA,32,3024,1893,0.6259920634920635,0.5620808220110888,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,3,crawl,MVPA,CARRIED,38,7670,224,0.0292046936114732,0.0135821239865128,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,3,crawl,MVPA,SED,38,7670,1154,0.1504563233376792,0.0933282400473207,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,3,crawl,MVPA,LPA,38,7670,1050,0.1368970013037809,0.1474253124899845,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,3,crawl,MVPA,MVPA,38,7670,5242,0.6834419817470665,0.7456643234761821,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,5,held by adult,SED,CARRIED,35,3186,953,0.2991211550533584,0.3971147040236509,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,5,held by adult,SED,SED,35,3186,1704,0.5348399246704332,0.4218772713148609,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,5,held by adult,SED,LPA,35,3186,477,0.1497175141242938,0.1347847964573718,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,5,held by adult,SED,MVPA,35,3186,52,0.0163214061519146,0.0462232282041164,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,6,jumping,MVPA,CARRIED,3,57,8,0.1403508771929824,0.2666666666666666,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,6,jumping,MVPA,SED,3,57,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,6,jumping,MVPA,LPA,3,57,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,6,jumping,MVPA,MVPA,3,57,49,0.8596491228070176,0.7333333333333334,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,7,kneeling,LPA,CARRIED,40,7464,241,0.0322883172561629,0.0349882482148579,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,7,kneeling,LPA,SED,40,7464,1946,0.2607181136120043,0.2207351710922619,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,7,kneeling,LPA,LPA,40,7464,4118,0.5517148981779206,0.5196770461930353,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,7,kneeling,LPA,MVPA,40,7464,1159,0.1552786709539121,0.2245995344998447,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,8,lie down,SED,CARRIED,20,488,13,0.026639344262295,0.0850994662785055,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,8,lie down,SED,SED,20,488,89,0.1823770491803278,0.1754641624240566,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,8,lie down,SED,LPA,20,488,282,0.5778688524590164,0.2600527947300491,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,8,lie down,SED,MVPA,20,488,104,0.2131147540983606,0.4793835765673885,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,9,picked up,CARRIED,CARRIED,47,1163,982,0.8443680137575237,0.873086985021897,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,9,picked up,CARRIED,SED,47,1163,25,0.0214961306964746,0.0166448257368226,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,9,picked up,CARRIED,LPA,47,1163,60,0.0515907136715391,0.0419689416147795,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,9,picked up,CARRIED,MVPA,47,1163,96,0.0825451418744626,0.068299247626501,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,10,pushed on toy,SED,CARRIED,2,149,1,0.0067114093959731,0.0052083333333333,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,10,pushed on toy,SED,SED,2,149,69,0.4630872483221476,0.4185338050314465,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,10,pushed on toy,SED,LPA,2,149,74,0.4966442953020134,0.5290880503144654,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,10,pushed on toy,SED,MVPA,2,149,5,0.0335570469798657,0.0471698113207547,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,11,ride a ride-on toy,MVPA,CARRIED,5,693,39,0.0562770562770562,0.0608543417366946,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,11,ride a ride-on toy,MVPA,SED,5,693,233,0.3362193362193362,0.3021802054154995,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,11,ride a ride-on toy,MVPA,LPA,5,693,365,0.5266955266955267,0.5752667373255609,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,11,ride a ride-on toy,MVPA,MVPA,5,693,56,0.0808080808080808,0.0616987155222449,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,12,roll around,MVPA,CARRIED,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,12,roll around,MVPA,SED,1,4,4,1.0,1.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,12,roll around,MVPA,LPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,12,roll around,MVPA,MVPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,13,run,MVPA,CARRIED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,13,run,MVPA,SED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,13,run,MVPA,LPA,4,126,1,0.0079365079365079,0.0043103448275862,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,13,run,MVPA,MVPA,4,126,125,0.992063492063492,0.9956896551724138,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,14,set down,CARRIED,CARRIED,47,1002,570,0.5688622754491018,0.5687512014499188,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,14,set down,CARRIED,SED,47,1002,68,0.0678642714570858,0.0645339366417619,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,14,set down,CARRIED,LPA,47,1002,139,0.1387225548902195,0.1412489544521811,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,14,set down,CARRIED,MVPA,47,1002,225,0.2245508982035928,0.2254659074561379,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,15,sit down (stand to sit),LPA,CARRIED,36,463,57,0.1231101511879049,0.1093893363219326,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,15,sit down (stand to sit),LPA,SED,36,463,60,0.1295896328293736,0.1392454425288624,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,15,sit down (stand to sit),LPA,LPA,36,463,149,0.3218142548596112,0.2888416008171323,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,15,sit down (stand to sit),LPA,MVPA,36,463,197,0.4254859611231101,0.4625236203320726,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,16,sitting,SED,CARRIED,47,28218,766,0.027145793465164,0.0363712897753598,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,16,sitting,SED,SED,47,28218,22280,0.7895669430859735,0.7448091157467294,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,16,sitting,SED,LPA,47,28218,4187,0.1483804663689843,0.1715114851646355,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,16,sitting,SED,MVPA,47,28218,985,0.034906797079878,0.0473081093132755,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,17,slide down a surface,MVPA,CARRIED,23,420,74,0.1761904761904762,0.2206786525008457,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,17,slide down a surface,MVPA,SED,23,420,45,0.1071428571428571,0.0888231555569837,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,17,slide down a surface,MVPA,LPA,23,420,76,0.1809523809523809,0.1718160040043299,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,17,slide down a surface,MVPA,MVPA,23,420,225,0.5357142857142857,0.5186821879378407,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,18,slide down slide,MVPA,CARRIED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,18,slide down slide,MVPA,SED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,18,slide down slide,MVPA,LPA,1,7,1,0.1428571428571428,0.1428571428571428,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,18,slide down slide,MVPA,MVPA,1,7,6,0.8571428571428571,0.8571428571428571,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,19,squatting,LPA,CARRIED,39,2973,128,0.0430541540531449,0.0725587420863092,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,19,squatting,LPA,SED,39,2973,176,0.0591994618230743,0.0929047833615188,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,19,squatting,LPA,LPA,39,2973,1846,0.6209216279852001,0.6097291119186656,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,19,squatting,LPA,MVPA,39,2973,823,0.2768247561385805,0.2248073626335063,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,20,stand up (sit to stand),LPA,CARRIED,43,2356,252,0.1069609507640067,0.1241921919514815,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,20,stand up (sit to stand),LPA,SED,43,2356,176,0.0747028862478777,0.0757853812695915,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,20,stand up (sit to stand),LPA,LPA,43,2356,987,0.4189303904923599,0.4454741592787899,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,20,stand up (sit to stand),LPA,MVPA,43,2356,941,0.3994057724957555,0.354548267500137,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,21,standing,LPA,CARRIED,44,24372,394,0.0161660922369932,0.0205485162230948,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,21,standing,LPA,SED,44,24372,3149,0.1292056458230756,0.1105568007320107,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,21,standing,LPA,LPA,44,24372,17715,0.7268586903003447,0.731993751050524,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,21,standing,LPA,MVPA,44,24372,3114,0.1277695716395864,0.1369009319943705,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,22,supported walking,MVPA,CARRIED,39,4594,60,0.0130605137135393,0.0116446531956435,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,22,supported walking,MVPA,SED,39,4594,44,0.0095777100565955,0.0165819624908486,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,22,supported walking,MVPA,LPA,39,4594,1258,0.2738354375272094,0.3115774393335916,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,22,supported walking,MVPA,MVPA,39,4594,3232,0.7035263387026557,0.6601959449799161,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,23,walk,MVPA,CARRIED,25,15988,191,0.0119464598448836,0.0154543297264578,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,23,walk,MVPA,SED,25,15988,166,0.0103827870903177,0.01324576293513,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,23,walk,MVPA,LPA,25,15988,1525,0.0953840380285214,0.1057483306246274,four-class prediction conditional on fine activity; not fine-activity classification
+RandomForest,23,walk,MVPA,MVPA,25,15988,14106,0.8822867150362772,0.8655515767137846,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,0,carried by adult,CARRIED,CARRIED,45,5904,5052,0.8556910569105691,0.8501079810469732,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,0,carried by adult,CARRIED,SED,45,5904,572,0.0968834688346883,0.0788240378491314,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,0,carried by adult,CARRIED,LPA,45,5904,210,0.0355691056910569,0.0514520647137663,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,0,carried by adult,CARRIED,MVPA,45,5904,70,0.0118563685636856,0.019615916390129,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,1,climb down,MVPA,CARRIED,8,261,5,0.0191570881226053,0.0173611111111111,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,1,climb down,MVPA,SED,8,261,26,0.0996168582375478,0.1686987967229902,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,1,climb down,MVPA,LPA,8,261,86,0.3295019157088122,0.1874039938556067,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,1,climb down,MVPA,MVPA,8,261,144,0.5517241379310345,0.6265360983102919,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,2,climb up,MVPA,CARRIED,32,3024,51,0.0168650793650793,0.0298341755355376,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,2,climb up,MVPA,SED,32,3024,100,0.033068783068783,0.0626215105550313,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,2,climb up,MVPA,LPA,32,3024,997,0.3296957671957672,0.3680000407264724,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,2,climb up,MVPA,MVPA,32,3024,1876,0.6203703703703703,0.5395442731829586,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,3,crawl,MVPA,CARRIED,38,7670,112,0.0146023468057366,0.010797783747113,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,3,crawl,MVPA,SED,38,7670,1296,0.1689700130378096,0.0991603487361075,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,3,crawl,MVPA,LPA,38,7670,1037,0.1352020860495436,0.1444379150086794,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,3,crawl,MVPA,MVPA,38,7670,5225,0.68122555410691,0.7456039525080999,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,5,held by adult,SED,CARRIED,35,3186,942,0.295668549905838,0.4183258104290416,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,5,held by adult,SED,SED,35,3186,1703,0.534526051475204,0.3983712146397347,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,5,held by adult,SED,LPA,35,3186,463,0.145323289391086,0.1325847965449992,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,5,held by adult,SED,MVPA,35,3186,78,0.0244821092278719,0.0507181783862244,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,6,jumping,MVPA,CARRIED,3,57,8,0.1403508771929824,0.2666666666666666,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,6,jumping,MVPA,SED,3,57,2,0.0350877192982456,0.0666666666666666,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,6,jumping,MVPA,LPA,3,57,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,6,jumping,MVPA,MVPA,3,57,47,0.8245614035087719,0.6666666666666666,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,7,kneeling,LPA,CARRIED,40,7464,235,0.0314844587352625,0.0312019879256476,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,7,kneeling,LPA,SED,40,7464,2044,0.2738478027867095,0.2349962674224801,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,7,kneeling,LPA,LPA,40,7464,4030,0.539924973204716,0.5282091783445673,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,7,kneeling,LPA,MVPA,40,7464,1155,0.1547427652733119,0.205592566307305,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,8,lie down,SED,CARRIED,20,488,12,0.0245901639344262,0.0750994662785055,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,8,lie down,SED,SED,20,488,101,0.2069672131147541,0.2568945458956376,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,8,lie down,SED,LPA,20,488,266,0.5450819672131147,0.1986838153602415,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,8,lie down,SED,MVPA,20,488,109,0.2233606557377049,0.4693221724656153,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,9,picked up,CARRIED,CARRIED,47,1163,967,0.8314703353396389,0.863958135377553,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,9,picked up,CARRIED,SED,47,1163,34,0.0292347377472055,0.0272231369725672,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,9,picked up,CARRIED,LPA,47,1163,85,0.0730868443680137,0.0547192897374681,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,9,picked up,CARRIED,MVPA,47,1163,77,0.0662080825451418,0.0540994379124118,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,10,pushed on toy,SED,CARRIED,2,149,2,0.0134228187919463,0.0104166666666666,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,10,pushed on toy,SED,SED,2,149,66,0.4429530201342282,0.398683176100629,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,10,pushed on toy,SED,LPA,2,149,69,0.4630872483221476,0.4776926100628931,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,10,pushed on toy,SED,MVPA,2,149,12,0.0805369127516778,0.1132075471698113,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,11,ride a ride-on toy,MVPA,CARRIED,5,693,30,0.0432900432900432,0.0462838468720821,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,11,ride a ride-on toy,MVPA,SED,5,693,209,0.3015873015873015,0.2697619047619047,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,11,ride a ride-on toy,MVPA,LPA,5,693,370,0.5339105339105339,0.5886391854038914,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,11,ride a ride-on toy,MVPA,MVPA,5,693,84,0.1212121212121212,0.0953150629621217,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,12,roll around,MVPA,CARRIED,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,12,roll around,MVPA,SED,1,4,4,1.0,1.0,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,12,roll around,MVPA,LPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,12,roll around,MVPA,MVPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,13,run,MVPA,CARRIED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,13,run,MVPA,SED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,13,run,MVPA,LPA,4,126,2,0.0158730158730158,0.0320881226053639,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,13,run,MVPA,MVPA,4,126,124,0.984126984126984,0.967911877394636,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,14,set down,CARRIED,CARRIED,47,1002,587,0.5858283433133733,0.5917979763349092,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,14,set down,CARRIED,SED,47,1002,59,0.0588822355289421,0.0529352128289953,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,14,set down,CARRIED,LPA,47,1002,151,0.1506986027944112,0.162176512263875,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,14,set down,CARRIED,MVPA,47,1002,205,0.2045908183632734,0.1930902985722203,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,15,sit down (stand to sit),LPA,CARRIED,36,463,51,0.1101511879049676,0.0916769073729445,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,15,sit down (stand to sit),LPA,SED,36,463,73,0.1576673866090712,0.169688564908225,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,15,sit down (stand to sit),LPA,LPA,36,463,160,0.345572354211663,0.3390311707059844,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,15,sit down (stand to sit),LPA,MVPA,36,463,179,0.386609071274298,0.399603357012846,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,16,sitting,SED,CARRIED,47,28218,599,0.0212275852292862,0.0254714464524343,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,16,sitting,SED,SED,47,28218,22691,0.8041321142533134,0.7686004803803737,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,16,sitting,SED,LPA,47,28218,4043,0.1432773407045148,0.166690431861928,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,16,sitting,SED,MVPA,47,28218,885,0.0313629598128853,0.039237641305264,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,17,slide down a surface,MVPA,CARRIED,23,420,77,0.1833333333333333,0.2237942263364061,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,17,slide down a surface,MVPA,SED,23,420,46,0.1095238095238095,0.1005100704458856,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,17,slide down a surface,MVPA,LPA,23,420,92,0.219047619047619,0.1874710482484893,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,17,slide down a surface,MVPA,MVPA,23,420,205,0.4880952380952381,0.488224654969219,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,18,slide down slide,MVPA,CARRIED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,18,slide down slide,MVPA,SED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,18,slide down slide,MVPA,LPA,1,7,1,0.1428571428571428,0.1428571428571428,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,18,slide down slide,MVPA,MVPA,1,7,6,0.8571428571428571,0.8571428571428571,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,19,squatting,LPA,CARRIED,39,2973,108,0.036326942482341,0.0637569056040481,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,19,squatting,LPA,SED,39,2973,217,0.0729902455432223,0.1104372501668973,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,19,squatting,LPA,LPA,39,2973,1927,0.6481668348469559,0.6318676212899165,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,19,squatting,LPA,MVPA,39,2973,721,0.2425159771274806,0.1939382229391379,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,20,stand up (sit to stand),LPA,CARRIED,43,2356,226,0.0959252971137521,0.1126825412721563,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,20,stand up (sit to stand),LPA,SED,43,2356,168,0.0713073005093378,0.0687204843296291,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,20,stand up (sit to stand),LPA,LPA,43,2356,1071,0.4545840407470288,0.4927388834027577,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,20,stand up (sit to stand),LPA,MVPA,43,2356,891,0.3781833616298811,0.3258580909954569,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,21,standing,LPA,CARRIED,44,24372,366,0.0150172328902018,0.0202271318757902,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,21,standing,LPA,SED,44,24372,2865,0.1175529295913343,0.1040367560862873,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,21,standing,LPA,LPA,44,24372,18015,0.7391678975873953,0.7401918555962201,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,21,standing,LPA,MVPA,44,24372,3126,0.1282619399310684,0.1355442564417022,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,22,supported walking,MVPA,CARRIED,39,4594,50,0.0108837614279495,0.0147355701453341,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,22,supported walking,MVPA,SED,39,4594,51,0.0111014366565084,0.0197888915464688,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,22,supported walking,MVPA,LPA,39,4594,1344,0.2925555071832825,0.3020609891201794,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,22,supported walking,MVPA,MVPA,39,4594,3149,0.6854592947322594,0.6634145491880176,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,23,walk,MVPA,CARRIED,25,15988,165,0.0103202401801351,0.0121977749667732,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,23,walk,MVPA,SED,25,15988,215,0.0134475856892669,0.0183175346310523,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,23,walk,MVPA,LPA,25,15988,1352,0.0845634225669252,0.0948831106912864,four-class prediction conditional on fine activity; not fine-activity classification
+XGBoost,23,walk,MVPA,MVPA,25,15988,14256,0.8916687515636728,0.874601579710888,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,0,carried by adult,CARRIED,CARRIED,45,5904,4926,0.834349593495935,0.8395265450450645,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,0,carried by adult,CARRIED,SED,45,5904,753,0.127540650406504,0.1057411870430542,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,0,carried by adult,CARRIED,LPA,45,5904,183,0.0309959349593495,0.0481724436171985,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,0,carried by adult,CARRIED,MVPA,45,5904,42,0.0071138211382113,0.0065598242946828,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,1,climb down,MVPA,CARRIED,8,261,14,0.053639846743295,0.0773809523809523,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,1,climb down,MVPA,SED,8,261,35,0.1340996168582375,0.1079189068100358,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,1,climb down,MVPA,LPA,8,261,89,0.3409961685823754,0.3041314644137224,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,1,climb down,MVPA,MVPA,8,261,123,0.4712643678160919,0.5105686763952892,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,2,climb up,MVPA,CARRIED,32,3024,29,0.009589947089947,0.0076901390941631,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,2,climb up,MVPA,SED,32,3024,96,0.0317460317460317,0.046408161404336,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,2,climb up,MVPA,LPA,32,3024,1181,0.390542328042328,0.47118312708206,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,2,climb up,MVPA,MVPA,32,3024,1718,0.5681216931216931,0.4747185724194407,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,3,crawl,MVPA,CARRIED,38,7670,106,0.0138200782268578,0.0070562235219569,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,3,crawl,MVPA,SED,38,7670,1644,0.214341590612777,0.1206961201588989,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,3,crawl,MVPA,LPA,38,7670,1095,0.1427640156453715,0.1771235119337871,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,3,crawl,MVPA,MVPA,38,7670,4825,0.6290743155149935,0.6951241443853571,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,5,held by adult,SED,CARRIED,35,3186,844,0.2649089767733835,0.3629720775886396,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,5,held by adult,SED,SED,35,3186,1835,0.5759573132454489,0.48918348259012,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,5,held by adult,SED,LPA,35,3186,458,0.1437539234149403,0.1288676206381102,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,5,held by adult,SED,MVPA,35,3186,49,0.0153797865662272,0.0189768191831301,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,6,jumping,MVPA,CARRIED,3,57,8,0.1403508771929824,0.2666666666666666,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,6,jumping,MVPA,SED,3,57,1,0.0175438596491228,0.009009009009009,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,6,jumping,MVPA,LPA,3,57,24,0.4210526315789473,0.3135135135135135,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,6,jumping,MVPA,MVPA,3,57,24,0.4210526315789473,0.4108108108108108,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,7,kneeling,LPA,CARRIED,40,7464,127,0.0170150053590568,0.0174338991907276,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,7,kneeling,LPA,SED,40,7464,2030,0.2719721329046088,0.2441955451860925,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,7,kneeling,LPA,LPA,40,7464,4379,0.5866827438370846,0.5656844777048239,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,7,kneeling,LPA,MVPA,40,7464,928,0.1243301178992497,0.1726860779183559,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,8,lie down,SED,CARRIED,20,488,3,0.0061475409836065,0.05,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,8,lie down,SED,SED,20,488,219,0.4487704918032787,0.2951879246836678,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,8,lie down,SED,LPA,20,488,193,0.3954918032786885,0.3008728755533713,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,8,lie down,SED,MVPA,20,488,73,0.1495901639344262,0.3539391997629609,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,9,picked up,CARRIED,CARRIED,47,1163,865,0.7437661220980224,0.7896737508308136,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,9,picked up,CARRIED,SED,47,1163,73,0.0627687016337059,0.0508225187374288,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,9,picked up,CARRIED,LPA,47,1163,154,0.1324161650902837,0.1054858900159168,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,9,picked up,CARRIED,MVPA,47,1163,71,0.0610490111779879,0.0540178404158407,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,10,pushed on toy,SED,CARRIED,2,149,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,10,pushed on toy,SED,SED,2,149,99,0.6644295302013423,0.6170400943396226,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,10,pushed on toy,SED,LPA,2,149,12,0.0805369127516778,0.1005306603773584,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,10,pushed on toy,SED,MVPA,2,149,38,0.2550335570469799,0.2824292452830189,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,11,ride a ride-on toy,MVPA,CARRIED,5,693,4,0.0057720057720057,0.0063492063492063,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,11,ride a ride-on toy,MVPA,SED,5,693,389,0.5613275613275613,0.5392141721553487,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,11,ride a ride-on toy,MVPA,LPA,5,693,180,0.2597402597402597,0.3036853660383072,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,11,ride a ride-on toy,MVPA,MVPA,5,693,120,0.1731601731601731,0.1507512554571378,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,12,roll around,MVPA,CARRIED,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,12,roll around,MVPA,SED,1,4,4,1.0,1.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,12,roll around,MVPA,LPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,12,roll around,MVPA,MVPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,13,run,MVPA,CARRIED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,13,run,MVPA,SED,4,126,2,0.0158730158730158,0.0086206896551724,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,13,run,MVPA,LPA,4,126,1,0.0079365079365079,0.0092592592592592,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,13,run,MVPA,MVPA,4,126,123,0.9761904761904762,0.9821200510855684,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,14,set down,CARRIED,CARRIED,47,1002,616,0.6147704590818364,0.6442516254460543,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,14,set down,CARRIED,SED,47,1002,89,0.0888223552894211,0.0759855025133084,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,14,set down,CARRIED,LPA,47,1002,165,0.1646706586826347,0.1524457046844274,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,14,set down,CARRIED,MVPA,47,1002,132,0.1317365269461078,0.1273171673562098,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,15,sit down (stand to sit),LPA,CARRIED,36,463,38,0.0820734341252699,0.0829061153869337,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,15,sit down (stand to sit),LPA,SED,36,463,56,0.120950323974082,0.1555656843652883,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,15,sit down (stand to sit),LPA,LPA,36,463,240,0.5183585313174947,0.4901280903350831,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,15,sit down (stand to sit),LPA,MVPA,36,463,129,0.2786177105831533,0.2714001099126948,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,16,sitting,SED,CARRIED,47,28218,199,0.0070522361613154,0.0067174518196246,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,16,sitting,SED,SED,47,28218,24418,0.8653341838542774,0.832772443668817,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,16,sitting,SED,LPA,47,28218,2600,0.0921397689418102,0.1180660060414671,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,16,sitting,SED,MVPA,47,28218,1001,0.0354738110425969,0.0424440984700913,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,17,slide down a surface,MVPA,CARRIED,23,420,39,0.0928571428571428,0.1257430661051606,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,17,slide down a surface,MVPA,SED,23,420,81,0.1928571428571428,0.1550241015921326,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,17,slide down a surface,MVPA,LPA,23,420,101,0.2404761904761904,0.2418805625693596,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,17,slide down a surface,MVPA,MVPA,23,420,199,0.4738095238095238,0.4773522697333471,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,18,slide down slide,MVPA,CARRIED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,18,slide down slide,MVPA,SED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,18,slide down slide,MVPA,LPA,1,7,2,0.2857142857142857,0.2857142857142857,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,18,slide down slide,MVPA,MVPA,1,7,5,0.7142857142857143,0.7142857142857143,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,19,squatting,LPA,CARRIED,39,2973,40,0.0134544231416078,0.0331164941730225,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,19,squatting,LPA,SED,39,2973,236,0.079381096535486,0.1027294420029071,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,19,squatting,LPA,LPA,39,2973,2348,0.789774638412378,0.7582869643441956,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,19,squatting,LPA,MVPA,39,2973,349,0.117389841910528,0.1058670994798748,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,20,stand up (sit to stand),LPA,CARRIED,43,2356,42,0.0178268251273344,0.0185366409956642,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,20,stand up (sit to stand),LPA,SED,43,2356,182,0.0772495755517826,0.0788850303582118,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,20,stand up (sit to stand),LPA,LPA,43,2356,1516,0.6434634974533107,0.6667699995530392,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,20,stand up (sit to stand),LPA,MVPA,43,2356,616,0.2614601018675722,0.2358083290930845,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,21,standing,LPA,CARRIED,44,24372,178,0.0073034629903167,0.0089959391729615,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,21,standing,LPA,SED,44,24372,1349,0.0553504021007713,0.0506212501815164,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,21,standing,LPA,LPA,44,24372,20238,0.8303791235844412,0.8267478863515798,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,21,standing,LPA,MVPA,44,24372,2607,0.1069670113244707,0.1136349242939421,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,22,supported walking,MVPA,CARRIED,39,4594,22,0.0047888550282977,0.015977973102017,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,22,supported walking,MVPA,SED,39,4594,34,0.0074009577710056,0.009869823021081,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,22,supported walking,MVPA,LPA,39,4594,1431,0.3114932520679146,0.3354143827686989,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,22,supported walking,MVPA,MVPA,39,4594,3107,0.6763169351327819,0.6387378211082032,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,23,walk,MVPA,CARRIED,25,15988,52,0.0032524393294971,0.0033805304950669,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,23,walk,MVPA,SED,25,15988,208,0.0130097573179884,0.0150027112127306,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,23,walk,MVPA,LPA,25,15988,1607,0.1005128846634976,0.1179140973361201,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 pretrained,23,walk,MVPA,MVPA,25,15988,14121,0.8832249186890168,0.8637026609560823,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,0,carried by adult,CARRIED,CARRIED,45,5904,5289,0.8958333333333334,0.89815182926199,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,0,carried by adult,CARRIED,SED,45,5904,522,0.0884146341463414,0.0660265399195002,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,0,carried by adult,CARRIED,LPA,45,5904,84,0.0142276422764227,0.0344840529816291,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,0,carried by adult,CARRIED,MVPA,45,5904,9,0.0015243902439024,0.0013375778368804,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,1,climb down,MVPA,CARRIED,8,261,17,0.0651340996168582,0.087797619047619,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,1,climb down,MVPA,SED,8,261,44,0.1685823754789272,0.1678587429595494,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,1,climb down,MVPA,LPA,8,261,76,0.2911877394636015,0.2333189324116743,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,1,climb down,MVPA,MVPA,8,261,124,0.475095785440613,0.5110247055811572,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,2,climb up,MVPA,CARRIED,32,3024,37,0.0122354497354497,0.0097444322742278,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,2,climb up,MVPA,SED,32,3024,76,0.0251322751322751,0.0366357967250358,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,2,climb up,MVPA,LPA,32,3024,1107,0.3660714285714285,0.4285065315264162,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,2,climb up,MVPA,MVPA,32,3024,1804,0.5965608465608465,0.5251132394743201,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,3,crawl,MVPA,CARRIED,38,7670,123,0.0160365058670143,0.0103061469049264,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,3,crawl,MVPA,SED,38,7670,1659,0.2162972620599739,0.1268785587088804,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,3,crawl,MVPA,LPA,38,7670,912,0.1189048239895697,0.1393977375160774,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,3,crawl,MVPA,MVPA,38,7670,4976,0.648761408083442,0.7234175568701157,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,5,held by adult,SED,CARRIED,35,3186,1112,0.3490269930947897,0.4911342588608428,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,5,held by adult,SED,SED,35,3186,1750,0.549278091650973,0.4130807040087571,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,5,held by adult,SED,LPA,35,3186,290,0.0910232266164469,0.0849398107913351,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,5,held by adult,SED,MVPA,35,3186,34,0.0106716886377903,0.010845226339065,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,6,jumping,MVPA,CARRIED,3,57,8,0.1403508771929824,0.2666666666666666,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,6,jumping,MVPA,SED,3,57,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,6,jumping,MVPA,LPA,3,57,24,0.4210526315789473,0.3135135135135135,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,6,jumping,MVPA,MVPA,3,57,25,0.4385964912280701,0.4198198198198198,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,7,kneeling,LPA,CARRIED,40,7464,179,0.0239817792068595,0.0210345547381426,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,7,kneeling,LPA,SED,40,7464,1890,0.2532154340836013,0.2308062065872125,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,7,kneeling,LPA,LPA,40,7464,4341,0.5815916398713826,0.5586572713038349,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,7,kneeling,LPA,MVPA,40,7464,1054,0.1412111468381565,0.1895019673708098,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,8,lie down,SED,CARRIED,20,488,4,0.0081967213114754,0.0533333333333333,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,8,lie down,SED,SED,20,488,229,0.4692622950819672,0.3501741777113817,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,8,lie down,SED,LPA,20,488,172,0.3524590163934426,0.1668867162577379,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,8,lie down,SED,MVPA,20,488,83,0.1700819672131147,0.4296057726975469,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,9,picked up,CARRIED,CARRIED,47,1163,912,0.7841788478073947,0.8234218730721365,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,9,picked up,CARRIED,SED,47,1163,80,0.0687876182287188,0.0529866047819384,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,9,picked up,CARRIED,LPA,47,1163,114,0.0980223559759243,0.0819991486206255,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,9,picked up,CARRIED,MVPA,47,1163,57,0.0490111779879621,0.0415923735252995,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,10,pushed on toy,SED,CARRIED,2,149,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,10,pushed on toy,SED,SED,2,149,114,0.7651006711409396,0.7036163522012578,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,10,pushed on toy,SED,LPA,2,149,9,0.0604026845637583,0.0849056603773584,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,10,pushed on toy,SED,MVPA,2,149,26,0.174496644295302,0.2114779874213836,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,11,ride a ride-on toy,MVPA,CARRIED,5,693,10,0.0144300144300144,0.0238095238095238,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,11,ride a ride-on toy,MVPA,SED,5,693,425,0.6132756132756133,0.6645891690009338,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,11,ride a ride-on toy,MVPA,LPA,5,693,138,0.1991341991341991,0.1703881192116486,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,11,ride a ride-on toy,MVPA,MVPA,5,693,120,0.1731601731601731,0.1412131879778938,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,12,roll around,MVPA,CARRIED,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,12,roll around,MVPA,SED,1,4,4,1.0,1.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,12,roll around,MVPA,LPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,12,roll around,MVPA,MVPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,13,run,MVPA,CARRIED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,13,run,MVPA,SED,4,126,2,0.0158730158730158,0.0086206896551724,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,13,run,MVPA,LPA,4,126,1,0.0079365079365079,0.0043103448275862,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,13,run,MVPA,MVPA,4,126,123,0.9761904761904762,0.9870689655172412,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,14,set down,CARRIED,CARRIED,47,1002,754,0.7524950099800399,0.7662268635303479,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,14,set down,CARRIED,SED,47,1002,65,0.0648702594810379,0.0671587258513664,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,14,set down,CARRIED,LPA,47,1002,94,0.0938123752495009,0.0850044901946494,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,14,set down,CARRIED,MVPA,47,1002,89,0.0888223552894211,0.081609920423636,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,15,sit down (stand to sit),LPA,CARRIED,36,463,24,0.0518358531317494,0.0627664655605832,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,15,sit down (stand to sit),LPA,SED,36,463,49,0.1058315334773218,0.1611271655587306,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,15,sit down (stand to sit),LPA,LPA,36,463,278,0.6004319654427646,0.5372461148996708,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,15,sit down (stand to sit),LPA,MVPA,36,463,112,0.2419006479481641,0.2388602539810154,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,16,sitting,SED,CARRIED,47,28218,306,0.0108441420369976,0.0117078867630724,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,16,sitting,SED,SED,47,28218,24791,0.8785526968601601,0.8526264556267541,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,16,sitting,SED,LPA,47,28218,2252,0.0798072152526756,0.0956707148871573,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,16,sitting,SED,MVPA,47,28218,869,0.0307959458501665,0.0399949427230162,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,17,slide down a surface,MVPA,CARRIED,23,420,53,0.1261904761904762,0.1725993048445599,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,17,slide down a surface,MVPA,SED,23,420,83,0.1976190476190476,0.1579755502889628,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,17,slide down a surface,MVPA,LPA,23,420,82,0.1952380952380952,0.1929471110401807,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,17,slide down a surface,MVPA,MVPA,23,420,202,0.4809523809523809,0.4764780338262965,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,18,slide down slide,MVPA,CARRIED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,18,slide down slide,MVPA,SED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,18,slide down slide,MVPA,LPA,1,7,1,0.1428571428571428,0.1428571428571428,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,18,slide down slide,MVPA,MVPA,1,7,6,0.8571428571428571,0.8571428571428571,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,19,squatting,LPA,CARRIED,39,2973,41,0.013790783720148,0.035280583867124,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,19,squatting,LPA,SED,39,2973,191,0.0642448705011772,0.0776123660598551,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,19,squatting,LPA,LPA,39,2973,2345,0.7887655566767575,0.7931434175555063,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,19,squatting,LPA,MVPA,39,2973,396,0.1331987891019172,0.0939636325175145,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,20,stand up (sit to stand),LPA,CARRIED,43,2356,46,0.0195246179966044,0.0175012686287875,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,20,stand up (sit to stand),LPA,SED,43,2356,236,0.100169779286927,0.100779329821429,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,20,stand up (sit to stand),LPA,LPA,43,2356,1470,0.6239388794567062,0.6484880699741473,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,20,stand up (sit to stand),LPA,MVPA,43,2356,604,0.2563667232597623,0.233231331575636,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,21,standing,LPA,CARRIED,44,24372,227,0.0093139668472017,0.0133365035900777,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,21,standing,LPA,SED,44,24372,1239,0.0508370260955194,0.0471132679745899,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,21,standing,LPA,LPA,44,24372,20398,0.8369440341375349,0.8354393733895243,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,21,standing,LPA,MVPA,44,24372,2508,0.1029049729197439,0.1041108550458077,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,22,supported walking,MVPA,CARRIED,39,4594,47,0.0102307357422725,0.0283804585889112,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,22,supported walking,MVPA,SED,39,4594,25,0.0054418807139747,0.0097281191564927,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,22,supported walking,MVPA,LPA,39,4594,1368,0.2977797126686983,0.3140499502125591,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,22,supported walking,MVPA,MVPA,39,4594,3154,0.6865476708750544,0.6478414720420367,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,23,walk,MVPA,CARRIED,25,15988,70,0.0043782837127845,0.0050423299694124,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,23,walk,MVPA,SED,25,15988,209,0.0130723042281711,0.0158449065882814,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,23,walk,MVPA,LPA,25,15988,1548,0.096822616962722,0.1114833539040787,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5+MS-TCN++,23,walk,MVPA,MVPA,25,15988,14161,0.8857267950963222,0.8676294095382273,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,0,carried by adult,CARRIED,CARRIED,45,5904,5046,0.8546747967479674,0.8501016351488568,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,0,carried by adult,CARRIED,SED,45,5904,727,0.1231368563685636,0.1070728425480692,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,0,carried by adult,CARRIED,LPA,45,5904,106,0.0179539295392953,0.0385638116970945,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,0,carried by adult,CARRIED,MVPA,45,5904,25,0.0042344173441734,0.0042617106059795,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,1,climb down,MVPA,CARRIED,8,261,13,0.0498084291187739,0.1026785714285714,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,1,climb down,MVPA,SED,8,261,34,0.1302681992337164,0.1328605030721966,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,1,climb down,MVPA,LPA,8,261,51,0.1954022988505747,0.0993783602150537,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,1,climb down,MVPA,MVPA,8,261,163,0.6245210727969349,0.6650825652841782,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,2,climb up,MVPA,CARRIED,32,3024,50,0.0165343915343915,0.0453878721537769,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,2,climb up,MVPA,SED,32,3024,83,0.0274470899470899,0.0262689784438012,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,2,climb up,MVPA,LPA,32,3024,777,0.2569444444444444,0.3126044303029852,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,2,climb up,MVPA,MVPA,32,3024,2114,0.6990740740740741,0.6157387190994366,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,3,crawl,MVPA,CARRIED,38,7670,405,0.0528031290743155,0.0147862382161631,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,3,crawl,MVPA,SED,38,7670,804,0.1048239895697522,0.0806259806914352,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,3,crawl,MVPA,LPA,38,7670,1040,0.135593220338983,0.1622902848934742,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,3,crawl,MVPA,MVPA,38,7670,5421,0.7067796610169491,0.7422974961989274,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,5,held by adult,SED,CARRIED,35,3186,1108,0.3477715003138732,0.4774607556242122,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,5,held by adult,SED,SED,35,3186,1776,0.5574387947269304,0.4332909531027434,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,5,held by adult,SED,LPA,35,3186,254,0.0797237915881983,0.0732007764619075,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,5,held by adult,SED,MVPA,35,3186,48,0.0150659133709981,0.0160475148111368,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,6,jumping,MVPA,CARRIED,3,57,8,0.1403508771929824,0.2666666666666666,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,6,jumping,MVPA,SED,3,57,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,6,jumping,MVPA,LPA,3,57,14,0.2456140350877192,0.1747747747747747,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,6,jumping,MVPA,MVPA,3,57,35,0.6140350877192983,0.5585585585585585,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,7,kneeling,LPA,CARRIED,40,7464,157,0.0210342979635584,0.0204977409440885,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,7,kneeling,LPA,SED,40,7464,2038,0.2730439442658092,0.2505902950872055,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,7,kneeling,LPA,LPA,40,7464,4119,0.5518488745980707,0.567087909212459,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,7,kneeling,LPA,MVPA,40,7464,1150,0.1540728831725616,0.1618240547562468,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,8,lie down,SED,CARRIED,20,488,20,0.040983606557377,0.1110917030567685,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,8,lie down,SED,SED,20,488,114,0.2336065573770492,0.2343914582506285,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,8,lie down,SED,LPA,20,488,275,0.5635245901639344,0.3614546943231441,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,8,lie down,SED,MVPA,20,488,79,0.1618852459016393,0.2930621443694588,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,9,picked up,CARRIED,CARRIED,47,1163,882,0.7583834909716252,0.7997612504640677,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,9,picked up,CARRIED,SED,47,1163,77,0.0662080825451418,0.0604998325154469,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,9,picked up,CARRIED,LPA,47,1163,98,0.0842648323301805,0.0634605076927636,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,9,picked up,CARRIED,MVPA,47,1163,106,0.0911435941530524,0.0762784093277217,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,10,pushed on toy,SED,CARRIED,2,149,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,10,pushed on toy,SED,SED,2,149,70,0.4697986577181208,0.3772602201257861,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,10,pushed on toy,SED,LPA,2,149,29,0.1946308724832214,0.1848466981132075,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,10,pushed on toy,SED,MVPA,2,149,50,0.3355704697986577,0.4378930817610063,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,11,ride a ride-on toy,MVPA,CARRIED,5,693,18,0.0259740259740259,0.025027885027885,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,11,ride a ride-on toy,MVPA,SED,5,693,295,0.4256854256854256,0.3972584349054937,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,11,ride a ride-on toy,MVPA,LPA,5,693,191,0.2756132756132756,0.3361638529285588,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,11,ride a ride-on toy,MVPA,MVPA,5,693,189,0.2727272727272727,0.2415498271380624,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,12,roll around,MVPA,CARRIED,1,4,2,0.5,0.5,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,12,roll around,MVPA,SED,1,4,1,0.25,0.25,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,12,roll around,MVPA,LPA,1,4,1,0.25,0.25,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,12,roll around,MVPA,MVPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,13,run,MVPA,CARRIED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,13,run,MVPA,SED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,13,run,MVPA,LPA,4,126,5,0.0396825396825396,0.0314495530012771,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,13,run,MVPA,MVPA,4,126,121,0.9603174603174603,0.9685504469987228,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,14,set down,CARRIED,CARRIED,47,1002,631,0.6297405189620758,0.6640735297584571,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,14,set down,CARRIED,SED,47,1002,84,0.0838323353293413,0.0811408223904587,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,14,set down,CARRIED,LPA,47,1002,131,0.1307385229540918,0.1095846537196597,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,14,set down,CARRIED,MVPA,47,1002,156,0.155688622754491,0.1452009941314244,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,15,sit down (stand to sit),LPA,CARRIED,36,463,26,0.0561555075593952,0.0694222389810625,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,15,sit down (stand to sit),LPA,SED,36,463,46,0.0993520518358531,0.1374877951567856,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,15,sit down (stand to sit),LPA,LPA,36,463,221,0.4773218142548596,0.4126605939431132,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,15,sit down (stand to sit),LPA,MVPA,36,463,170,0.367170626349892,0.3804293719190386,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,16,sitting,SED,CARRIED,47,28218,461,0.0163370898008363,0.018688343056397,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,16,sitting,SED,SED,47,28218,23487,0.8323410588985753,0.7843806286349749,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,16,sitting,SED,LPA,47,28218,3359,0.1190374937982847,0.1558081461801872,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,16,sitting,SED,MVPA,47,28218,911,0.0322843575023035,0.0411228821284407,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,17,slide down a surface,MVPA,CARRIED,23,420,45,0.1071428571428571,0.1582283731772058,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,17,slide down a surface,MVPA,SED,23,420,88,0.2095238095238095,0.1290605698452994,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,17,slide down a surface,MVPA,LPA,23,420,52,0.1238095238095238,0.1286835951124549,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,17,slide down a surface,MVPA,MVPA,23,420,235,0.5595238095238095,0.5840274618650397,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,18,slide down slide,MVPA,CARRIED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,18,slide down slide,MVPA,SED,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,18,slide down slide,MVPA,LPA,1,7,5,0.7142857142857143,0.7142857142857143,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,18,slide down slide,MVPA,MVPA,1,7,2,0.2857142857142857,0.2857142857142857,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,19,squatting,LPA,CARRIED,39,2973,40,0.0134544231416078,0.0211502262940014,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,19,squatting,LPA,SED,39,2973,169,0.0568449377732929,0.0994160140333169,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,19,squatting,LPA,LPA,39,2973,2393,0.8049108644466868,0.7760895001632024,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,19,squatting,LPA,MVPA,39,2973,371,0.1247897746384123,0.1033442595094792,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,20,stand up (sit to stand),LPA,CARRIED,43,2356,84,0.0356536502546689,0.0306253012455884,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,20,stand up (sit to stand),LPA,SED,43,2356,177,0.0751273344651952,0.066726738237884,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,20,stand up (sit to stand),LPA,LPA,43,2356,1385,0.5878607809847198,0.6372030082628033,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,20,stand up (sit to stand),LPA,MVPA,43,2356,710,0.3013582342954159,0.2654449522537242,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,21,standing,LPA,CARRIED,44,24372,226,0.0092729361562448,0.0112719701324286,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,21,standing,LPA,SED,44,24372,1006,0.0412768751025767,0.0490445632358261,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,21,standing,LPA,LPA,44,24372,20220,0.8296405711472181,0.8101655185180602,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,21,standing,LPA,MVPA,44,24372,2920,0.1198096175939602,0.1295179481136849,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,22,supported walking,MVPA,CARRIED,39,4594,39,0.0084893339138006,0.0133628375092457,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,22,supported walking,MVPA,SED,39,4594,20,0.0043535045711798,0.0134090819113979,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,22,supported walking,MVPA,LPA,39,4594,1189,0.2588158467566391,0.2937910979110735,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,22,supported walking,MVPA,MVPA,39,4594,3346,0.7283413147583805,0.6794369826682828,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,23,walk,MVPA,CARRIED,25,15988,106,0.0066299724793595,0.0068906058286105,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,23,walk,MVPA,SED,25,15988,164,0.0102576932699524,0.0125034659656934,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,23,walk,MVPA,LPA,25,15988,1482,0.092694520890668,0.1032093590610692,four-class prediction conditional on fine activity; not fine-activity classification
+MonoSelfPAB,23,walk,MVPA,MVPA,25,15988,14236,0.89041781336002,0.8773965691446267,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,0,carried by adult,CARRIED,CARRIED,45,5904,4866,0.8241869918699187,0.8287637628787152,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,0,carried by adult,CARRIED,SED,45,5904,592,0.1002710027100271,0.082090081086111,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,0,carried by adult,CARRIED,LPA,45,5904,390,0.0660569105691056,0.078256276229247,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,0,carried by adult,CARRIED,MVPA,45,5904,56,0.0094850948509485,0.0108898798059266,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,1,climb down,MVPA,CARRIED,8,261,2,0.0076628352490421,0.0069444444444444,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,1,climb down,MVPA,SED,8,261,34,0.1302681992337164,0.1568580389144905,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,1,climb down,MVPA,LPA,8,261,86,0.3295019157088122,0.1882320468509984,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,1,climb down,MVPA,MVPA,8,261,139,0.5325670498084292,0.6479654697900665,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,2,climb up,MVPA,CARRIED,32,3024,48,0.0158730158730158,0.0291821999641295,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,2,climb up,MVPA,SED,32,3024,159,0.052579365079365,0.0797664955013288,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,2,climb up,MVPA,LPA,32,3024,1072,0.3544973544973545,0.3601029572877752,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,2,climb up,MVPA,MVPA,32,3024,1745,0.5770502645502645,0.5309483472467664,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,3,crawl,MVPA,CARRIED,38,7670,103,0.0134289439374185,0.0083232068006039,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,3,crawl,MVPA,SED,38,7670,1386,0.1807040417209908,0.1118394803821992,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,3,crawl,MVPA,LPA,38,7670,1346,0.1754889178617992,0.2079023736978246,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,3,crawl,MVPA,MVPA,38,7670,4835,0.6303780964797914,0.6719349391193721,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,5,held by adult,SED,CARRIED,35,3186,1054,0.3308223477715003,0.4171223364516893,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,5,held by adult,SED,SED,35,3186,1467,0.4604519774011299,0.4096564024536092,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,5,held by adult,SED,LPA,35,3186,589,0.184871311989956,0.1484528027158997,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,5,held by adult,SED,MVPA,35,3186,76,0.0238543628374136,0.0247684583788017,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,6,jumping,MVPA,CARRIED,3,57,8,0.1403508771929824,0.2666666666666666,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,6,jumping,MVPA,SED,3,57,6,0.1052631578947368,0.054054054054054,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,6,jumping,MVPA,LPA,3,57,17,0.2982456140350877,0.2747747747747748,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,6,jumping,MVPA,MVPA,3,57,26,0.4561403508771929,0.4045045045045044,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,7,kneeling,LPA,CARRIED,40,7464,336,0.045016077170418,0.0374756352251204,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,7,kneeling,LPA,SED,40,7464,1974,0.2644694533762058,0.2332719443457946,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,7,kneeling,LPA,LPA,40,7464,3904,0.5230439442658092,0.5811338832456057,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,7,kneeling,LPA,MVPA,40,7464,1250,0.167470525187567,0.1481185371834791,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,8,lie down,SED,CARRIED,20,488,3,0.0061475409836065,0.0388888888888888,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,8,lie down,SED,SED,20,488,137,0.2807377049180328,0.125328876271332,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,8,lie down,SED,LPA,20,488,270,0.5532786885245902,0.5005278631447528,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,8,lie down,SED,MVPA,20,488,78,0.1598360655737705,0.3352543716950262,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,9,picked up,CARRIED,CARRIED,47,1163,873,0.7506448839208942,0.7756593249536573,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,9,picked up,CARRIED,SED,47,1163,75,0.0644883920894239,0.0626144379847943,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,9,picked up,CARRIED,LPA,47,1163,156,0.1341358555460017,0.1122273914622743,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,9,picked up,CARRIED,MVPA,47,1163,59,0.0507308684436801,0.049498845599274,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,10,pushed on toy,SED,CARRIED,2,149,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,10,pushed on toy,SED,SED,2,149,128,0.8590604026845637,0.8483687106918238,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,10,pushed on toy,SED,LPA,2,149,19,0.1275167785234899,0.1327633647798742,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,10,pushed on toy,SED,MVPA,2,149,2,0.0134228187919463,0.0188679245283018,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,11,ride a ride-on toy,MVPA,CARRIED,5,693,9,0.0129870129870129,0.0135854341736694,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,11,ride a ride-on toy,MVPA,SED,5,693,352,0.5079365079365079,0.5296547808312514,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,11,ride a ride-on toy,MVPA,LPA,5,693,250,0.3607503607503607,0.3597405809170515,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,11,ride a ride-on toy,MVPA,MVPA,5,693,82,0.1183261183261183,0.0970192040780276,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,12,roll around,MVPA,CARRIED,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,12,roll around,MVPA,SED,1,4,3,0.75,0.75,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,12,roll around,MVPA,LPA,1,4,1,0.25,0.25,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,12,roll around,MVPA,MVPA,1,4,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,13,run,MVPA,CARRIED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,13,run,MVPA,SED,4,126,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,13,run,MVPA,LPA,4,126,5,0.0396825396825396,0.0485213122605363,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,13,run,MVPA,MVPA,4,126,121,0.9603174603174603,0.9514786877394636,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,14,set down,CARRIED,CARRIED,47,1002,605,0.6037924151696606,0.5925847754638411,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,14,set down,CARRIED,SED,47,1002,108,0.1077844311377245,0.1109891581449679,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,14,set down,CARRIED,LPA,47,1002,162,0.1616766467065868,0.1654216301841745,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,14,set down,CARRIED,MVPA,47,1002,127,0.1267465069860279,0.1310044362070163,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,15,sit down (stand to sit),LPA,CARRIED,36,463,40,0.0863930885529157,0.0960358530989391,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,15,sit down (stand to sit),LPA,SED,36,463,75,0.161987041036717,0.1999324613358796,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,15,sit down (stand to sit),LPA,LPA,36,463,208,0.4492440604751619,0.4083563251012134,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,15,sit down (stand to sit),LPA,MVPA,36,463,140,0.3023758099352052,0.2956753604639677,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,16,sitting,SED,CARRIED,47,28218,360,0.0127578141611737,0.0125933557712201,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,16,sitting,SED,SED,47,28218,22944,0.813098022538805,0.7742482818640857,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,16,sitting,SED,LPA,47,28218,3880,0.1375008859593167,0.1637793080406367,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,16,sitting,SED,MVPA,47,28218,1034,0.0366432773407045,0.0493790543240573,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,17,slide down a surface,MVPA,CARRIED,23,420,44,0.1047619047619047,0.1561317495484192,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,17,slide down a surface,MVPA,SED,23,420,65,0.1547619047619047,0.1477274737172501,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,17,slide down a surface,MVPA,LPA,23,420,87,0.2071428571428571,0.2053083146378701,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,17,slide down a surface,MVPA,MVPA,23,420,224,0.5333333333333333,0.4908324620964605,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,18,slide down slide,MVPA,CARRIED,1,7,1,0.1428571428571428,0.1428571428571428,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,18,slide down slide,MVPA,SED,1,7,1,0.1428571428571428,0.1428571428571428,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,18,slide down slide,MVPA,LPA,1,7,0,0.0,0.0,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,18,slide down slide,MVPA,MVPA,1,7,5,0.7142857142857143,0.7142857142857143,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,19,squatting,LPA,CARRIED,39,2973,115,0.0386814665321224,0.0641071497080784,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,19,squatting,LPA,SED,39,2973,272,0.091490077362933,0.1033908282307882,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,19,squatting,LPA,LPA,39,2973,2168,0.7292297342751429,0.7144139535534602,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,19,squatting,LPA,MVPA,39,2973,418,0.1405987218298015,0.118088068507673,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,20,stand up (sit to stand),LPA,CARRIED,43,2356,131,0.0556027164685908,0.0636523905500273,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,20,stand up (sit to stand),LPA,SED,43,2356,211,0.0895585738539898,0.0817606473070778,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,20,stand up (sit to stand),LPA,LPA,43,2356,1371,0.581918505942275,0.606231917283855,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,20,stand up (sit to stand),LPA,MVPA,43,2356,643,0.2729202037351443,0.2483550448590399,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,21,standing,LPA,CARRIED,44,24372,352,0.0144428032168061,0.0208037900168634,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,21,standing,LPA,SED,44,24372,3018,0.1238306253077301,0.1108788529712411,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,21,standing,LPA,LPA,44,24372,18145,0.744501887411784,0.7408776144612582,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,21,standing,LPA,MVPA,44,24372,2857,0.1172246840636796,0.1274397425506369,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,22,supported walking,MVPA,CARRIED,39,4594,53,0.0115367871136264,0.0293707975694819,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,22,supported walking,MVPA,SED,39,4594,71,0.0154549412276882,0.0252118868224087,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,22,supported walking,MVPA,LPA,39,4594,1421,0.3093164997823248,0.3336736388849785,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,22,supported walking,MVPA,MVPA,39,4594,3049,0.6636917718763605,0.6117436767231309,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,23,walk,MVPA,CARRIED,25,15988,57,0.0035651738804103,0.0037234093823284,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,23,walk,MVPA,SED,25,15988,267,0.016700025018764,0.0198311969466665,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,23,walk,MVPA,LPA,25,15988,1860,0.1163372529397047,0.1300390183552568,four-class prediction conditional on fine activity; not fine-activity classification
+HARNet5 scratch,23,walk,MVPA,MVPA,25,15988,13804,0.8633975481611208,0.8464063753157482,four-class prediction conditional on fine activity; not fine-activity classification
