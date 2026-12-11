@@ -92,7 +92,42 @@ Paired differences across children (exploratory; Holm adjustment over these six 
 | Raw MS-TCN++ minus HARNet5 + MS-TCN++ | F1@50 | -0.0080 (-0.0329 to 0.0193) | 0.27 |
 | Raw MS-TCN++ minus HARNet5 + MS-TCN++ | Duration MAE, min | 0.5003 (0.2956 to 0.7482) | 1.3e-05 |
 
-Source: [`149_raw_mstcnpp_four_class_loso/analysis/exploratory_paired_comparisons.csv`](149_raw_mstcnpp_four_class_loso/analysis/exploratory_paired_comparisons.csv)
+Number of children for whom each model was better (for duration MAE, better is lower):
+
+| Comparator | Endpoint | Raw MS-TCN++ better | Comparator better | Ties |
+|---|---|---|---|---|
+| HARNet5, pretrained | Macro-F1 | 15 | 33 | 0 |
+| HARNet5, pretrained | F1@50 | 41 | 7 | 0 |
+| HARNet5, pretrained | Duration MAE | 10 | 37 | 1 |
+| HARNet5 + MS-TCN++ | Macro-F1 | 10 | 38 | 0 |
+| HARNet5 + MS-TCN++ | F1@50 | 21 | 27 | 0 |
+| HARNet5 + MS-TCN++ | Duration MAE | 8 | 40 | 0 |
+
+Source: [`149_raw_mstcnpp_four_class_loso/analysis/exploratory_paired_comparisons.csv`](149_raw_mstcnpp_four_class_loso/analysis/exploratory_paired_comparisons.csv), [`149_raw_mstcnpp_four_class_loso/analysis/raw_report_details.json`](149_raw_mstcnpp_four_class_loso/analysis/raw_report_details.json)
+
+### Further results of MS-TCN++ on raw acceleration (S1 Appendix)
+
+On the common timeline the model produced 6,240 predicted bouts against 6,521 reference bouts. Child-level macro-F1 had a median of 0.738 (interquartile range 0.689 to 0.770; range 0.324 to 0.885). The mean per-group gross mismatch (false-positive plus false-negative time) was 2.406 (2.090 to 2.765) min per child, against a net duration MAE of 1.233 min. The selected number of training epochs in the five development groups was 94, 60, 28, 40, 79.
+
+Duration of each group (means across the 48 children, minutes; bias is predicted minus observed; 95% child-bootstrap intervals):
+
+| Group | Observed | Predicted | Bias (95% CI) | MAE (95% CI) | Gross mismatch (95% CI) |
+|---|---|---|---|---|---|
+| CARRIED | 1.401 | 1.658 | 0.257 (0.119 to 0.397) | 0.403 (0.299 to 0.518) | 0.659 (0.521 to 0.804) |
+| SED | 5.563 | 6.453 | 0.890 (0.202 to 1.688) | 1.725 (1.176 to 2.411) | 2.847 (2.232 to 3.546) |
+| LPA | 6.533 | 5.934 | -0.598 (-1.318 to 0.029) | 1.580 (1.093 to 2.163) | 3.673 (3.146 to 4.234) |
+| MVPA | 5.702 | 5.153 | -0.549 (-1.104 to -0.047) | 1.226 (0.835 to 1.690) | 2.445 (2.013 to 2.933) |
+
+Child-mean prediction rates (%) by annotated group (rows) and predicted group (columns):
+
+| Annotated group | Children | CARRIED | SED | LPA | MVPA |
+|---|---|---|---|---|---|
+| CARRIED | 47 | 84.8 | 7.8 | 5.1 | 2.3 |
+| SED | 48 | 8.3 | 77.1 | 11.7 | 2.9 |
+| LPA | 46 | 2.0 | 18.5 | 67.4 | 12.0 |
+| MVPA | 46 | 1.7 | 9.2 | 18.3 | 70.8 |
+
+Source: [`149_raw_mstcnpp_four_class_loso/analysis/raw_duration_by_group.csv`](149_raw_mstcnpp_four_class_loso/analysis/raw_duration_by_group.csv), [`149_raw_mstcnpp_four_class_loso/analysis/raw_child_mean_confusions.csv`](149_raw_mstcnpp_four_class_loso/analysis/raw_child_mean_confusions.csv), [`149_raw_mstcnpp_four_class_loso/analysis/raw_report_details.json`](149_raw_mstcnpp_four_class_loso/analysis/raw_report_details.json)
 
 ## 6. Class-specific F1
 
@@ -110,7 +145,34 @@ Mean across children in whom the group was observed, with 95% participant-bootst
 
 Source: [`74_four_class_loso_error_analysis/class_metrics.csv`](74_four_class_loso_error_analysis/class_metrics.csv), [`74_four_class_loso_error_analysis/confusion_long.csv`](74_four_class_loso_error_analysis/confusion_long.csv)
 
+### CARRIED as a binary task
+
+CARRIED scored against all other groups: mean Cohen's kappa and accuracy across the children in whom CARRIED was observed, with 95% child-bootstrap intervals.
+
+| Configuration | Children | Kappa (95% CI) | Accuracy, % (95% CI) |
+|---|---|---|---|
+| Random forest | 47 | 0.667 (0.616 to 0.716) | 95.3 (94.5 to 96.2) |
+| LightGBM | 47 | 0.682 (0.631 to 0.730) | 95.7 (94.8 to 96.5) |
+| XGBoost | 47 | 0.686 (0.636 to 0.734) | 95.8 (94.9 to 96.6) |
+| HARNet5, scratch | 47 | 0.675 (0.619 to 0.728) | 95.8 (94.9 to 96.7) |
+| HARNet5, pretrained | 47 | 0.727 (0.673 to 0.777) | 96.8 (96.1 to 97.4) |
+| MonoSelfPAB | 47 | 0.693 (0.627 to 0.753) | 96.0 (94.9 to 96.9) |
+| HARNet5 + MS-TCN++ | 47 | 0.746 (0.690 to 0.798) | 96.8 (96.1 to 97.5) |
+
+Source: [`74_four_class_loso_error_analysis/carried_binary_agreement.csv`](74_four_class_loso_error_analysis/carried_binary_agreement.csv)
+
 ## 7. Where HARNet5 + MS-TCN++ makes errors
+
+Timestamps within 1 s of a group boundary were 22.2% of the evaluated timestamps but 42.3% of the errors. Timestamps whose surrounding 5 s contained more than one group were 42.6% of the timestamps and 62.5% of the errors. At 4.1% of the timestamps the reference group differed from the majority group of the surrounding 5 s, and 83.8% of the errors at these timestamps followed that majority. The 7 configurations other than MS-TCN++ on raw acceleration were all wrong at the same 7.8% of the timestamps.
+
+Child-mean prediction rates (%) by annotated group (rows) and predicted group (columns), as in Fig 5A:
+
+| Annotated group | CARRIED | SED | LPA | MVPA |
+|---|---|---|---|---|
+| CARRIED | 85.8 | 7.0 | 4.8 | 2.4 |
+| SED | 7.8 | 78.3 | 10.1 | 3.8 |
+| LPA | 1.6 | 9.8 | 75.5 | 13.1 |
+| MVPA | 1.3 | 7.9 | 18.0 | 72.9 |
 
 Error rates (%) in the first versus second condition, and the child-and-class standardized difference.
 
@@ -120,7 +182,7 @@ Error rates (%) in the first versus second condition, and the child-and-class st
 | Mixed vs pure 5-s window | 30.8 | 13.7 | 0.169 (0.140 to 0.203) | 48 |
 | Short vs long bout | 38.9 | 15.3 | 0.235 (0.201 to 0.270) | 47 |
 
-Source: [`74_four_class_loso_error_analysis/context_contrasts.csv`](74_four_class_loso_error_analysis/context_contrasts.csv), [`74_four_class_loso_error_analysis/signal_error_contrasts.csv`](74_four_class_loso_error_analysis/signal_error_contrasts.csv), [`74_four_class_loso_error_analysis/fine_activity_confusions.csv`](74_four_class_loso_error_analysis/fine_activity_confusions.csv)
+Source: [`74_four_class_loso_error_analysis/summary.json`](74_four_class_loso_error_analysis/summary.json), [`74_four_class_loso_error_analysis/context_contrasts.csv`](74_four_class_loso_error_analysis/context_contrasts.csv), [`74_four_class_loso_error_analysis/signal_error_contrasts.csv`](74_four_class_loso_error_analysis/signal_error_contrasts.csv), [`74_four_class_loso_error_analysis/fine_activity_confusions.csv`](74_four_class_loso_error_analysis/fine_activity_confusions.csv)
 
 ## 8. Duration agreement
 
@@ -276,14 +338,14 @@ Source: [`103_reviewer_reporting/window_selection_counts.csv`](103_reviewer_repo
 | `61_harnet5_four_class_loso/analysis/` | HARNet5 (pretrained): summary, confusion matrices and recall by activity on the native and common timelines |
 | `64_four_class_loso_comparison/` | Feature-based classifiers, HARNet5, HARNet5 + MS-TCN++ and MonoSelfPAB on the common timeline |
 | `69_harnet5_pretraining_loso_comparison/` | Pretrained versus scratch HARNet5 |
-| `74_four_class_loso_error_analysis/` | Class metrics, confusions, errors by context, signal descriptors of errors, confusions by activity |
+| `74_four_class_loso_error_analysis/` | Class metrics, confusions, errors by context, signal descriptors of errors, confusions by activity, CARRIED as a binary task (script 75) |
 | `80_subject_fine_activity_error_analysis/` | Recognition of the 23 activities |
 | `88_revision_validation/` | Duration agreement and pooled metrics |
 | `96_revision_closure/` | 30 Hz sensitivity analysis; development search budgets |
 | `103_reviewer_reporting/` | Window selection of the feature-based classifiers |
 | `132_exclusion_audit/` | Included versus excluded children (synchronization problems) |
 | `140_retained_temporal_evaluation/analysis/` | Segment F1, bout recovery and timing, exposure-normalized duration errors |
-| `149_raw_mstcnpp_four_class_loso/analysis/` | MS-TCN++ on raw acceleration and its comparison with the pretrained configurations |
+| `149_raw_mstcnpp_four_class_loso/analysis/` | MS-TCN++ on raw acceleration: summary, comparison with the pretrained configurations, durations, confusions and training epochs (script 151b) |
 | `supporting_data_statistics/` | Paired tests, child-level summaries, coverage and duration statistics recomputed from the published S1, S4 and S6 Data |
 
 Only aggregate tables are included. Child-level results are published, with pseudonymous child

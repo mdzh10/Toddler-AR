@@ -8,6 +8,7 @@ changing any of them:
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -158,7 +159,52 @@ def section_raw() -> str:
         "Paired differences across children (exploratory; Holm adjustment over these six tests). "
         "For duration MAE, positive differences favor the pretrained configuration.",
         table(["Contrast", "Endpoint", "Mean difference (95% CI)", "Holm-adjusted p"], rows),
-        source("149_raw_mstcnpp_four_class_loso/analysis/exploratory_paired_comparisons.csv")])
+        raw_direction_counts(),
+        source("149_raw_mstcnpp_four_class_loso/analysis/exploratory_paired_comparisons.csv",
+               "149_raw_mstcnpp_four_class_loso/analysis/raw_report_details.json"),
+        raw_details()])
+
+
+def raw_direction_counts() -> str:
+    details = json.loads((RES / "149_raw_mstcnpp_four_class_loso/analysis/raw_report_details.json").read_text())
+    names = {"macro_f1": "Macro-F1", "segment_f1_50": "F1@50", "macro_mae_min": "Duration MAE"}
+    rows = []
+    for comparator, outcomes in details["paired_direction_counts"].items():
+        for endpoint, counts in outcomes.items():
+            rows.append([NAMES[comparator], names[endpoint], counts["raw_better_children"],
+                         counts["comparator_better_children"], counts["ties"]])
+    return "\n\n".join([
+        "Number of children for whom each model was better (for duration MAE, better is lower):",
+        table(["Comparator", "Endpoint", "Raw MS-TCN++ better", "Comparator better", "Ties"], rows)])
+
+
+def raw_details() -> str:
+    folder = "149_raw_mstcnpp_four_class_loso/analysis/"
+    details = json.loads((RES / folder / "raw_report_details.json").read_text())
+    d = read(folder + "raw_duration_by_group.csv").set_index("group").loc[GROUPS]
+    rows = [[g, f"{r.observed_minutes:.3f}", f"{r.predicted_minutes:.3f}", ci(r.bias_mean, r.bias_lo, r.bias_hi),
+             ci(r.mae_mean, r.mae_lo, r.mae_hi), ci(r.gross_mismatch_mean, r.gross_mismatch_lo, r.gross_mismatch_hi)]
+            for g, r in d.iterrows()]
+    c = read(folder + "raw_child_mean_confusions.csv").set_index("true_group").loc[GROUPS]
+    conf = [[g, int(r.children)] + [f"{r[f'predicted_{p}_percent']:.1f}" for p in GROUPS] for g, r in c.iterrows()]
+    f1 = details["child_macro_f1"]
+    gross = details["gross_mismatch_mean_per_group_minutes"]
+    epochs = details["selected_epochs"]
+    epoch_text = ", ".join(f"{e['selected_epoch']}" for e in epochs)
+    return "\n\n".join([
+        "### Further results of MS-TCN++ on raw acceleration (S1 Appendix)",
+        f"On the common timeline the model produced {details['predicted_bouts']:,} predicted bouts against "
+        f"{details['reference_bouts']:,} reference bouts. Child-level macro-F1 had a median of {f1['median']:.3f} "
+        f"(interquartile range {f1['q25']:.3f} to {f1['q75']:.3f}; range {f1['min']:.3f} to {f1['max']:.3f}). The mean per-group "
+        f"gross mismatch (false-positive plus false-negative time) was {ci(gross['mean'], gross['lo'], gross['hi'])} min per child, "
+        f"against a net duration MAE of {d.mae_mean.mean():.3f} min. The selected number of training epochs in the five "
+        f"development groups was {epoch_text}.",
+        "Duration of each group (means across the 48 children, minutes; bias is predicted minus observed; "
+        "95% child-bootstrap intervals):",
+        table(["Group", "Observed", "Predicted", "Bias (95% CI)", "MAE (95% CI)", "Gross mismatch (95% CI)"], rows),
+        "Child-mean prediction rates (%) by annotated group (rows) and predicted group (columns):",
+        table(["Annotated group", "Children"] + GROUPS, conf),
+        source(folder + "raw_duration_by_group.csv", folder + "raw_child_mean_confusions.csv", folder + "raw_report_details.json")])
 
 
 def section_classes() -> str:
@@ -172,7 +218,20 @@ def section_classes() -> str:
         "Mean across children in whom the group was observed, with 95% participant-bootstrap intervals "
         "(the raw-acceleration MS-TCN++ is reported in the S1 Appendix).",
         table(["Configuration"] + GROUPS, rows),
-        source("74_four_class_loso_error_analysis/class_metrics.csv", "74_four_class_loso_error_analysis/confusion_long.csv")])
+        source("74_four_class_loso_error_analysis/class_metrics.csv", "74_four_class_loso_error_analysis/confusion_long.csv"),
+        carried_binary()])
+
+
+def carried_binary() -> str:
+    k = sort_models(read("74_four_class_loso_error_analysis/carried_binary_agreement.csv"))
+    rows = [[NAMES[r.model], int(r.children), ci(r.kappa, r.kappa_lo, r.kappa_hi),
+             ci(100 * r.accuracy, 100 * r.accuracy_lo, 100 * r.accuracy_hi, 1)] for r in k.itertuples()]
+    return "\n\n".join([
+        "### CARRIED as a binary task",
+        "CARRIED scored against all other groups: mean Cohen's kappa and accuracy across the children in whom "
+        "CARRIED was observed, with 95% child-bootstrap intervals.",
+        table(["Configuration", "Children", "Kappa (95% CI)", "Accuracy, % (95% CI)"], rows),
+        source("74_four_class_loso_error_analysis/carried_binary_agreement.csv")])
 
 
 def section_context() -> str:
@@ -180,13 +239,31 @@ def section_context() -> str:
     c = c[c.model == PRIMARY]
     rows = [[r.contrast, f"{100 * r.pooled_first_error_rate:.1f}", f"{100 * r.pooled_second_error_rate:.1f}",
              ci(r.child_class_standardized_difference, r.ci_lo, r.ci_hi), int(r.eligible_children)] for r in c.itertuples()]
+    s = json.loads((RES / "74_four_class_loso_error_analysis/summary.json").read_text())
+    pct = lambda key: f"{100 * s[key]:.1f}%"
     return "\n\n".join([
         "## 7. Where HARNet5 + MS-TCN++ makes errors",
+        f"Timestamps within 1 s of a group boundary were {pct('near_transition_timestamp_fraction')} of the evaluated "
+        f"timestamps but {pct('primary_errors_within_1s_fraction')} of the errors. Timestamps whose surrounding 5 s contained "
+        f"more than one group were {pct('mixed_5s_timestamp_fraction')} of the timestamps and {pct('primary_errors_in_mixed_5s_fraction')} "
+        f"of the errors. At {pct('center_truth_differs_from_5s_majority_fraction')} of the timestamps the reference group differed "
+        f"from the majority group of the surrounding 5 s, and {pct('primary_error_matches_5s_majority_when_center_differs')} of the "
+        f"errors at these timestamps followed that majority. The {s['models']} configurations other than MS-TCN++ on raw "
+        f"acceleration were all wrong at the same {pct('all_models_wrong_timestamp_fraction')} of the timestamps.",
+        "Child-mean prediction rates (%) by annotated group (rows) and predicted group (columns), as in Fig 5A:",
+        table(["Annotated group"] + GROUPS, primary_confusions()),
         "Error rates (%) in the first versus second condition, and the child-and-class standardized difference.",
         table(["Contrast", "Error, first (%)", "Error, second (%)", "Difference (95% CI)", "Children"], rows),
-        source("74_four_class_loso_error_analysis/context_contrasts.csv",
+        source("74_four_class_loso_error_analysis/summary.json",
+               "74_four_class_loso_error_analysis/context_contrasts.csv",
                "74_four_class_loso_error_analysis/signal_error_contrasts.csv",
                "74_four_class_loso_error_analysis/fine_activity_confusions.csv")])
+
+
+def primary_confusions() -> list[list]:
+    c = read("74_four_class_loso_error_analysis/confusion_long.csv")
+    m = c[c.model == PRIMARY].pivot(index="true_class", columns="predicted_class", values="child_mean_row_rate")
+    return [[g] + [f"{100 * m.loc[g, p]:.1f}" for p in GROUPS] for g in GROUPS]
 
 
 def section_duration() -> str:
@@ -302,14 +379,14 @@ FILES = """## Files
 | `61_harnet5_four_class_loso/analysis/` | HARNet5 (pretrained): summary, confusion matrices and recall by activity on the native and common timelines |
 | `64_four_class_loso_comparison/` | Feature-based classifiers, HARNet5, HARNet5 + MS-TCN++ and MonoSelfPAB on the common timeline |
 | `69_harnet5_pretraining_loso_comparison/` | Pretrained versus scratch HARNet5 |
-| `74_four_class_loso_error_analysis/` | Class metrics, confusions, errors by context, signal descriptors of errors, confusions by activity |
+| `74_four_class_loso_error_analysis/` | Class metrics, confusions, errors by context, signal descriptors of errors, confusions by activity, CARRIED as a binary task (script 75) |
 | `80_subject_fine_activity_error_analysis/` | Recognition of the 23 activities |
 | `88_revision_validation/` | Duration agreement and pooled metrics |
 | `96_revision_closure/` | 30 Hz sensitivity analysis; development search budgets |
 | `103_reviewer_reporting/` | Window selection of the feature-based classifiers |
 | `132_exclusion_audit/` | Included versus excluded children (synchronization problems) |
 | `140_retained_temporal_evaluation/analysis/` | Segment F1, bout recovery and timing, exposure-normalized duration errors |
-| `149_raw_mstcnpp_four_class_loso/analysis/` | MS-TCN++ on raw acceleration and its comparison with the pretrained configurations |
+| `149_raw_mstcnpp_four_class_loso/analysis/` | MS-TCN++ on raw acceleration: summary, comparison with the pretrained configurations, durations, confusions and training epochs (script 151b) |
 | `supporting_data_statistics/` | Paired tests, child-level summaries, coverage and duration statistics recomputed from the published S1, S4 and S6 Data |
 
 Only aggregate tables are included. Child-level results are published, with pseudonymous child

@@ -1,0 +1,23 @@
+{
+ "children": 48,
+ "timestamps": 110582,
+ "primary_model": "HARNet5+MS-TCN++",
+ "mean_child_macro_f1": 0.7550545396839664,
+ "pooled_primary_error_count": 23216,
+ "pooled_primary_error_rate": 0.20994375214772748,
+ "near_transition_timestamp_fraction": 0.22202528440433345,
+ "primary_errors_within_1s_fraction": 0.42319951757408686,
+ "mixed_5s_timestamp_fraction": 0.42627190682027816,
+ "primary_errors_in_mixed_5s_fraction": 0.6253445899379738,
+ "center_truth_differs_from_5s_majority_fraction": 0.04145340109601924,
+ "primary_error_matches_5s_majority_when_center_differs": 0.837708830548926,
+ "models": 7,
+ "all_models_wrong_timestamp_fraction": 0.07808684957768895,
+ "bootstrap_replicates": 10000,
+ "bootstrap_seed": 20261019,
+ "uncertainty_unit": "child",
+ "context_contrasts": "within child and true class, >=10 timestamps in both conditions, class-average then child-average",
+ "signal_contrasts": "within child and fine activity, >=5 timestamps in error and correct groups, fine-average then child-average",
+ "confidence_intervals": "pointwise descriptive paired-child percentile bootstrap, no multiplicity adjustment or causal interpretation",
+ "descriptors": "5-s centered windows of canonical unclipped 50-Hz XYZ including gravity; not the complete context of temporal models"
+}

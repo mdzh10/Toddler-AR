@@ -1,0 +1,82 @@
+{
+  "children": 48,
+  "reference_bouts": 6521,
+  "predicted_bouts": 6240,
+  "gross_mismatch_mean_per_group_minutes": {
+    "mean": 2.4059895833333336,
+    "lo": 2.0895746527777774,
+    "hi": 2.7653689236111108
+  },
+  "child_macro_f1": {
+    "median": 0.7376349732261033,
+    "q25": 0.6894702623495694,
+    "q75": 0.7703922290592884,
+    "min": 0.3240360132787123,
+    "max": 0.8845630223499603
+  },
+  "paired_direction_counts": {
+    "HARNet5 pretrained": {
+      "macro_f1": {
+        "raw_better_children": 15,
+        "comparator_better_children": 33,
+        "ties": 0
+      },
+      "segment_f1_50": {
+        "raw_better_children": 41,
+        "comparator_better_children": 7,
+        "ties": 0
+      },
+      "macro_mae_min": {
+        "raw_better_children": 10,
+        "comparator_better_children": 37,
+        "ties": 1
+      }
+    },
+    "HARNet5+MS-TCN++": {
+      "macro_f1": {
+        "raw_better_children": 10,
+        "comparator_better_children": 38,
+        "ties": 0
+      },
+      "segment_f1_50": {
+        "raw_better_children": 21,
+        "comparator_better_children": 27,
+        "ties": 0
+      },
+      "macro_mae_min": {
+        "raw_better_children": 8,
+        "comparator_better_children": 40,
+        "ties": 0
+      }
+    }
+  },
+  "selected_epochs": [
+    {
+      "development_group": "group_0",
+      "selected_epoch": 94,
+      "completed_epochs": 129
+    },
+    {
+      "development_group": "group_1",
+      "selected_epoch": 60,
+      "completed_epochs": 95
+    },
+    {
+      "development_group": "group_2",
+      "selected_epoch": 28,
+      "completed_epochs": 63
+    },
+    {
+      "development_group": "group_3",
+      "selected_epoch": 40,
+      "completed_epochs": 75
+    },
+    {
+      "development_group": "group_4",
+      "selected_epoch": 79,
+      "completed_epochs": 114
+    }
+  ],
+  "bootstrap_seed": 20261027,
+  "bootstrap_resamples": 10000
+}

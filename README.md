@@ -79,13 +79,26 @@ codes. The paired tests, child-level summaries, evaluation coverage and several 
 statistics in the paper can be recomputed from them:
 
 ```bash
-pip install numpy pandas scipy
+pip install numpy pandas scipy matplotlib pillow
 python tools/supporting_data_statistics.py --supporting <folder with S1_Data.csv, S4_Data.zip and S6_Data.zip>
 python tools/build_results_summary.py
 ```
 
 The first command writes `results/supporting_data_statistics/`; the second rebuilds
 `results/RESULTS.md` from all tables in `results/`.
+
+The figures that summarize results can also be drawn without the study data, from the
+supporting information and `results/`:
+
+```bash
+# Fig 5, Fig 6, Fig 8, S1 Fig B and S1 Fig C (needs S1_Data.csv, S2_Data.csv and S4_Data.zip)
+python paper_tools/render_result_figures.py --supporting <supporting folder> --output figures --check
+# Fig 1, Fig 4 and S1 Fig D (needs S1_Data.csv and S6_Data.zip; written to <supporting folder>/figures/)
+python paper_tools/render_seven_configuration_figures.py --paper <supporting folder>
+```
+
+`--check` confirms that S2 Data reproduce the activity summary in
+`results/80_subject_fine_activity_error_analysis/`.
 
 ## Reproducing the analyses from the study data
 
@@ -101,7 +114,8 @@ of Chicago. The analyses use:
 | `Growth-Data.csv` | Participant table | script 03, which balances the five model-selection groups |
 | Annotation exports (`Annotation/W1/*.xls*`, `Annotation/W1_combined.json`, `Annotation/Growth-Data.csv`) | Original video-annotation records, including the seven children excluded for synchronization problems | script 132 only |
 
-**Supporting information of the article.** `S1_Data.csv`, `S4_Data.zip` and `S6_Data.zip`.
+**Supporting information of the article.** `S1_Data.csv`, `S4_Data.zip` and `S6_Data.zip`
+(and `S2_Data.csv` for the figures).
 Scripts 88, 96 and 140 check their results against the published values, and script 140
 reuses the published bootstrap intervals of the primary summary (their endpoints were drawn
 once; redrawing changes them in the third decimal).
@@ -234,19 +248,22 @@ children, and `--aggregate-only` rebuilds the summary after all children have fi
 
 ```bash
 python scripts/74_analyze_four_class_loso_errors.py         # class metrics, confusions, errors by context
+python scripts/75_carried_binary_agreement.py               # CARRIED as a binary task (kappa, accuracy)
 python scripts/80_analyze_subject_fine_activity_errors.py   # 23 activities, children, signal examples
 python scripts/88_revision_saved_prediction_analysis.py     # duration agreement, coverage
 python scripts/140_retained_temporal_evaluation.py          # segmentation, bout recovery, timing, exposure
 python scripts/103_window_selection_audit.py                # window selection of the feature-based classifiers
 python scripts/96_audit_endpoints_and_recordings.py         # recording-quality checks
 python scripts/132_audit_synchronization_exclusions.py      # included versus excluded children
+python scripts/151b_raw_mstcnpp_report_details.py           # raw-acceleration MS-TCN++: durations, confusions, epochs
 
 # 30 Hz sensitivity analysis (GPU): refits the three HARNet5 configurations at 30 Hz
 python scripts/89_run_rate_sensitivity_queue.py
 python scripts/96_analyze_rate_sensitivity.py
 ```
 
-Script 74 must run after step B; scripts 80, 88, 140 and 96 read its aligned predictions.
+Script 74 must run after step B; scripts 75, 80, 88, 140 and 96 read its aligned predictions.
+Script 151b reads the outputs of step 152.
 
 **D. Results summary and figures**
 
@@ -255,9 +272,21 @@ python tools/supporting_data_statistics.py --supporting <folder with S1_Data.csv
 python tools/build_results_summary.py
 ```
 
-The scripts in `paper_tools/` draw manuscript figures from these outputs and the supporting
-data; they take the manuscript folder (`--paper`, which holds `data/` and `figures/`) and, where
-they read study outputs, the repository folder (`--project`).
+The scripts in `paper_tools/` draw the manuscript figures:
+
+| Script | Figures | Inputs |
+|---|---|---|
+| `render_methods_figures.py --out <folder>` | Fig 1, Fig 3 | none (schematics) |
+| `render_seven_configuration_figures.py --paper <folder>` | Fig 1, Fig 4, S1 Fig D (saved as `AppendixFigB`) | S1 and S6 Data in `<folder>` |
+| `render_extended_segmentation.py --paper <folder>` | Fig 4 | S6 Data in `<folder>` |
+| `render_result_figures.py --supporting <folder> --output <folder>` | Fig 5, Fig 6, Fig 8, S1 Fig B, S1 Fig C | S1, S2 and S4 Data; `results/74_four_class_loso_error_analysis/` |
+| `render_placement_signals.py --project . --paper <folder>` | Fig 2 | four-group timeline of script 57; the placement drawing `<folder>/assets/figure2_placement.png` (not included) |
+| `render_full_context_signals.py --project . --paper <folder>` | Fig 7, S1 Fig E (saved as `AppendixFigD`) | outputs of scripts 61, 62, 74 and 80; study data |
+
+The other tools write to `<folder>/figures/`. Script 103 draws S1 Fig A
+(`103_reviewer_reporting/AppendixFigE`), and script 88 also draws S1 Fig C from the study outputs
+(`88_revision_validation/duration_agreement`).
+Children are labeled with the pseudonyms of the supporting data (P01–P48).
 
 ### 5. Where each result in the paper comes from
 
@@ -269,20 +298,23 @@ they read study outputs, the repository folder (`--project`).
 | Fig 1 (workflow) and Fig 3 (model architectures) | `paper_tools/render_methods_figures.py` | |
 | Fig 2, sensor placement and signals | `paper_tools/render_placement_signals.py` | |
 | Fig 4, segmentation | 140; `paper_tools/render_extended_segmentation.py` | `140_retained_temporal_evaluation/analysis/` |
-| Fig 5, confusions and errors by context | 74 | `74_four_class_loso_error_analysis/confusion_long.csv`, `context_contrasts.csv` |
-| Fig 6, the 23 activities | 80 | `80_subject_fine_activity_error_analysis/activity_summary.csv` |
+| Fig 5, confusions and errors by context | 74; `paper_tools/render_result_figures.py` | `74_four_class_loso_error_analysis/confusion_long.csv`, `context_contrasts.csv` |
+| Errors near group boundaries, in mixed windows and shared by all configurations (Results text) | 74 | `74_four_class_loso_error_analysis/summary.json` |
+| CARRIED as a binary task (kappa and accuracy, Results text) | 75 | `74_four_class_loso_error_analysis/carried_binary_agreement.csv` |
+| Fig 6, the 23 activities | 80; `paper_tools/render_result_figures.py` | `80_subject_fine_activity_error_analysis/activity_summary.csv` (S2 Data) |
 | Fig 7, signal examples | 80; `paper_tools/render_full_context_signals.py` | `80_subject_fine_activity_error_analysis/examples.csv` |
-| Fig 8, child-level performance | 140, 80 | child-level tables (S1 and S2 Data) |
+| Fig 8, child-level performance | 140, 80; `paper_tools/render_result_figures.py` | child-level tables (S1 and S2 Data) |
 | S1 Appendix: settings and selection | `configs/`; 60, 61, 62, 63, 68, 149 | `configs/*.yaml` |
-| S1 Appendix: window selection | 103 | `103_reviewer_reporting/` |
+| S1 Appendix: window selection (Table B, Fig A) | 103 | `103_reviewer_reporting/` |
 | S1 Appendix: class metrics | 74 | `74_four_class_loso_error_analysis/class_metrics.csv` |
 | S1 Appendix: paired comparisons | `tools/supporting_data_statistics.py` (from S1 Data) | `supporting_data_statistics/pairwise_tests.csv` |
 | S1 Appendix: segmentation, timing, bout recovery, exposure | 140 | `140_retained_temporal_evaluation/analysis/` |
-| S1 Appendix: durations of every configuration | 88 | `88_revision_validation/duration_class_summary.csv` |
-| S1 Appendix: activities and children | 80 | `80_subject_fine_activity_error_analysis/activity_summary.csv`; S1 and S2 Data |
+| S1 Appendix: durations of every configuration and Bland–Altman plots (Table I, Fig C) | 88; `paper_tools/render_result_figures.py` | `88_revision_validation/duration_class_summary.csv` (S4 Data) |
+| S1 Appendix: activities and children (Table C, Figs B and D) | 80; `paper_tools/render_result_figures.py`, `paper_tools/render_seven_configuration_figures.py` | `80_subject_fine_activity_error_analysis/activity_summary.csv`; S1 and S2 Data |
+| S1 Appendix: spectral example (Fig E) | 80; `paper_tools/render_full_context_signals.py` | `80_subject_fine_activity_error_analysis/examples.csv` |
 | S1 Appendix: 30 and 50 Hz | 89, 96 | `96_revision_closure/rate_sensitivity/` |
 | S1 Appendix: excluded children | 132 | `132_exclusion_audit/` |
-| S1 Appendix: MS-TCN++ on raw acceleration | 151 | `149_raw_mstcnpp_four_class_loso/analysis/` |
+| S1 Appendix: MS-TCN++ on raw acceleration (Tables M and N, text) | 151, 151b | `149_raw_mstcnpp_four_class_loso/analysis/` |
 
 Outputs are written to the experiment folders; `results/` holds the aggregate tables under the
 same names.
@@ -301,6 +333,10 @@ same names.
   because the bootstrap intervals share one random stream across models, the draws of the
   removed model that preceded scratch HARNet5 are replayed (`REPLAY_AFTER` in
   `src/toddler_ar/error_analysis4.py`), so every reported value is reproduced unchanged.
+- Scripts 75 and 151b were written for the public code release: the CARRIED agreement and the
+  further results of MS-TCN++ on raw acceleration were computed during the analysis without a
+  standalone script. Both read saved predictions only, and their outputs match the published
+  values.
 - Scripts 09, 10, 29, 30, 37 and 55 come from development experiments; the LOSO scripts import
   their training and inference functions, so they are included, but they are not run on their
   own for the paper.
@@ -354,7 +390,12 @@ Model code, training settings and evaluation are unchanged. For the public code 
   above, and 74 no longer selects example cases for an internal report;
 - the folders of the published reference values (`TODDLER_AR_REFERENCE`) and of the annotation
   exports (`TODDLER_AR_RAW_DATA`) can be set by environment variables;
-- tests that need the study outputs or upstream code skip when those are absent.
+- tests that need the study outputs or upstream code skip when those are absent;
+- scripts 75 and 151b and `paper_tools/render_result_figures.py` were added (see the
+  reproducibility notes);
+- the figure tools read the published supporting information, create their output folders and
+  carry the axis and legend labels of the submitted figures (for example "HARNet5 + MS-TCN++"
+  instead of "MS-TCN++", and eight instead of seven configurations in Fig 1).
 
 ## Licence
 

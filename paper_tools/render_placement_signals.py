@@ -15,6 +15,7 @@ FS=50;N=500
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--project',type=Path,required=True);parser.add_argument('--paper',type=Path,required=True)
     args=parser.parse_args();paper=args.paper
+    for sub in ['figures','provenance']:(paper/sub).mkdir(parents=True,exist_ok=True)
     source=args.project/'57_four_group_onefold/data/toddler_continuous_50hz_four_group.h5'
     records=[];candidates=[];chosen=None
     with h5py.File(source,'r') as f:

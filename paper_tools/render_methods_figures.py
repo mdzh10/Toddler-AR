@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from PIL import Image
 
-plt.rcParams.update({'font.family': 'Arial', 'font.size': 10,
+plt.rcParams.update({'font.family': ['Arial', 'Liberation Sans', 'DejaVu Sans'], 'font.size': 10,
                      'pdf.fonttype': 42, 'ps.fonttype': 42, 'svg.fonttype': 'none'})
 INK = '#1c3445'
 BLUE = '#24688b'
@@ -73,7 +73,7 @@ def workflow():
             ha='center', va='center', fontsize=10, weight='bold', color=INK)
     box(ax, .48, 2.77, 4.25, .56, '47 development children', 'Participant-disjoint selection', fs=9.5)
     box(ax, 5.13, 2.77, 1.9, .56, '1 test child', 'Withheld from fitting', fs=9.2)
-    box(ax, .48, 1.99, 4.25, .52, 'Restart and refit on all 47', '7 locally fitted configurations', fs=9.5)
+    box(ax, .48, 1.99, 4.25, .52, 'Restart and refit on all 47', '8 locally fitted configurations', fs=9.5)
     box(ax, 5.13, 1.99, 1.9, .52, 'Predict test child', fs=9.5)
     arrow(ax, (2.605, 2.77), (2.605, 2.51))
     arrow(ax, (6.08, 2.77), (6.08, 2.51))
@@ -81,7 +81,7 @@ def workflow():
     arrow(ax, (3.75, 4.33), (3.75, 3.80))
     arrow(ax, (6.08, 1.99), (6.08, 1.19))
     panel(ax, 1.57, 'C', 'Common-support comparison and error analysis')
-    box(ax, .25, .27, 7.0, .91, 'All 7 configurations: 110,582 identical center timestamps, 0.5 s apart',
+    box(ax, .25, .27, 7.0, .91, 'All 8 configurations: 110,582 identical center timestamps, 0.5 s apart',
         'Duration agreement  |  Recognition  |  Temporal segmentation\nGroup confusions  |  Fine activities  |  Participant and signal variation',
         color=TEAL, fill=PALE_TEAL, fs=10)
     return fig

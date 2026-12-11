@@ -21,6 +21,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--project',type=Path,required=True);parser.add_argument('--paper',type=Path,required=True)
     parser.add_argument('--figures',nargs='+',choices=['Fig7','AppendixFigD'],default=['Fig7','AppendixFigD'])
     args=parser.parse_args();root=args.project;paper=args.paper
+    for sub in ['figures','provenance']:(paper/sub).mkdir(parents=True,exist_ok=True)
     meta=pd.read_parquet(root/'74_four_class_loso_error_analysis/timestamp_context_and_signal.parquet')
     cases=pd.read_csv(root/'80_subject_fine_activity_error_analysis/examples.csv').set_index('case_id')
     primary=pd.read_csv(root/'62_harnet5_mstcnpp_four_class_loso/harnet5_mstcnpp_loso_oof_predictions.csv')
@@ -89,7 +90,7 @@ def main():
                             ribbon.text(((start+(left+right)/2)-c)/50,1 if show_fine else 0,text,ha='center',va='center',fontsize=8.8,
                                         bbox={'facecolor':'white','edgecolor':'none','alpha':.8,'pad':.2})
                     ribbon.set_yticks([0,1,2,3] if show_fine else [0,1,2],
-                                     ['Reference','Fine code','HARNet5','MS-TCN++'] if show_fine else ['Ground truth','HARNet5','MS-TCN++'])
+                                     ['Reference','Fine code','HARNet5','+ MS-TCN++'] if show_fine else ['Ground truth','HARNet5','+ MS-TCN++'])
                     ribbon.set_ylim(3.5 if show_fine else 2.5,-.5)
                     for k,name in enumerate(NAMES):
                         axes[pair,3,col].plot(tp,local[f'prob_{name}'],color=COLORS[k],lw=.85,label=name)
@@ -119,7 +120,7 @@ def main():
             handles,labels=axes[0,3,0].get_legend_handles_labels()
             fig.legend(handles,labels,loc='lower center',ncol=4,frameon=False,bbox_to_anchor=(.55,.012),columnspacing=1.1)
             note=('Shading: central 5 s. Fine codes: S1 Appendix Table C. Hatched edges: unavailable context.' if show_fine else
-                  'Titles: ground truth → MS-TCN++ at selected center. Shading: central 5 s.\nHatched edges: unavailable context.')
+                  'Titles: ground truth → HARNet5 + MS-TCN++ prediction at selected center. Shading: central 5 s.\nHatched edges: unavailable context.')
             fig.text(.55,.065,note,ha='center',fontsize=8.8)
             folder=paper/'figures';fig.savefig(folder/(stem+'.pdf'),facecolor='white')
             buffer=io.BytesIO();fig.savefig(buffer,format='png',dpi=400,facecolor='white');buffer.seek(0)
