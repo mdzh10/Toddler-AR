@@ -45,6 +45,8 @@ tools/            helper tools (reference data, statistics from the supporting d
                   results summary, export of trained weights)
 inference/        applies the trained models to new recordings (needs the trained weights,
                   to be released later)
+app/              local app that segments new recordings into the four groups, with a
+                  color-coded timeline and downloadable results (see app/README.md)
 tests/            unit tests
 third_party/      where upstream repositories are placed (not included)
 weights/          where the trained weights will be placed once released (not included)
@@ -342,6 +344,9 @@ same names.
   own for the paper.
 
 ## Applying the trained models to a new recording
+
+For a point-and-click interface, see the activity segmenter in [`app/`](app/README.md); the
+command below is the bare inference script it builds on.
 
 The trained weights are not yet available; they will be released later as a GitHub release
 asset. This section describes how to use them once they are released. Until then, the steps

@@ -1,0 +1,6 @@
+# Extra packages for the activity segmenter (install the repository's requirements.txt first).
+streamlit>=1.37
+plotly>=5.20
+openpyxl>=3.1      # .xlsx files
+xlrd>=2.0          # old .xls files
+pygt3x>=0.7        # ActiGraph .gt3x files (GPL-3.0; Python 3.10-3.13). Optional: without it, export RAW .csv from ActiLife.

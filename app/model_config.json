@@ -1,0 +1,15 @@
+{
+  "default": "paper",
+  "models": {
+    "paper": {
+      "label": "HARNet5 + MS-TCN++",
+      "members": {"harnet5_mstcnpp": 1.0},
+      "description": "The best model in the paper: pretrained HARNet5 followed by MS-TCN++ (mean child macro-F1 0.755 in leave-one-subject-out validation)."
+    },
+    "harnet5": {
+      "label": "HARNet5 (window classifier)",
+      "members": {"harnet5": 1.0},
+      "description": "Pretrained HARNet5 without the temporal model (mean child macro-F1 0.740). Shown for comparison only."
+    }
+  }
+}
