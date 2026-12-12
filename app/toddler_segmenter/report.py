@@ -160,7 +160,9 @@ class Result:
 
     # ------------------------------------------------------------------ HTML report
     def html_report(self) -> str:
-        figure = plots.segmented_signal(self.recording, self.segmentation.predictions, self.bouts)
+        truth = self.comparison.truth if self.has_reference and self.comparison.available else None
+        figure = plots.segmented_signal(self.recording, self.segmentation.predictions, self.bouts, truth=truth,
+                                        height=660 if truth is not None else 620)
         minute = plots.minute_chart(self.minutes, self.recording.start_time)
         t = self.totals.set_index("group")
         cards = "".join(

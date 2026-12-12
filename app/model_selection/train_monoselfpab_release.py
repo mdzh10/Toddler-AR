@@ -1,4 +1,4 @@
-"""Train the MonoSelfPAB model used by the activity segmenter's ensemble (needs the study data and a GPU).
+"""Train the MonoSelfPAB model used by the ensemble of the Toddler Activity Recognition app (needs the study data and a GPU).
 
 The leave-one-subject-out MonoSelfPAB models of the paper (script 63) were deleted after each had
 predicted its held-out child (0.8 GB each), so the app's MonoSelfPAB is trained again here with

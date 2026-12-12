@@ -1,4 +1,4 @@
-# Toddler activity segmenter
+# Toddler Activity Recognition
 
 A local app that divides a raw hip-worn accelerometer recording of a toddler into four activity
 groups, every 0.5 s, using an ensemble of three models from the Toddler-AR study:
@@ -267,7 +267,9 @@ label belongs to a group are compared (the tab says how many). It shows:
   the groups present in the reference), segment F1@50 (with F1@10 and F1@25 below it) and edit
   score, which compare bouts, and the time error (mean absolute difference in minutes over the
   four groups), plus Cohen's κ.
-- **A timeline** of the reference and predicted groups, with the disagreements marked.
+- **A timeline** of the reference and predicted groups, with the disagreements marked. The main
+  **Timeline** tab also shows the reference groups in a lane above the predicted ones, next to
+  the signal (a switch hides them).
 - **A confusion matrix:** how the reference time of each group was split over the predicted
   groups.
 - **Minutes in each group** according to the reference and to the prediction, and per group the

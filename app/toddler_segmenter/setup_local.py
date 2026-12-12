@@ -1,4 +1,4 @@
-"""Prepare a local installation of the activity segmenter.
+"""Prepare a local installation of the Toddler Activity Recognition app.
 
 Called by ``app/launch.py`` and ``app/segment_files.py`` before they start:
 

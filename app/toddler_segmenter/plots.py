@@ -82,11 +82,17 @@ def _style(fig: go.Figure) -> go.Figure:
 
 
 def segmented_signal(recording: Recording, predictions: pd.DataFrame, bout_table: pd.DataFrame,
-                     signal: str = "magnitude", height: int = 620) -> go.Figure:
-    """Activity-group timeline, the acceleration with group shading, and model certainty."""
+                     signal: str = "magnitude", height: int = 620, truth: np.ndarray | None = None) -> go.Figure:
+    """Activity-group timeline, the acceleration with group shading, and model certainty.
+
+    With truth (the reference group of each prediction, None where there is none), the timeline shows
+    the reference groups above the predicted ones.
+    """
     start = recording.start_time
     total = recording.duration_seconds
-    fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.04, row_heights=[0.1, 0.62, 0.28])
+    lane = "group" if truth is None else "Predicted"
+    top = [0.1, 0.62, 0.28] if truth is None else [0.16, 0.58, 0.26]
+    fig = make_subplots(rows=3, cols=1, shared_xaxes=True, vertical_spacing=0.04, row_heights=top)
     gaps = _not_classified_intervals(predictions, total)
 
     # Row 1: one colored bar per bout.
@@ -105,17 +111,35 @@ def segmented_signal(recording: Recording, predictions: pd.DataFrame, bout_table
                      f"<br>Mean certainty {c:.2f}" for x, y, c in zip(a, b, rows["mean_certainty"])]
             color = COLORS[group]
         if not len(a):
-            fig.add_trace(go.Bar(x=[None], y=["group"], orientation="h", marker_color=color,
+            fig.add_trace(go.Bar(x=[None], y=[lane], orientation="h", marker_color=color,
                                  name=group if group == NOT_CLASSIFIED else f"{group} · {LABELS[group]}",
                                  legendgroup=group), row=1, col=1)
             continue
         base = _axis_time(a, start)
         width_ms = (b - a) * 1000.0
         fig.add_trace(go.Bar(
-            base=base, x=width_ms, y=["group"] * len(a), orientation="h", marker=dict(color=color, line_width=0),
+            base=base, x=width_ms, y=[lane] * len(a), orientation="h", marker=dict(color=color, line_width=0),
             name=group if group == NOT_CLASSIFIED else f"{group} · {LABELS[group]}", legendgroup=group,
             hovertext=hover, hoverinfo="text", width=0.9,
         ), row=1, col=1)
+
+    # Row 1, with reference labels: the reference groups in a lane above the predicted ones.
+    if truth is not None:
+        t_ref = predictions["time_s"].to_numpy(dtype=float)
+        reference = np.array([g if g in GROUPS else NO_REFERENCE for g in truth], dtype=object)
+        for key in GROUPS + [NO_REFERENCE]:
+            runs = [r for r in _runs(t_ref, reference) if r[2] == key]
+            if not runs:
+                continue
+            a = np.array([r[0] for r in runs]); b = np.array([r[1] for r in runs])
+            name = "No reference label" if key == NO_REFERENCE else f"{key} · {LABELS[key]}"
+            hover = [f"<b>Reference: {key if key in GROUPS else 'no label'}</b><br>{_clock(x, start)}–"
+                     f"{_clock(y, start)} ({y - x:.1f} s)" for x, y in zip(a, b)]
+            fig.add_trace(go.Bar(
+                base=_axis_time(a, start), x=(b - a) * 1000.0, y=["Reference"] * len(a), orientation="h",
+                marker=dict(color=COLORS.get(key, NOT_CLASSIFIED_COLOR), line_width=0), name=name,
+                legendgroup=key, showlegend=key == NO_REFERENCE, hovertext=hover, hoverinfo="text", width=0.9,
+            ), row=1, col=1)
 
     # Row 2: the signal, with each bout shaded in its group color (a light wash).
     xyz = recording.xyz.copy()
@@ -158,7 +182,11 @@ def segmented_signal(recording: Recording, predictions: pd.DataFrame, bout_table
     fig.add_hline(y=UNCERTAIN, line=dict(color=INK_2, width=1.5, dash="dash"), row=3, col=1)
 
     fig.update_layout(barmode="overlay", height=height, bargap=0, hovermode="closest")
-    fig.update_yaxes(showticklabels=False, showgrid=False, title_text="Group", row=1, col=1)
+    if truth is None:
+        fig.update_yaxes(showticklabels=False, showgrid=False, title_text="Group", row=1, col=1)
+    else:
+        fig.update_yaxes(showgrid=False, categoryorder="array", categoryarray=["Predicted", "Reference"],
+                         row=1, col=1)
     fig.update_yaxes(range=[low - pad, high + pad], title_text="Acceleration (g)", row=2, col=1)
     fig.update_yaxes(range=[0, 1.02], tickvals=[0, UNCERTAIN, 1], ticktext=["0", f"{UNCERTAIN:g}", "1"],
                      title_text="Certainty", row=3, col=1)

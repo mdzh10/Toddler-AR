@@ -31,8 +31,8 @@ All results reported in the paper, with links to the tables they come from, are 
 > study (HARNet5, HARNet5 + MS-TCN++ and MS-TCN++ on raw acceleration for each of the 48
 > leave-one-subject-out folds, and one MonoSelfPAB model) are not yet available in this
 > repository. They will be published later as a GitHub release asset. The analysis code,
-> configurations and result tables do not depend on them; only the activity segmenter in `app/`
-> and the inference script in `inference/` need them.
+> configurations and result tables do not depend on them; only the Toddler Activity Recognition
+> app in `app/` and the inference script in `inference/` need them.
 
 ## Contents
 
@@ -54,11 +54,11 @@ third_party/      where upstream repositories are placed (not included)
 weights/          where the trained weights will be placed once released (not included)
 ```
 
-## Running the activity segmenter
+## Running the Toddler Activity Recognition app
 
-The activity segmenter in [`app/`](app/README.md) is a local app for researchers. It reads raw
-accelerometer recordings (ActiGraph `.gt3x`, ActiLife RAW `.csv`, other `.csv`/`.txt` files
-with X, Y and Z columns, Excel or `.npy`), labels every 0.5 s as CARRIED, SED, LPA or MVPA,
+Toddler Activity Recognition, in [`app/`](app/README.md), is a local app for researchers. It
+reads raw accelerometer recordings (ActiGraph `.gt3x`, ActiLife RAW `.csv`, other `.csv`/`.txt`
+files with X, Y and Z columns, Excel or `.npy`), labels every 0.5 s as CARRIED, SED, LPA or MVPA,
 and shows a color-coded timeline, the time spent in each group and downloadable results. It
 combines three of the study's temporal models (HARNet5 + MS-TCN++, MS-TCN++ on raw
 acceleration and MonoSelfPAB). Everything runs on your computer; recordings are not uploaded.
@@ -377,7 +377,7 @@ same names.
 
 ## Applying the trained models to a new recording
 
-For a point-and-click interface, see the activity segmenter in [`app/`](app/README.md); the
+For a point-and-click interface, see the Toddler Activity Recognition app in [`app/`](app/README.md); the
 command below is the bare inference script it builds on.
 
 The trained weights are not yet available; they will be released later as a GitHub release

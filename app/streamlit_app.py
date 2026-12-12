@@ -1,4 +1,4 @@
-"""Toddler activity segmenter - a local web interface.
+"""Toddler Activity Recognition - a local web interface.
 
 Start it with ``python app/launch.py`` (or ``streamlit run app/streamlit_app.py``). Everything runs
 on this computer: recordings are read from the browser into the local Python process and are not
@@ -29,7 +29,7 @@ WEIGHTS = Path(os.environ.get("TODDLER_AR_WEIGHTS", engine.DEFAULT_WEIGHTS))
 UPSTREAM = Path(os.environ.get("TODDLER_AR_UPSTREAM", engine.DEFAULT_UPSTREAM))
 QUICK_MODELS = 8
 
-st.set_page_config(page_title="Toddler activity segmenter", page_icon="📈", layout="wide",
+st.set_page_config(page_title="Toddler Activity Recognition", page_icon="📈", layout="wide",
                    initial_sidebar_state="expanded")
 
 st.markdown("""
@@ -206,7 +206,7 @@ def group_card(group: str, value: str, sub: str, text: str = "") -> str:
 
 # ----------------------------------------------------------------------------- sidebar
 config = engine.model_config()
-st.sidebar.title("Toddler activity segmenter")
+st.sidebar.title("Toddler Activity Recognition")
 st.sidebar.caption("Four activity groups from a hip-worn accelerometer, every 0.5 s.")
 
 st.sidebar.subheader("1  Add recordings")
@@ -337,7 +337,7 @@ for message in st.session_state.get("errors", []):
 
 # ----------------------------------------------------------------------------- welcome page
 if not results:
-    st.title("Toddler activity segmenter")
+    st.title("Toddler Activity Recognition")
     st.markdown(
         "Upload raw accelerometer recordings from a **hip-worn ActiGraph** and the tool divides the whole signal "
         "into four activity groups, every 0.5 s. It combines three models trained on video-annotated free play "
@@ -387,7 +387,7 @@ if view == "All recordings":
     st.dataframe(table, hide_index=True, use_container_width=True)
     st.download_button("Download this table (CSV)", table.to_csv(index=False), "summary_all_recordings.csv",
                        "text/csv")
-    st.download_button("Download all results (ZIP)", zip_results(list(results.values())), "toddler_segmenter_results.zip",
+    st.download_button("Download all results (ZIP)", zip_results(list(results.values())), "toddler_activity_recognition_results.zip",
                        "application/zip")
     st.stop()
 
@@ -522,9 +522,16 @@ if result.has_reference:
         show_comparison(result, view)
 
 with timeline:
-    choice = st.radio("Signal", ["Vector magnitude", "X, Y and Z"], horizontal=True, label_visibility="collapsed")
+    left, right = st.columns([3, 2])
+    choice = left.radio("Signal", ["Vector magnitude", "X, Y and Z"], horizontal=True, label_visibility="collapsed")
+    truth = None
+    if result.has_reference and result.comparison.available:
+        if right.toggle("Show reference labels", value=True, key=f"show_reference_{view}",
+                        help="Adds a lane with the reference groups above the predicted groups."):
+            truth = result.comparison.truth
     figure = plots.segmented_signal(recording, segmentation.predictions, result.bouts,
-                                    signal="xyz" if choice == "X, Y and Z" else "magnitude")
+                                    signal="xyz" if choice == "X, Y and Z" else "magnitude", truth=truth,
+                                    height=660 if truth is not None else 620)
     st.plotly_chart(figure, use_container_width=True, config={"displaylogo": False, "scrollZoom": True})
     st.caption("Drag across the chart to zoom in, double-click to see the whole recording. Hover over the timeline "
                "for each bout and over the certainty line for all four group probabilities (the dashed line marks "
@@ -574,7 +581,7 @@ with downloads:
                            f"{stem}_reference_labels.csv", "text/csv", use_container_width=True)
     if len(results) > 1:
         st.markdown("**All recordings**")
-        st.download_button("All results (ZIP)", zip_results(list(results.values())), "toddler_segmenter_results.zip",
+        st.download_button("All results (ZIP)", zip_results(list(results.values())), "toddler_activity_recognition_results.zip",
                            "application/zip")
     st.caption("Columns: time_s is seconds from the start of the recording (timestamp gives the clock time when "
                "known); prob_* are the four group probabilities; group is the predicted group; certainty is the "

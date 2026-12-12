@@ -1,4 +1,4 @@
-"""Start the toddler activity segmenter in your web browser.
+"""Start Toddler Activity Recognition in your web browser.
 
     python app/launch.py
 

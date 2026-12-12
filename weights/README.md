@@ -46,7 +46,8 @@ named after participants.
 
 `inference/predict.py` uses HARNet5 + MS-TCN++ and averages the class
 probabilities of all folds present by default (`--folds` selects a subset). The
-activity segmenter in `app/` combines all three models (see `app/README.md`).
+Toddler Activity Recognition app in `app/` combines all three models (see
+`app/README.md`).
 Averaging over folds is an implementation choice for applying the models to new
 recordings; the paper evaluated each fold model only on its own held-out child.
 
