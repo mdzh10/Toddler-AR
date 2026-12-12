@@ -47,7 +47,8 @@ tools/            helper tools (reference data, statistics from the supporting d
 inference/        applies the trained models to new recordings (needs the trained weights,
                   to be released later)
 app/              local app that segments new recordings into the four groups, with a
-                  color-coded timeline and downloadable results (see app/README.md)
+                  color-coded timeline, downloadable results and an optional comparison
+                  with observed labels (see app/README.md)
 tests/            unit tests
 third_party/      where upstream repositories are placed (not included)
 weights/          where the trained weights will be placed once released (not included)
@@ -62,7 +63,7 @@ and shows a color-coded timeline, the time spent in each group and downloadable 
 combines three of the study's temporal models (HARNet5 + MS-TCN++, MS-TCN++ on raw
 acceleration and MonoSelfPAB). Everything runs on your computer; recordings are not uploaded.
 
-It needs Python 3.10–3.12, git and the trained weights (to be released later; see
+It needs Python 3.10 or 3.11, git and the trained weights (to be released later; see
 [`weights/README.md`](weights/README.md)).
 
 ```bash
@@ -79,17 +80,31 @@ python app/launch.py
 The first start unpacks the weights and downloads the HARNet5 architecture code; later starts
 skip this. The app then opens in the browser at <http://localhost:8501>: add one or more
 recordings in the sidebar, check the settings it read from each file and press **Segment
-recordings**. Press Ctrl+C in the terminal to stop it. The recordings must hold the raw
-acceleration; activity-count (epoch) files cannot be segmented.
+recordings**. Press Ctrl+C in the terminal to stop it.
+
+**Input.** Each recording must hold the raw acceleration of the three axes from a hip-worn
+accelerometer, in g (mg and m/s² are converted), sampled at 50 Hz or more (100 Hz as in the study),
+for at least 10 s. Activity-count (epoch) files cannot be segmented. In `.csv`, `.txt` and Excel
+files the X, Y and Z columns are found by name, and a time column (clock times, Unix time or
+elapsed seconds) is optional; without one, the sampling rate is typed in.
+
+**Comparison with observed labels (optional).** If the activity of each moment was observed, the
+labels can be given as a label column in the recording or as a separate file (a time and a label
+per row, labelled bouts with start and end, or one label per sample), with times in the same
+format as the recording. They can be the study's 23 activities (names or codes 0–23) or the four
+groups; activities are grouped as in the paper. The app then compares the predictions with them,
+using the paper's measures (macro-F1, segment F1, edit score, minutes per group), a confusion
+matrix and a side-by-side timeline.
 
 To process many recordings without the browser:
 
 ```bash
 python app/segment_files.py --input path/to/recordings/ --output results/
+python app/segment_files.py --input child01.csv --reference child01_labels.csv --output results/
 ```
 
-[`app/README.md`](app/README.md) describes the supported files, the outputs, how the models
-were chosen and how they performed, and troubleshooting.
+[`app/README.md`](app/README.md) describes the input files and labels in detail, the outputs,
+how the models were chosen and how they performed, and troubleshooting.
 
 ## Pretrained models
 

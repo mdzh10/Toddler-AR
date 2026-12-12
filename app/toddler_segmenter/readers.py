@@ -8,6 +8,9 @@ Supported inputs
 * Excel files (``.xlsx``, ``.xls``) laid out like either of the above;
 * NumPy ``.npy`` arrays of shape (N, 3).
 
+Text and Excel tables may also hold a column of reference activity labels (one per sample),
+which is read with the samples and compared with the predictions (see ``groundtruth.py``).
+
 Reading is done in two steps. :func:`inspect_file` looks at a file without loading all of it
 and reports what it found (format, sampling rate, start time, columns). :func:`read_recording`
 then loads the samples, using any settings the user corrected.
@@ -41,6 +44,7 @@ class FileInfo:
     columns: list[str] = field(default_factory=list)
     xyz_columns: tuple[str, str, str] | None = None
     time_column: str | None = None
+    label_column: str | None = None  # reference activity labels, if the table has them
     header_row: int | None = None  # row of the column names (None: no names)
     data_row: int = 0  # first row of samples
     delimiter: str = ","
@@ -66,6 +70,7 @@ class ReadOptions:
     time_column: str | None = None
     units: str = "auto"  # auto, g, mg, m/s2
     start_time: pd.Timestamp | None = None
+    label_column: str | None = None  # None: the detected column; "" or "(none)": do not read labels
 
 
 @dataclass
@@ -82,6 +87,13 @@ class Recording:
     device: dict = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
     idle: np.ndarray | None = None  # gt3x idle-sleep samples (a subset of ~valid)
+    labels: np.ndarray | None = None  # reference label of each sample (text; None = no label)
+    label_column: str | None = None
+    # How the file gave its times, so that a separate reference-label file can be lined up with it:
+    # "clock" (date/time text), "unix" (numeric Unix time), "elapsed" (numbers from some origin) or None.
+    time_kind: str | None = None
+    time_origin: float = 0.0  # elapsed time of the first sample, in seconds (time_kind "elapsed")
+    time_scale: float = 1.0  # seconds per unit of the numeric time column
 
     @property
     def duration_seconds(self) -> float:
@@ -145,6 +157,29 @@ def _epoch_seconds(lines: list[str]) -> float | None:
         if m:
             hours, minutes, seconds = (int(v) for v in m.groups())
             return float(hours * 3600 + minutes * 60 + seconds)
+    return None
+
+
+_LABEL_NAMES = {"label", "labels", "activity", "activities", "behavior", "behaviour", "class", "annotation",
+                "annotations", "groundtruth", "truth", "reference", "target", "group", "activitygroup",
+                "category", "state", "posture", "yorig", "ybehavior", "finelabel", "activitylabel", "behaviorcode",
+                "behaviourcode", "activitycode", "observation", "observed", "code", "gt"}
+
+
+def guess_label_column(columns: list[str], taken: set, sample_rows: list[list[str]]) -> str | None:
+    """A column of reference activity labels: by its name, or by text values that name activities."""
+    from .activities import VOCABULARY, normalize  # local import: activities imports groups only
+
+    free = [c for c in columns if c not in taken]
+    for c in free:
+        if re.sub(r"[^a-z]", "", str(c).lower()) in _LABEL_NAMES:
+            return c
+    for c in free:
+        i = columns.index(c)
+        values = [str(r[i]).strip() for r in sample_rows if i < len(r) and str(r[i]).strip()]
+        if values and not any(_is_number(v) for v in values) and \
+                sum(normalize(v) in VOCABULARY for v in values) >= max(1, len(values) // 2):
+            return c
     return None
 
 
@@ -331,6 +366,8 @@ def _finish_table_info(info: FileInfo, sample_rows: list[list[str]]) -> None:
     info.time_column = guess_time_column(info.columns)
     if info.xyz_columns and info.time_column in info.xyz_columns:
         info.time_column = None
+    info.label_column = guess_label_column(info.columns, set(info.xyz_columns or ()) | {info.time_column},
+                                           sample_rows)
     preview = pd.DataFrame([r[:len(info.columns)] + [""] * (len(info.columns) - len(r)) for r in sample_rows],
                            columns=info.columns)
     info.preview = preview
@@ -360,6 +397,20 @@ def read_recording(path: str | Path, info: FileInfo, options: ReadOptions | None
     return recording
 
 
+def scan_label_column(path: str | Path, info: FileInfo, column: str) -> pd.Series:
+    """How often each value occurs in a table's label column (to check it before segmenting)."""
+    from .activities import clean
+
+    position = info.columns.index(column)
+    if info.format == "excel":
+        raw = pd.read_excel(path, header=None, skiprows=info.data_row, usecols=[position], dtype=str)
+    else:
+        raw = pd.read_csv(path, header=None, skiprows=info.data_row, usecols=[position], sep=info.delimiter,
+                          encoding="utf-8-sig", low_memory=False, skip_blank_lines=True, dtype=str)
+    values = pd.Series([clean(v) for v in raw.iloc[:, 0].tolist()], dtype=object)
+    return values.fillna("").value_counts()
+
+
 def _gt3x_reader():
     try:
         from pygt3x.reader import FileReader
@@ -380,7 +431,7 @@ def _read_gt3x(path: Path, info: FileInfo) -> Recording:
     xyz = frame[["X", "Y", "Z"]].to_numpy(dtype=np.float64)
     seconds = frame.index.to_numpy(dtype=np.float64)
     idle = frame["IdleSleepMode"].to_numpy() > 0 if "IdleSleepMode" in frame else np.zeros(len(frame), bool)
-    xyz, valid, idle = _regular_grid(xyz, seconds - seconds[0], rate, idle)
+    xyz, valid, idle, _ = _regular_grid(xyz, seconds - seconds[0], rate, idle)
     recording = Recording(info.name, xyz, rate, info.start_time, "gt3x", valid & ~idle, device=dict(info.device),
                           idle=idle)
     if idle_used and idle.any():
@@ -395,24 +446,34 @@ def _read_table(path: Path, info: FileInfo, options: ReadOptions) -> Recording:
     time_column = options.time_column if options.time_column is not None else info.time_column
     if time_column in ("", "(none)"):
         time_column = None
-    wanted = [c for c in [time_column, *xyz_columns] if c]
+    label_column = options.label_column if options.label_column is not None else info.label_column
+    if label_column in ("", "(none)") or label_column in (time_column, *xyz_columns):
+        label_column = None
+    wanted = [c for c in [time_column, *xyz_columns, label_column] if c]
     positions = [info.columns.index(c) for c in wanted]
+    text = {info.columns.index(label_column): str} if label_column else None
     if info.format == "excel":
-        raw = pd.read_excel(path, header=None, skiprows=info.data_row, usecols=positions)
+        raw = pd.read_excel(path, header=None, skiprows=info.data_row, usecols=positions, dtype=text)
     else:
         raw = pd.read_csv(path, header=None, skiprows=info.data_row, usecols=positions, sep=info.delimiter,
-                          encoding="utf-8-sig", low_memory=False, skip_blank_lines=True)
+                          encoding="utf-8-sig", low_memory=False, skip_blank_lines=True, dtype=text)
     raw.columns = [info.columns[p] for p in sorted(positions)]
     xyz = raw[list(xyz_columns)].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=np.float64)
     if len(xyz) == 0:
         raise FileReadError(f"{info.name}: no samples found.")
+    labels = None
+    if label_column:
+        from .activities import clean
+        labels = np.array([clean(v) for v in raw[label_column].tolist()], dtype=object)
     notes: list[str] = []
     rate = options.sampling_rate or info.sampling_rate
     start = info.start_time
     seconds = None
+    time_kind, time_origin, time_scale = None, 0.0, 1.0
     if time_column:
-        seconds, first = _parse_time_column(raw[time_column])
+        seconds, first, time_kind, time_scale = _parse_times(raw[time_column])
         if seconds is not None:
+            time_origin = float(seconds[0]) if time_kind == "elapsed" else 0.0
             if start is None and first is not None:
                 start = first
             all_steps = np.diff(seconds)
@@ -443,44 +504,66 @@ def _read_table(path: Path, info: FileInfo, options: ReadOptions) -> Recording:
         raise FileReadError(f"{info.name}: enter the sampling rate (no header or time column gives it).")
     rate = float(rate)
     if seconds is not None and np.isfinite(seconds).all() and len(seconds) == len(xyz):
-        xyz, valid, _ = _regular_grid(xyz, seconds - seconds[0], rate, None)
+        xyz, valid, _, labels = _regular_grid(xyz, seconds - seconds[0], rate, None, labels)
     else:
         valid = np.isfinite(xyz).all(1)
-    recording = Recording(info.name, xyz, rate, start, info.format, valid, device=dict(info.device), notes=notes)
+    recording = Recording(info.name, xyz, rate, start, info.format, valid, device=dict(info.device), notes=notes,
+                          labels=labels, label_column=label_column, time_kind=time_kind,
+                          time_origin=time_origin, time_scale=time_scale)
     return recording
 
 
-def _parse_time_column(values: pd.Series) -> tuple[np.ndarray | None, pd.Timestamp | None]:
+def _parse_times(values: pd.Series) -> tuple[np.ndarray | None, pd.Timestamp | None, str | None, float]:
+    """(seconds, clock time of the first row, kind, seconds per unit) of a time column.
+
+    kind is "unix" or "elapsed" for numbers, "clock" for date/time text, None if unreadable.
+    """
     numeric = pd.to_numeric(values, errors="coerce")
     if numeric.notna().mean() > 0.99:
         x = numeric.to_numpy(dtype=np.float64)
         step = np.nanmedian(np.diff(x)) if len(x) > 1 else 0
-        if step > 1e6:  # nanoseconds
-            x = x / 1e9
-        elif step >= 1:  # milliseconds
-            x = x / 1e3
-        first = pd.Timestamp(x[0], unit="s") if x[0] > 1e8 else None  # Unix time
-        return x, first
+        scale = 1e-9 if step > 1e6 else 1e-3 if step >= 1 else 1.0  # nanoseconds, milliseconds, seconds
+        x = x * scale
+        if x[0] > 1e8:  # Unix time
+            return x, pd.Timestamp(x[0], unit="s"), "unix", scale
+        return x, None, "elapsed", scale
+    times = parse_clock_times(values)
+    if times is None:
+        return None, None, None, 1.0
+    seconds = (times - times.iloc[0]).dt.total_seconds().to_numpy(dtype=np.float64)
+    return seconds, pd.Timestamp(times.iloc[0]), "clock", 1.0
+
+
+def _parse_time_column(values: pd.Series) -> tuple[np.ndarray | None, pd.Timestamp | None]:
+    seconds, first, _, _ = _parse_times(values)
+    return seconds, first
+
+
+def parse_clock_times(values: pd.Series) -> pd.Series | None:
+    """Date/time text as timestamps (time zone dropped), or None if under 99% parse."""
     try:
         times = pd.to_datetime(values, errors="coerce", format="mixed")
     except (TypeError, ValueError):
         times = pd.to_datetime(values, errors="coerce")
     if times.notna().mean() < 0.99:
-        return None, None
-    seconds = (times - times.iloc[0]).dt.total_seconds().to_numpy(dtype=np.float64)
-    return seconds, pd.Timestamp(times.iloc[0])
+        return None
+    if getattr(times.dt, "tz", None) is not None:
+        times = times.dt.tz_localize(None)
+    return times
 
 
-def _regular_grid(xyz: np.ndarray, seconds: np.ndarray, rate: float, flag: np.ndarray | None):
-    """Place samples on a regular grid; missing samples become invalid."""
+def _regular_grid(xyz: np.ndarray, seconds: np.ndarray, rate: float, flag: np.ndarray | None,
+                  extra: np.ndarray | None = None):
+    """Place samples on a regular grid; missing samples become invalid. extra (e.g. labels) follows the samples."""
     index = np.rint(seconds * rate).astype(np.int64)
     if len(index) and (np.all(np.diff(index) == 1) and index[0] == 0):
         valid = np.isfinite(xyz).all(1)
-        return xyz, valid, (flag if flag is not None else np.zeros(len(xyz), bool))
+        return xyz, valid, (flag if flag is not None else np.zeros(len(xyz), bool)), extra
     if (np.diff(index) < 0).any():
         order = np.argsort(index, kind="stable")
         index, xyz = index[order], xyz[order]
         flag = flag[order] if flag is not None else None
+        extra = extra[order] if extra is not None else None
     keep = np.r_[True, np.diff(index) > 0]  # drop duplicate timestamps
     index, xyz = index[keep], xyz[keep]
     flag = flag[keep] if flag is not None else None
@@ -490,9 +573,13 @@ def _regular_grid(xyz: np.ndarray, seconds: np.ndarray, rate: float, flag: np.nd
     flags = np.zeros(n, bool)
     if flag is not None:
         flags[index] = flag
+    grid_extra = None
+    if extra is not None:
+        grid_extra = np.full(n, None, dtype=object)
+        grid_extra[index] = extra[keep]
     valid = np.isfinite(grid).all(1)
     grid[~valid] = 0.0
-    return grid, valid, flags
+    return grid, valid, flags, grid_extra
 
 
 def _apply_units(recording: Recording, units: str) -> None:

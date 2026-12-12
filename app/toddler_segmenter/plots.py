@@ -212,3 +212,113 @@ def minute_chart(table: pd.DataFrame, start: pd.Timestamp | None) -> go.Figure:
     _style(fig)
     fig.update_layout(legend=dict(traceorder="normal", y=1.04, yanchor="bottom"), margin=dict(t=70))
     return fig
+
+
+# ----------------------------------------------------------------------------- comparison with reference labels
+DISAGREE = "Disagreement"
+DISAGREE_COLOR = "#191919"
+NO_REFERENCE = "No reference label"
+REFERENCE_SERIES = "#9c9c9c"  # neutral series colors, so that they do not compete with the group colors
+PREDICTED_SERIES = "#2b2b2b"
+HEAT = [[0.0, "#f4f8fd"], [0.2, "#cce3fd"], [0.4, "#84b9f3"], [0.6, "#338ced"], [0.8, "#1b64be"], [1.0, "#0e3d7e"]]
+
+
+def _runs(times: np.ndarray, labels: np.ndarray) -> list[tuple[float, float, object]]:
+    """Merge consecutive 0.5-s predictions with the same label into (start, end, label) intervals."""
+    out: list[tuple[float, float, object]] = []
+    if not len(times):
+        return out
+    start, current = 0, labels[0]
+    for i in range(1, len(times) + 1):
+        if i == len(times) or labels[i] != current or abs(times[i] - times[i - 1] - STEP) > 1e-6:
+            out.append((times[start] - STEP / 2, times[i - 1] + STEP / 2, current))
+            if i < len(times):
+                start, current = i, labels[i]
+    return out
+
+
+def comparison_timeline(recording: Recording, predictions: pd.DataFrame, truth: np.ndarray,
+                        height: int = 300) -> go.Figure:
+    """Reference and predicted groups on one time axis, with the timestamps where they disagree."""
+    start = recording.start_time
+    t = predictions["time_s"].to_numpy(dtype=float)
+    predicted = predictions["group"].to_numpy()
+    reference = np.array([g if g in GROUPS else NO_REFERENCE for g in truth], dtype=object)
+    compared = reference != NO_REFERENCE
+    disagree = np.where(compared & (reference != predicted), DISAGREE, "")
+    rows = {"Reference": _runs(t, reference), "Predicted": _runs(t, predicted),
+            DISAGREE: [r for r in _runs(t, disagree) if r[2] == DISAGREE]}
+    order = ["Reference", "Predicted", DISAGREE]
+    fig = go.Figure()
+    shown = set()
+    for row in order:
+        for key in GROUPS + [NO_REFERENCE, DISAGREE]:
+            runs = [r for r in rows[row] if r[2] == key]
+            if not runs:
+                continue
+            a = np.array([r[0] for r in runs]); b = np.array([r[1] for r in runs])
+            if key in GROUPS:
+                color, name = COLORS[key], f"{key} · {LABELS[key]}"
+            elif key == NO_REFERENCE:
+                color, name = NOT_CLASSIFIED_COLOR, "No reference label (not compared)"
+            else:
+                color, name = DISAGREE_COLOR, "Reference and prediction disagree"
+            what = {"Reference": "Reference", "Predicted": "Predicted", DISAGREE: "Disagree"}[row]
+            hover = [f"<b>{what}: {key if key in GROUPS else name}</b><br>{_clock(x, start)}–{_clock(y, start)} "
+                     f"({y - x:.1f} s)" for x, y in zip(a, b)]
+            fig.add_trace(go.Bar(
+                base=_axis_time(a, start), x=(b - a) * 1000.0, y=[row] * len(a), orientation="h",
+                marker=dict(color=color, line_width=0), name=name, legendgroup=key, showlegend=key not in shown,
+                hovertext=hover, hoverinfo="text", width=0.8 if row != DISAGREE else 0.5))
+            shown.add(key)
+    fig.update_layout(barmode="overlay", height=height, bargap=0, hovermode="closest")
+    fig.update_yaxes(categoryorder="array", categoryarray=order[::-1], showgrid=False)
+    axis_title = "Clock time" if start is not None else "Time from the start of the recording (h:mm:ss)"
+    fig.update_xaxes(type="date", tickformat="%H:%M:%S", title_text=axis_title,
+                     range=[_axis_time([0.0], start)[0], _axis_time([recording.duration_seconds], start)[0]])
+    _style(fig)
+    fig.update_layout(legend=dict(y=1.02, yanchor="bottom"), margin=dict(l=90, t=40))
+    return fig
+
+
+def confusion_heatmap(confusion: np.ndarray) -> go.Figure:
+    """Rows: reference group; columns: predicted group; cells: share of the reference group's time."""
+    counts = np.asarray(confusion, dtype=float)
+    totals = counts.sum(1, keepdims=True)
+    share = np.divide(100 * counts, totals, out=np.zeros_like(counts), where=totals > 0)
+    minutes = counts * STEP / 60
+    text = [[f"{share[i, j]:.0f}%" if totals[i, 0] else "–" for j in range(4)] for i in range(4)]
+    hover = [[(f"Reference <b>{GROUPS[i]}</b>, predicted <b>{GROUPS[j]}</b><br>{share[i, j]:.1f}% of the "
+               f"reference {GROUPS[i]} time ({minutes[i, j]:.1f} min)") if totals[i, 0] else
+              f"No reference {GROUPS[i]} time" for j in range(4)] for i in range(4)]
+    fig = go.Figure(go.Heatmap(
+        z=share, x=GROUPS, y=GROUPS, hovertext=hover, hoverinfo="text",
+        colorscale=HEAT, zmin=0, zmax=100, xgap=2, ygap=2, showscale=False))
+    for i in range(4):  # cell labels: dark text on light cells, white on dark cells
+        for j in range(4):
+            fig.add_annotation(x=GROUPS[j], y=GROUPS[i], text=text[i][j], showarrow=False,
+                               font=dict(color="#ffffff" if share[i, j] > 62 else INK, size=13))
+    fig.update_yaxes(autorange="reversed", title_text="Reference", showgrid=False)
+    fig.update_xaxes(title_text="Predicted", side="top", showgrid=False)
+    _style(fig)
+    fig.update_layout(height=330, margin=dict(l=80, r=10, t=60, b=10))
+    return fig
+
+
+def minutes_comparison(per_group: pd.DataFrame) -> go.Figure:
+    """Minutes in each group according to the reference and to the prediction (compared timestamps only)."""
+    fig = go.Figure()
+    for column, name, color in [("reference_min", "Reference", REFERENCE_SERIES),
+                                ("predicted_min", "Predicted", PREDICTED_SERIES)]:
+        values = per_group[column].to_numpy(dtype=float)
+        fig.add_trace(go.Bar(
+            x=per_group["group"], y=values, name=name, marker=dict(color=color, line=dict(color="#ffffff", width=2)),
+            text=[f"{v:.1f}" for v in values], textposition="outside", textfont=dict(color=INK, size=12),
+            hovertemplate=f"<b>%{{y:.2f}} min</b> {name.lower()}<br>%{{x}}<extra></extra>"))
+    top = float(np.nanmax(per_group[["reference_min", "predicted_min"]].to_numpy())) if len(per_group) else 1.0
+    fig.update_layout(barmode="group", height=330, bargap=0.3, bargroupgap=0.08)
+    fig.update_yaxes(title_text="Minutes", range=[0, top * 1.18 or 1])
+    fig.update_xaxes(showgrid=False)
+    _style(fig)
+    fig.update_layout(margin=dict(t=40))
+    return fig

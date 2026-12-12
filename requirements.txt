@@ -1,8 +1,9 @@
-# Versions used for the paper (Python 3.11.11, Windows, CUDA 11.8).
+# Versions used for the paper (Python 3.11.11, Windows, CUDA 11.8), except numpy (see below).
+# Python 3.10 or 3.11 is needed (numpy 1.24.4 has no builds for 3.12 or later).
 # Install PyTorch first with the CUDA 11.8 build:
 #   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu118
 torch==2.6.0
-numpy==1.26.4
+numpy==1.24.4                    # the paper used 1.26.4; 1.24.4 matches protobuf 3.20 setups (app/requirements.txt)
 scipy==1.15.1
 pandas==2.2.3
 scikit-learn==1.6.1

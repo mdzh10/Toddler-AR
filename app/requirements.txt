@@ -1,5 +1,6 @@
 # Extra packages for the activity segmenter (install the repository's requirements.txt first).
-streamlit>=1.37
+streamlit==1.60.0  # newest release that accepts protobuf 3.20 and numpy 1.24
+protobuf==3.20.2
 plotly>=5.20
 openpyxl>=3.1      # .xlsx files
 xlrd>=2.0          # old .xls files
