@@ -117,6 +117,37 @@ def guess_xyz_columns(columns: list[str]) -> tuple[str, str, str] | None:
     return tuple(found) if len(set(found)) == 3 else None  # type: ignore[return-value]
 
 
+_COUNT_COLUMNS = {"axis1", "axis2", "axis3", "vectormagnitude", "vm", "steps", "counts", "activitycounts"}
+COUNTS_ADVICE = ("The models need the raw acceleration (many samples per second, in g), not activity counts: "
+                 "upload the .gt3x file, or export the recording from ActiLife as RAW data (.csv).")
+
+
+def _counts_problem(info: FileInfo, epoch_seconds: float | None) -> str | None:
+    """Why the file looks like epoch-level activity counts rather than raw acceleration, if it does."""
+    if epoch_seconds:
+        return f"its header gives an epoch period of {epoch_seconds:g} s"
+    names = {re.sub(r"[^a-z0-9]", "", str(c).lower()) for c in info.columns}
+    found = sorted(names & _COUNT_COLUMNS)
+    if found and info.xyz_columns is None:
+        return "it has activity-count columns (" + ", ".join(found) + ")"
+    return None
+
+
+def _check_not_counts(info: FileInfo, epoch_seconds: float | None) -> None:
+    reason = _counts_problem(info, epoch_seconds)
+    if reason:
+        raise FileReadError(f"{info.name} looks like an activity-counts (epoch) file: {reason}. {COUNTS_ADVICE}")
+
+
+def _epoch_seconds(lines: list[str]) -> float | None:
+    for line in lines[1:10]:
+        m = re.search(r"epoch period\s*\(hh:mm:ss\)\s*(\d+):(\d+):(\d+)", line, re.I)
+        if m:
+            hours, minutes, seconds = (int(v) for v in m.groups())
+            return float(hours * 3600 + minutes * 60 + seconds)
+    return None
+
+
 def guess_time_column(columns: list[str]) -> str | None:
     for c in columns:
         n = _norm(c)
@@ -248,9 +279,11 @@ def _inspect_text(path: Path, name: str) -> FileInfo:
         raise FileReadError(f"{name}: the file is empty.")
     info = FileInfo(name=name, format="csv")
     offset = 0
+    epoch = None
     if "actigraph" in lines[0].lower() or "actilife" in lines[0].lower():
         info.format = "actilife_csv"
         info.sampling_rate, info.start_time, info.device = _actilife_header(lines)
+        epoch = _epoch_seconds(lines)
         offset = 10
     body = lines[offset:]
     info.delimiter = _sniff_delimiter(body)
@@ -262,6 +295,7 @@ def _inspect_text(path: Path, name: str) -> FileInfo:
     info.columns = ([c.strip() for c in rows[header]] if header is not None
                     else [f"column {i + 1}" for i in range(width)])
     _finish_table_info(info, rows[first_data:first_data + 5])
+    _check_not_counts(info, epoch)
     return info
 
 
@@ -273,8 +307,10 @@ def _inspect_excel(path: Path, name: str) -> FileInfo:
     rows = [["" if pd.isna(v) else str(v) for v in r] for r in top.itertuples(index=False)]
     info = FileInfo(name=name, format="excel")
     first_cells = [r[0] for r in rows[:10] if r]
+    epoch = None
     if first_cells and ("actigraph" in first_cells[0].lower() or "actilife" in first_cells[0].lower()):
         info.sampling_rate, info.start_time, info.device = _actilife_header(first_cells + [""] * 10)
+        epoch = _epoch_seconds(first_cells)
     trimmed = [[v for v in r if v != ""] or [""] for r in rows]
     header, first_data = _find_table(trimmed)
     info.header_row, info.data_row = header, first_data
@@ -282,6 +318,7 @@ def _inspect_excel(path: Path, name: str) -> FileInfo:
     info.columns = ([str(v).strip() or f"column {i + 1}" for i, v in enumerate(rows[header])] if header is not None
                     else [f"column {i + 1}" for i in range(width)])
     _finish_table_info(info, rows[first_data:first_data + 5])
+    _check_not_counts(info, epoch)
     return info
 
 
@@ -378,9 +415,26 @@ def _read_table(path: Path, info: FileInfo, options: ReadOptions) -> Recording:
         if seconds is not None:
             if start is None and first is not None:
                 start = first
-            steps = np.diff(seconds)
-            steps = steps[np.isfinite(steps) & (steps > 0)]
-            if len(steps):
+            all_steps = np.diff(seconds)
+            all_steps = all_steps[np.isfinite(all_steps)]
+            steps = all_steps[all_steps > 0]
+            coarse = len(all_steps) > 0 and len(steps) < 0.5 * len(all_steps)
+            if coarse:
+                # Many rows share a time stamp (e.g. times rounded to whole seconds): count rows per second
+                # instead, and do not place samples by their (rounded) times.
+                values, counts = np.unique(seconds[np.isfinite(seconds)], return_counts=True)
+                inner = counts[1:-1] if len(counts) > 2 else counts  # first and last stamps may be partial
+                tick = float(np.median(np.diff(values))) if len(values) > 1 else 0.0
+                measured = snap_rate(float(np.median(inner)) / tick) if tick > 0 else None
+                if measured and rate and abs(measured - rate) > 0.02 * rate:
+                    notes.append(f"The time column suggests about {measured:g} Hz, but {rate:g} Hz was used.")
+                rate = rate or measured
+                notes.append("The time column is too coarse to place each sample; samples were taken as evenly spaced.")
+                seconds = None
+            elif len(steps) and np.median(steps) >= 1.0:
+                raise FileReadError(f"{info.name}: the time column has one row every {np.median(steps):g} s, so this "
+                                    f"looks like epoch-level data (activity counts). {COUNTS_ADVICE}")
+            if seconds is not None and len(steps):
                 measured = snap_rate(1.0 / np.median(steps))
                 if rate and abs(measured - rate) > 0.02 * rate:
                     notes.append(f"The time column suggests {measured:g} Hz, but {rate:g} Hz was used.")

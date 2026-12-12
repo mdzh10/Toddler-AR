@@ -1,6 +1,6 @@
-"""Write results/RESULTS.md from the result tables in results/.
+"""Write results/README.md from the result tables in results/.
 
-Every number in RESULTS.md is read from a CSV in results/; rerun this script after
+Every number in results/README.md is read from a CSV in results/; rerun this script after
 changing any of them:
 
     python tools/build_results_summary.py
@@ -403,8 +403,8 @@ def main() -> None:
         section_data(), section_performance(), section_pairwise(), section_pretraining(), section_raw(),
         section_classes(), section_context(), section_duration(), section_bouts(), section_activities(),
         section_children(), section_rate(), section_windows(), FILES]
-    (RES / "RESULTS.md").write_text("\n\n".join(parts).rstrip() + "\n", encoding="utf-8")
-    print(f"Wrote {RES / 'RESULTS.md'}")
+    (RES / "README.md").write_text("\n\n".join(parts).rstrip() + "\n", encoding="utf-8")
+    print(f"Wrote {RES / 'README.md'}")
 
 
 if __name__ == "__main__":

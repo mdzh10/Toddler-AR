@@ -19,7 +19,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from toddler_segmenter import engine, plots, readers  # noqa: E402
+from toddler_segmenter import engine, plots, readers, setup_local  # noqa: E402
 from toddler_segmenter.groups import COLORS, DEFINITIONS, EXAMPLES, GROUPS, LABELS  # noqa: E402
 from toddler_segmenter.report import Result, zip_results  # noqa: E402
 from toddler_segmenter.summary import UNCERTAIN  # noqa: E402
@@ -80,12 +80,20 @@ def available_models() -> list[str]:
 
 
 def models_available() -> tuple[bool, str]:
-    if not (WEIGHTS / "manifest.json").exists():
+    missing = setup_local.missing_weight_files(WEIGHTS)
+    if missing:
+        return False, (f"{len(missing)} weight files are missing from `{WEIGHTS}` (for example `{missing[0]}`). "
+                       "Unzip all parts of the weight archive directly into that folder, or start the app with "
+                       "`python app/launch.py`, which unpacks them.")
+    if missing is None:
+        if list(WEIGHTS.glob("*.zip")):
+            return False, (f"The weight archives in `{WEIGHTS}` have not been unpacked yet. Start the app with "
+                           "`python app/launch.py`, which unpacks them, or unzip them into that folder.")
         return False, (f"The trained model weights were not found in `{WEIGHTS}`. They will be released with the "
                        "code; see `weights/README.md`. Once they are in place, restart the app.")
     if not (UPSTREAM / "sslearning").exists():
-        return False, (f"The HARNet5 architecture code was not found in `{UPSTREAM}`. Clone OxWearables/ssl-wearables "
-                       "there as described in `app/README.md`.")
+        return False, (f"The HARNet5 architecture code was not found in `{UPSTREAM}`. Start the app with "
+                       "`python app/launch.py`, which fetches it, or clone it as described in `app/README.md`.")
     return True, ""
 
 

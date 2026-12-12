@@ -24,13 +24,16 @@ Growth-Data.csv
 /[0-9][0-9][a-z]_*/
 /[0-9][0-9][0-9]_*/
 
-# Model weights: distributed as a release asset, not in git
+# Model weights: distributed as a release asset, not in git (until the release, keep the
+# weight files and their zip archives in weights/, which git ignores except for its README)
 *.pt
 *.pth
 *.ckpt
 *.mdl
 /weights/*
 !/weights/README.md
+toddler-ar-weights*.zip
+/weights_release/
 
 # Upstream repositories cloned by the user
 /third_party/*

@@ -121,6 +121,45 @@ def test_unsupported_suffix(tmp_path):
         readers.inspect_file(path)
 
 
+def test_actilife_epoch_counts_file_is_refused(tmp_path):
+    path = tmp_path / "counts.csv"
+    header = ACTILIFE_HEADER.replace("at 100 Hz", "at 30 Hz").replace("00:00:00", "00:00:15")
+    with path.open("w") as f:
+        f.write(header + "Axis1,Axis2,Axis3,Steps,Lux,Inclinometer Off\n")
+        for i in range(50):
+            f.write(f"{120 + i},{80 + i},{200 + i},{i % 3},0,0\n")
+    with pytest.raises(readers.FileReadError, match="activity-counts"):
+        readers.inspect_file(path)
+
+
+def test_counts_columns_without_header_are_refused(tmp_path):
+    path = tmp_path / "counts.csv"
+    pd.DataFrame({"Axis1": range(50), "Axis2": range(50), "Axis3": range(50), "Vector Magnitude": range(50)}).to_csv(
+        path, index=False)
+    with pytest.raises(readers.FileReadError, match="activity-counts"):
+        readers.inspect_file(path)
+
+
+def test_one_row_per_minute_is_refused(tmp_path):
+    t = pd.date_range("2024-01-01 09:00", periods=60, freq="60s")
+    x = signal(60)
+    path = tmp_path / "epochs.csv"
+    pd.DataFrame({"time": t.astype(str), "x": x[:, 0], "y": x[:, 1], "z": x[:, 2]}).to_csv(path, index=False)
+    info = readers.inspect_file(path)
+    with pytest.raises(readers.FileReadError, match="epoch-level"):
+        readers.read_recording(path, info)
+
+
+def test_time_stamps_rounded_to_seconds(tmp_path):
+    n = 100 * 30  # 30 s at 100 Hz, time stamps with whole seconds only
+    t = pd.Timestamp("2024-01-01 09:00:00") + pd.to_timedelta(np.arange(n) // 100, unit="s")
+    x = signal(n)
+    path = tmp_path / "rounded.csv"
+    pd.DataFrame({"timestamp": t.astype(str), "x": x[:, 0], "y": x[:, 1], "z": x[:, 2]}).to_csv(path, index=False)
+    rec = readers.read_recording(path, readers.inspect_file(path))
+    assert rec.sampling_rate == 100 and len(rec.xyz) == n and rec.valid.all()
+
+
 def test_orientation_check():
     upright = np.tile([-0.3, -0.85, 0.4], (3000, 1))
     upside_down = upright * np.array([1, -1, 1])

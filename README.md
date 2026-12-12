@@ -25,13 +25,14 @@ pretrained HARNet5 followed by MS-TCN++ (HARNet5 + MS-TCN++).
 | **HARNet5 + MS-TCN++** | **0.755 (0.727 to 0.780)** | **0.487** | **0.733** |
 
 All results reported in the paper, with links to the tables they come from, are in
-[`results/RESULTS.md`](results/RESULTS.md).
+[`results/README.md`](results/README.md).
 
 > **Trained model weights will be released later.** The weights of the models trained in this
-> study (HARNet5 and HARNet5 + MS-TCN++, one model pair for each of the 48 leave-one-subject-out
-> folds) are not yet available in this repository. They will be published later as a GitHub
-> release asset. The analysis code, configurations and result tables do not depend on them;
-> only the inference script in `inference/` needs them.
+> study (HARNet5, HARNet5 + MS-TCN++ and MS-TCN++ on raw acceleration for each of the 48
+> leave-one-subject-out folds, and one MonoSelfPAB model) are not yet available in this
+> repository. They will be published later as a GitHub release asset. The analysis code,
+> configurations and result tables do not depend on them; only the activity segmenter in `app/`
+> and the inference script in `inference/` need them.
 
 ## Contents
 
@@ -39,7 +40,7 @@ All results reported in the paper, with links to the tables they come from, are 
 configs/          settings of each experiment (one YAML file per experiment)
 src/toddler_ar/   shared library: resampling, labels, features, splits, models, metrics
 scripts/          numbered analysis scripts, run in the order given below
-results/          aggregate result tables and RESULTS.md
+results/          aggregate result tables and their summary (README.md)
 paper_tools/      scripts that draw manuscript figures
 tools/            helper tools (reference data, statistics from the supporting data,
                   results summary, export of trained weights)
@@ -51,6 +52,44 @@ tests/            unit tests
 third_party/      where upstream repositories are placed (not included)
 weights/          where the trained weights will be placed once released (not included)
 ```
+
+## Running the activity segmenter
+
+The activity segmenter in [`app/`](app/README.md) is a local app for researchers. It reads raw
+accelerometer recordings (ActiGraph `.gt3x`, ActiLife RAW `.csv`, other `.csv`/`.txt` files
+with X, Y and Z columns, Excel or `.npy`), labels every 0.5 s as CARRIED, SED, LPA or MVPA,
+and shows a color-coded timeline, the time spent in each group and downloadable results. It
+combines three of the study's temporal models (HARNet5 + MS-TCN++, MS-TCN++ on raw
+acceleration and MonoSelfPAB). Everything runs on your computer; recordings are not uploaded.
+
+It needs Python 3.10–3.12, git and the trained weights (to be released later; see
+[`weights/README.md`](weights/README.md)).
+
+```bash
+conda create -n toddler-ar python=3.11 -y
+conda activate toddler-ar
+git clone https://github.com/mdzh10/Toddler-AR
+cd Toddler-AR
+pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu   # or .../whl/cu118 for an NVIDIA GPU
+pip install -r requirements.txt -r app/requirements.txt
+# put the weight .zip file(s) in weights/ (or unzip all parts directly into weights/), then:
+python app/launch.py
+```
+
+The first start unpacks the weights and downloads the HARNet5 architecture code; later starts
+skip this. The app then opens in the browser at <http://localhost:8501>: add one or more
+recordings in the sidebar, check the settings it read from each file and press **Segment
+recordings**. Press Ctrl+C in the terminal to stop it. The recordings must hold the raw
+acceleration; activity-count (epoch) files cannot be segmented.
+
+To process many recordings without the browser:
+
+```bash
+python app/segment_files.py --input path/to/recordings/ --output results/
+```
+
+[`app/README.md`](app/README.md) describes the supported files, the outputs, how the models
+were chosen and how they performed, and troubleshooting.
 
 ## Pretrained models
 
@@ -87,7 +126,7 @@ python tools/build_results_summary.py
 ```
 
 The first command writes `results/supporting_data_statistics/`; the second rebuilds
-`results/RESULTS.md` from all tables in `results/`.
+`results/README.md` from all tables in `results/`.
 
 The figures that summarize results can also be drawn without the study data, from the
 supporting information and `results/`:
@@ -333,7 +372,7 @@ above reproduce the models from the study data.
 ```bash
 git clone https://github.com/OxWearables/ssl-wearables third_party/ssl-wearables
 git -C third_party/ssl-wearables checkout 150550ea5d41800229c95e36f88f5bf0d2e7cf04
-# after the release: download and unzip the weights into weights/ (see weights/README.md), then:
+# after the release: unzip all parts of the weights directly into weights/ (see weights/README.md), then:
 python inference/predict.py --input my_recording.csv --sampling-rate 100 --output predictions/my_recording
 ```
 

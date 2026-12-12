@@ -64,13 +64,11 @@ with Standard; most laptops are faster, and an NVIDIA GPU is much faster.
    conda activate toddler-ar
    ```
 
-2. **The code and the HARNet5 architecture:**
+2. **The code** (needs [git](https://git-scm.com/downloads)):
 
    ```bash
    git clone https://github.com/mdzh10/Toddler-AR
    cd Toddler-AR
-   git clone https://github.com/OxWearables/ssl-wearables third_party/ssl-wearables
-   git -C third_party/ssl-wearables checkout 150550ea5d41800229c95e36f88f5bf0d2e7cf04
    ```
 
 3. **Packages:**
@@ -80,8 +78,11 @@ with Standard; most laptops are faster, and an NVIDIA GPU is much faster.
    pip install -r requirements.txt -r app/requirements.txt
    ```
 
-4. **The trained weights** (once released): download them and unzip into `weights/`, so that
-   `weights/manifest.json` exists. See [`../weights/README.md`](../weights/README.md).
+4. **The trained weights** (once released): put the downloaded `.zip` file(s) in the `weights/`
+   folder; the app unpacks them on its first start. You can also unzip all parts yourself,
+   directly into `weights/` (not into a subfolder per zip file), so that `weights/manifest.json`
+   and `weights/fold_01/` … `weights/fold_48/` exist; the zip files can then be deleted.
+   See [`../weights/README.md`](../weights/README.md).
 
 ## Start the app
 
@@ -91,8 +92,19 @@ cd Toddler-AR
 python app/launch.py
 ```
 
-Your browser opens at <http://localhost:8501>. To stop the app, close the browser tab and press
+The first start also prepares the installation, which takes a minute or two. Later starts skip
+these steps:
+
+- it unpacks the weight archives in `weights/` (all parts must be there), unless the weights are
+  already unpacked;
+- it downloads the HARNet5 architecture code ([OxWearables/ssl-wearables](https://github.com/OxWearables/ssl-wearables),
+  at the commit the paper used) into `third_party/ssl-wearables`.
+
+Your browser then opens at <http://localhost:8501>. To stop the app, close the browser tab and press
 Ctrl+C in the terminal.
+
+Without git, download ssl-wearables at commit `150550ea5d41800229c95e36f88f5bf0d2e7cf04` by hand
+and put it in `third_party/ssl-wearables`, so that `third_party/ssl-wearables/sslearning` exists.
 
 ## Using it
 
@@ -105,6 +117,10 @@ Ctrl+C in the terminal.
    | Other `.csv` or `.txt` | X, Y, Z columns by name; sampling rate and start time from a time column, if there is one |
    | Excel `.xlsx` / `.xls` | as for `.csv`; Excel holds at most about 1 million rows (about 2.9 h at 100 Hz) |
    | NumPy `.npy` | an array of shape (N, 3) |
+
+   The files must hold the **raw acceleration** (X, Y and Z, many samples per second), as the
+   models were trained on it. Activity-count (epoch) files, such as ActiLife's 15-s or 60-s epoch
+   exports, cannot be segmented; the app recognizes and refuses them.
 
 2. **Check the settings** of each file. Anything the app could not read from the file is marked:
    choose the X, Y and Z columns, enter the sampling rate, or change the units (acceleration in g
@@ -144,6 +160,8 @@ python app/segment_files.py --input path/to/recordings/ --output results/
 python app/segment_files.py --input child01.gt3x child02.csv --output results/ --quick
 python app/segment_files.py --input data.csv --sampling-rate 100 --columns ax ay az --output results/
 ```
+
+Like the app, it unpacks the weights and downloads the HARNet5 code the first time it runs.
 
 ## How it works
 
@@ -218,7 +236,7 @@ runs once.
 
 ```
 app/
-├── launch.py              starts the app (localhost only)
+├── launch.py              prepares the installation, then starts the app (localhost only)
 ├── streamlit_app.py       the user interface
 ├── segment_files.py       command-line batch processing
 ├── model_config.json      the recommended model and comparison models
@@ -226,6 +244,7 @@ app/
 │   ├── readers.py         .gt3x, ActiLife .csv, other .csv/.txt, Excel and .npy readers
 │   ├── quality.py         data checks
 │   ├── engine.py          applies the trained models (uses inference/predict.py)
+│   ├── setup_local.py     first-start checks: packages, weight archives, HARNet5 code
 │   ├── summary.py         bouts, totals, minute summaries
 │   ├── plots.py           interactive figures
 │   ├── report.py          downloads and the HTML report
@@ -244,10 +263,11 @@ Run the tests with `pytest app/tests`. The engine test needs the weights; the `.
 
 ## Troubleshooting
 
-- **"The trained model weights were not found"**: the weights are not released yet, or
-  `weights/manifest.json` is missing. Set `TODDLER_AR_WEIGHTS` to use another folder.
-- **"HARNet5 architecture code was not found"**: clone ssl-wearables into
-  `third_party/ssl-wearables` (step 2 of the installation). Set `TODDLER_AR_UPSTREAM` to use another folder.
+- **"The trained model weights were not found"**: the weights are not released yet, or the
+  `.zip` files are not in `weights/`, or a part is missing (the terminal says which). Start the app
+  with `python app/launch.py`, which unpacks them. Set `TODDLER_AR_WEIGHTS` to use another folder.
+- **"HARNet5 architecture code was not found"**: `python app/launch.py` downloads it when git is
+  installed; otherwise see [Start the app](#start-the-app). Set `TODDLER_AR_UPSTREAM` to use another folder.
 - **`.gt3x` files are not accepted**: install `pygt3x` (`pip install pygt3x`; it supports
   Python 3.10–3.13), or export the recording from ActiLife as a RAW `.csv` file.
 - **Large files**: the upload limit is 2 GB per file; for very long recordings, use the command line.

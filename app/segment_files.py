@@ -22,7 +22,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from toddler_segmenter import engine, readers  # noqa: E402
+from toddler_segmenter import engine, readers, setup_local  # noqa: E402
 from toddler_segmenter.report import Result  # noqa: E402
 
 
@@ -54,6 +54,9 @@ def main() -> None:
     files = collect(args.input)
     if not files:
         raise SystemExit("No recordings found.")
+    status = setup_local.prepare(args.weights, args.upstream)
+    if not all(status.values()):
+        raise SystemExit("Fix the items above first (see app/README.md).")
     bank = engine.ModelBank(args.weights, args.upstream, device=args.device)
     args.output.mkdir(parents=True, exist_ok=True)
     rows = []
