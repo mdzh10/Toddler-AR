@@ -279,11 +279,9 @@ st.sidebar.subheader("3  Model")
 runnable = available_models()
 default_key = runnable[0] if runnable else config["default"]
 model_key = default_key
-st.sidebar.markdown(f"**{config['models'][default_key]['label']}**")
-st.sidebar.caption(config["models"][default_key]["description"])
 if runnable and default_key != config["default"]:
-    st.sidebar.info(f"The recommended {config['models'][config['default']]['label'].lower()} needs model weights that "
-                    "are not in the weights folder, so this model is used instead.")
+    st.sidebar.info("The recommended model needs model weights that are not in the weights folder, so a simpler "
+                    "model is used instead.")
 with st.sidebar.expander("Advanced"):
     speed = st.radio("Speed", ["Standard", "Quick"], horizontal=True,
                      help="Standard averages the models of all 48 study folds (each trained with one child left "
@@ -311,7 +309,7 @@ if run:
         share = 1 / len(ready_files)
 
         def progress(fraction, message, number=number, name=upload.name):
-            bar.progress(min(1.0, (number + fraction) * share), text=f"{name}: {message}")
+            bar.progress(min(1.0, (number + fraction) * share), text=f"{name}: classifying")
 
         try:
             bar.progress(number * share, text=f"{upload.name}: reading")
@@ -340,9 +338,7 @@ if not results:
     st.title("Toddler Activity Recognition")
     st.markdown(
         "Upload raw accelerometer recordings from a **hip-worn ActiGraph** and the tool divides the whole signal "
-        "into four activity groups, every 0.5 s. It combines three models trained on video-annotated free play "
-        "of 48 toddlers: pretrained HARNet5 followed by MS-TCN++ (the best model of our study), MonoSelfPAB, "
-        "and MS-TCN++ on raw acceleration.")
+        "into four activity groups, every 0.5 s.")
     if not ok:
         st.warning(problem)
     st.subheader("The four activity groups")
@@ -366,10 +362,7 @@ if not results:
         st.markdown(
             "- ActiGraph wGT3X-BT on the **hip**, recording at 100 Hz\n"
             "- Toddlers enrolled at **10–15 months** of age\n"
-            "- Supervised **free play** sessions of about 20 minutes\n"
-            "- In leave-one-child-out validation the combined model reached a mean macro-F1 of 0.778 "
-            "(per-group F1 0.77–0.79) and estimated the time in each group with a mean absolute error of "
-            "0.75 min per group in sessions of about 20 minutes.\n\n"
+            "- Supervised **free play** sessions of about 20 minutes\n\n"
             "Sleep, non-wear, car seats and strollers were not part of the training data, and other ages, "
             "devices or wear sites have not been tested.")
     st.stop()
@@ -398,8 +391,7 @@ st.title(recording.name)
 meta = [f"Start {start:%Y-%m-%d %H:%M:%S}" if start is not None else "Start time unknown",
         f"{result.overview['recording_minutes']:.1f} min recorded",
         f"{result.overview['classified_minutes']:.1f} min classified",
-        f"{recording.sampling_rate:g} Hz",
-        f"{segmentation.model_label} · average of {segmentation.fold_count} models"]
+        f"{recording.sampling_rate:g} Hz"]
 st.markdown(f"<div class='meta'>{' · '.join(meta)}</div>", unsafe_allow_html=True)
 warnings = [c for c in result.checks if c.level in ("warn", "error")]
 if warnings:
