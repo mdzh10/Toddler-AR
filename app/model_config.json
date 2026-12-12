@@ -1,15 +1,23 @@
 {
-  "default": "paper",
+  "default": "ensemble",
   "models": {
+    "ensemble": {
+      "label": "Ensemble of three temporal models",
+      "members": {"harnet5_mstcnpp": 1.0, "monoselfpab": 1.0, "raw_mstcnpp": 1.0},
+      "combiner": "geometric",
+      "description": "Geometric mean of HARNet5 + MS-TCN++, MonoSelfPAB and MS-TCN++ on raw acceleration. In leave-one-child-out validation: mean child macro-F1 0.778 (paper model 0.755) and segment F1@50 0.534 (0.487), with the same duration accuracy."
+    },
     "paper": {
-      "label": "HARNet5 + MS-TCN++",
+      "label": "HARNet5 + MS-TCN++ (paper)",
       "members": {"harnet5_mstcnpp": 1.0},
-      "description": "The best model in the paper: pretrained HARNet5 followed by MS-TCN++ (mean child macro-F1 0.755 in leave-one-subject-out validation)."
+      "combiner": "mean",
+      "description": "The best single model in the paper: pretrained HARNet5 followed by MS-TCN++ (mean child macro-F1 0.755 in leave-one-subject-out validation)."
     },
     "harnet5": {
       "label": "HARNet5 (window classifier)",
       "members": {"harnet5": 1.0},
-      "description": "Pretrained HARNet5 without the temporal model (mean child macro-F1 0.740). Shown for comparison only."
+      "combiner": "mean",
+      "description": "Pretrained HARNet5 without a temporal model (mean child macro-F1 0.740). For comparison only."
     }
   }
 }

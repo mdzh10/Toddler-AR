@@ -119,3 +119,13 @@ def test_unsupported_suffix(tmp_path):
     path.write_text("{}")
     with pytest.raises(readers.FileReadError):
         readers.inspect_file(path)
+
+
+def test_orientation_check():
+    upright = np.tile([-0.3, -0.85, 0.4], (3000, 1))
+    upside_down = upright * np.array([1, -1, 1])
+    level = {}
+    for name, x in (("upright", upright), ("upside_down", upside_down)):
+        rec = readers.Recording(name, x, 100.0, None, "npy", np.ones(len(x), bool))
+        level[name] = [c.level for c in quality.check_recording(rec) if "orientation" in c.title.lower()][0]
+    assert level == {"upright": "ok", "upside_down": "warn"}

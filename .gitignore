@@ -45,3 +45,6 @@ Growth-Data.csv
 Thumbs.db
 .vscode/
 .idea/
+
+# aggregate results of the ensemble selection
+!app/model_selection/results/*.csv

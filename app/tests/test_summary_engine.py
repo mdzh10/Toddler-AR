@@ -69,3 +69,58 @@ def test_engine_matches_inference_script():
                     torch.device("cpu"), 10**9, 256, False)
     np.testing.assert_allclose(seg.predictions[[f"prob_{g}" for g in GROUPS]].to_numpy(), ref, atol=1e-6)
     np.testing.assert_allclose(seg.predictions["time_s"].to_numpy(), c / 50)
+
+
+def test_combine_geometric_and_mean():
+    from toddler_segmenter.engine import combine
+    a = np.array([[0.7, 0.1, 0.1, 0.1], [0.25, 0.25, 0.25, 0.25]])
+    b = np.array([[0.4, 0.4, 0.1, 0.1], [0.1, 0.6, 0.2, 0.1]])
+    mean = combine({"a": a, "b": b}, {"a": 1.0, "b": 1.0}, "mean")
+    np.testing.assert_allclose(mean, (a + b) / 2)
+    geo = combine({"a": a, "b": b}, {"a": 1.0, "b": 1.0}, "geometric")
+    expected = np.sqrt(a * b)
+    np.testing.assert_allclose(geo, expected / expected.sum(1, keepdims=True))
+
+
+def test_mono_chunks_cover_every_token():
+    from toddler_segmenter.engine import mono_chunk_starts
+    for length in (5, 119, 120, 500, 2391):
+        cover = np.zeros(length, int)
+        for s in mono_chunk_starts(length, 119, 60):
+            cover[s:s + 119] += 1
+        assert (cover > 0).all()
+
+
+def test_official_stft_matches_script_37():
+    from toddler_segmenter.engine import official_stft
+    rng = np.random.default_rng(1)
+    x = rng.normal(0, 0.3, (25 * 41, 3)).astype(np.float32)
+    tokens = official_stft(x)
+    assert tokens.shape == (40, 78)
+    # first token: |FFT| of the Hann-windowed first 50 samples, axis by axis
+    import torch
+    w = torch.hann_window(50).numpy()
+    manual = np.concatenate([np.abs(np.fft.rfft(x[:50, axis] * w)) for axis in range(3)])
+    np.testing.assert_allclose(tokens[0].reshape(3, 26).ravel(), manual, rtol=1e-4, atol=1e-5)
+
+
+def test_raw_chunking_reads_each_centre_once():
+    import torch
+    from toddler_segmenter.engine import raw_mstcnpp_probabilities
+
+    class Echo(torch.nn.Module):  # returns logits that encode the input position
+        def forward(self, x):
+            n = x.shape[-1]
+            logits = torch.zeros(x.shape[0], 4, n)
+            logits[:, 0] = x[:, 0] * 10
+            return [logits]
+
+    n = 20000
+    signal = np.zeros((n, 3), np.float32)
+    signal[:, 0] = np.linspace(-1, 1, n)
+    centres = np.arange(125, n - 125, 25)
+    out = raw_mstcnpp_probabilities(Echo(), signal, centres, np.zeros(3), np.ones(3), 8192, 4096,
+                                    torch.device("cpu"))
+    assert np.isfinite(out).all()
+    # probability of class 0 must increase with position (each centre read at its own sample)
+    assert (np.diff(out[:, 0]) >= -1e-6).all()

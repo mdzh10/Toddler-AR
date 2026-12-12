@@ -1,7 +1,7 @@
 # Toddler activity segmenter
 
 A local app that divides a raw hip-worn accelerometer recording of a toddler into four activity
-groups, every 0.5 s, using the models from the Toddler-AR study:
+groups, every 0.5 s, using an ensemble of three models from the Toddler-AR study:
 
 | Group | Meaning | Includes |
 |---|---|---|
@@ -34,11 +34,12 @@ and recordings are never uploaded anywhere.
 
 ## What the model was built for
 
-The model was developed on 48 toddlers enrolled at 10–15 months of age, wearing an ActiGraph
+The models were developed on 48 toddlers enrolled at 10–15 months of age, wearing an ActiGraph
 wGT3X-BT on the hip (100 Hz, ±6 g), during video-annotated free play sessions of about 20 minutes.
-In leave-one-child-out validation it reached a mean child macro-F1 of 0.755 (95% CI 0.727–0.780),
-with F1 of 0.74–0.76 for each group, and a mean absolute error of 0.73 min per group in the time
-spent in each group.
+In leave-one-child-out validation the ensemble reached a mean child macro-F1 of 0.778
+(95% CI 0.744–0.798), with F1 of 0.77–0.79 for each group, and a mean absolute error of 0.75 min per
+group in the time spent in each group (see [Choice of model](#choice-of-model)). The paper's best
+single model, HARNet5 + MS-TCN++, reached 0.755 and can be chosen instead.
 
 Keep in mind:
 
@@ -51,8 +52,9 @@ Keep in mind:
 
 ## Install
 
-You need Python 3.10–3.12 (3.11 recommended) and about 3 GB of disk space. A GPU is optional;
-on an ordinary laptop a 20-minute recording takes about a minute with the Quick setting.
+You need Python 3.10–3.12 (3.11 recommended) and about 4 GB of disk space. A GPU is optional: on
+a 2-core processor a 20-minute recording took about 1 minute with the Quick setting and 5 minutes
+with Standard; most laptops are faster, and an NVIDIA GPU is much faster.
 
 1. **Python.** If you don't have it, install [Miniconda](https://docs.conda.io/en/latest/miniconda.html),
    open the *Anaconda Prompt* (Windows) or a terminal (macOS, Linux) and run:
@@ -111,8 +113,9 @@ Ctrl+C in the terminal.
 
 Under **Advanced** you can choose:
 
-- **Speed:** *Standard* averages all 48 models from the study (one model was trained with each
-  child left out); *Quick* averages 8 of them and is about 6 times faster.
+- **Speed:** *Standard* averages the models of all 48 study folds (each trained with one child
+  left out); *Quick* averages 8 of them and is about 5 times faster. On three study recordings the
+  two agreed at 98.9–99.7% of timestamps, and the minutes per group differed by at most 0.08 min.
 - **Run on:** the processor or an NVIDIA GPU.
 - **Model:** the recommended model, or a comparison model.
 
@@ -144,23 +147,72 @@ python app/segment_files.py --input data.csv --sampling-rate 100 --columns ax ay
 
 ## How it works
 
-The app uses the same preprocessing and model code as the paper (`inference/predict.py`), with
-no changes:
+Each continuous stretch of data is resampled to 50 Hz with the anti-aliasing filter used for the
+training data. The three models then work as in the paper, with the paper's code and weights:
 
-1. Each continuous stretch of data is resampled to 50 Hz with the anti-aliasing filter used for
-   the training data, and every axis is clipped to ±3 g.
-2. A 5-s window is taken every 0.5 s. The fine-tuned HARNet5 network turns each window into a
-   512-number summary, and MS-TCN++ labels the whole sequence of summaries, using about 22 s of
-   context on each side.
-3. The four group probabilities from the selected models are averaged; the most probable group
-   is the prediction. No smoothing or other post-processing is applied.
+1. **HARNet5 + MS-TCN++** (`inference/predict.py`): the signal is clipped to ±3 g, a 5-s window is
+   taken every 0.5 s, the fine-tuned HARNet5 network turns each window into a 512-number summary,
+   and MS-TCN++ labels the sequence of summaries using about 22 s of context on each side.
+2. **MS-TCN++ on raw acceleration** (script 149): MS-TCN++ reads the 50-Hz signal itself, using
+   about 25 s of context on each side.
+3. **MonoSelfPAB** (scripts 37, 55 and 63): a short-time Fourier transform turns every 0.5 s of
+   signal into a token, and a transformer encoder pretrained on adult recordings (HUNT4) labels
+   overlapping stretches of about 60 s.
 
-`app/tests/test_summary_engine.py` checks that the app gives exactly the same probabilities as
-`inference/predict.py`.
+The fold models of each method are averaged, the three methods' group probabilities are combined
+by the geometric mean, and the most probable group is the prediction. No smoothing or other
+post-processing is applied.
+
+Checks: `app/tests/test_summary_engine.py` confirms that the app gives exactly the same
+probabilities as `inference/predict.py`. On study recordings, the app's predictions with the
+leave-one-child-out models agree with the paper's saved held-out predictions at 99.7–100% of
+timestamps for HARNet5 + MS-TCN++ and MS-TCN++ on raw acceleration; the small differences come from
+running in full precision on the processor instead of mixed precision on the GPU.
 
 ### Choice of model
 
-*(Filled in after the ensemble evaluation; see `model_selection/`.)*
+The app uses an **ensemble of the paper's three temporal models**: HARNet5 + MS-TCN++ (the paper's
+best model), MonoSelfPAB and MS-TCN++ on raw acceleration. Their group probabilities are combined
+by the geometric mean. The ensemble was chosen on the paper's saved leave-one-child-out predictions,
+which come only from models that never saw the child being predicted, and scored exactly as in the
+paper (same 110,582 timestamps, every child weighted equally):
+
+| | HARNet5 + MS-TCN++ (paper) | Ensemble | Difference (95% CI) |
+|---|---|---|---|
+| Macro-F1 | 0.755 | 0.778 | +0.023 (0.015 to 0.032); higher for 43 of 48 children |
+| Accuracy | 0.790 | 0.810 | +0.020 (0.014 to 0.025) |
+| Segment F1@50 | 0.487 | 0.534 | +0.047 (0.032 to 0.064) |
+| Edit score | 66.9 | 69.9 | +3.1 (1.5 to 4.9) |
+| Duration MAE, min per group | 0.733 | 0.748 | +0.015 (−0.032 to 0.063) |
+
+F1 rose for every group (CARRIED 0.763 to 0.786, SED 0.751 to 0.779, LPA 0.758 to 0.777, MVPA
+0.743 to 0.766); the error in the time spent in each group did not change meaningfully.
+
+How it was chosen (all scripts and aggregate results are in [`model_selection/`](model_selection)):
+
+1. `evaluate_ensembles.py` tested six ensembles fixed in advance (equal-weight arithmetic means)
+   against a rule written before seeing the results. The three-model arithmetic mean had the highest
+   macro-F1 (0.773) but its duration MAE was slightly higher (0.786), so the rule chose
+   HARNet5 + MS-TCN++ with MonoSelfPAB (macro-F1 0.769, MAE 0.723).
+2. `search_ensembles.py` then searched every subset of the eight configurations, combined by the
+   arithmetic or the geometric mean, and weighted means. Because picking the best of hundreds of
+   ensembles on the same children is optimistic, the whole search was repeated 48 times without one
+   child and the pick scored on that child. This honest estimate of "search, then use the winner" was
+   macro-F1 0.778 (+0.023), the same as the winner's own score, and 46 of the 48 searches picked the
+   same ensemble (the three temporal models plus random forest, geometric mean). Weighted means did
+   worse (0.773).
+3. Random forest added 0.0005 macro-F1 but lowered segment F1@50 and raised the duration error, and
+   it would need the 183-feature pipeline, so the app uses the three temporal models alone
+   (`compare_chosen.py` gives the table above).
+
+The ensemble is not part of the submitted paper. Its estimate is as honest as the paper's own
+(nested selection, held-out children only), but it has not been tested on new children.
+
+**Weights.** HARNet5 + MS-TCN++ and MS-TCN++ on raw acceleration use the 48 leave-one-child-out
+models of the paper, averaged. The paper's MonoSelfPAB fold models were not kept, so the app's
+MonoSelfPAB is one model fitted on all 48 children with the paper's recipe
+(`train_monoselfpab_release.py`). Quick mode averages 8 of the 48 fold models; MonoSelfPAB always
+runs once.
 
 ## For developers
 

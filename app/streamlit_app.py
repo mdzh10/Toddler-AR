@@ -8,6 +8,7 @@ sent anywhere else.
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sys
 import tempfile
@@ -68,6 +69,14 @@ def with_temp_file(upload, action):
 @st.cache_data(show_spinner=False, max_entries=64)
 def inspect_upload(key: str, _upload) -> readers.FileInfo:
     return with_temp_file(_upload, lambda path: readers.inspect_file(path, _upload.name))
+
+
+def available_models() -> list[str]:
+    try:
+        manifest = json.loads((WEIGHTS / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return engine.models_for(engine.members_in_manifest(manifest))
 
 
 def models_available() -> tuple[bool, str]:
@@ -168,20 +177,22 @@ if uploads:
         file_settings[key] = (upload, info, options, not missing)
 
 st.sidebar.subheader("3  Model")
-default_key = config["default"]
+runnable = available_models()
+default_key = runnable[0] if runnable else config["default"]
 model_key = default_key
 st.sidebar.markdown(f"**{config['models'][default_key]['label']}**")
 st.sidebar.caption(config["models"][default_key]["description"])
+if runnable and default_key != config["default"]:
+    st.sidebar.info(f"The recommended {config['models'][config['default']]['label'].lower()} needs model weights that "
+                    "are not in the weights folder, so this model is used instead.")
 with st.sidebar.expander("Advanced"):
     speed = st.radio("Speed", ["Standard", "Quick"], horizontal=True,
-                     help="Standard averages all 48 models from the study (one per left-out child); "
-                          f"Quick averages {QUICK_MODELS} of them and is about 6 times faster.")
+                     help="Standard averages the models of all 48 study folds (each trained with one child left "
+                          f"out); Quick averages {QUICK_MODELS} of them and is several times faster.")
     device = st.selectbox("Run on", ["auto", "cpu", "cuda"], help="'auto' uses an NVIDIA GPU when one is available.")
-    others = [k for k in config["models"] if k != default_key]
-    if others:
-        compare = st.selectbox("Model", [default_key] + others, format_func=lambda k: config["models"][k]["label"],
-                               help="Other models are for comparison; the first one is recommended.")
-        model_key = compare
+    if len(runnable) > 1:
+        model_key = st.selectbox("Model", runnable, format_func=lambda k: config["models"][k]["label"],
+                                 help="The first model is recommended; the others are for comparison.")
 
 ok, problem = models_available()
 ready_files = [v for v in file_settings.values() if v[3]]
@@ -224,8 +235,9 @@ if not results:
     st.title("Toddler activity segmenter")
     st.markdown(
         "Upload raw accelerometer recordings from a **hip-worn ActiGraph** and the tool divides the whole signal "
-        "into four activity groups, every 0.5 s. It uses the best model from our study of 48 toddlers "
-        "(pretrained HARNet5 followed by MS-TCN++), trained on video-annotated free play.")
+        "into four activity groups, every 0.5 s. It combines three models trained on video-annotated free play "
+        "of 48 toddlers: pretrained HARNet5 followed by MS-TCN++ (the best model of our study), MonoSelfPAB, "
+        "and MS-TCN++ on raw acceleration.")
     if not ok:
         st.warning(problem)
     st.subheader("The four activity groups")
@@ -248,8 +260,9 @@ if not results:
             "- ActiGraph wGT3X-BT on the **hip**, recording at 100 Hz\n"
             "- Toddlers enrolled at **10–15 months** of age\n"
             "- Supervised **free play** sessions of about 20 minutes\n"
-            "- In leave-one-child-out validation the model reached a mean macro-F1 of 0.755 "
-            "(per-group F1 0.74–0.76).\n\n"
+            "- In leave-one-child-out validation the combined model reached a mean macro-F1 of 0.778 "
+            "(per-group F1 0.77–0.79) and estimated the time in each group with a mean absolute error of "
+            "0.75 min per group in sessions of about 20 minutes.\n\n"
             "Sleep, non-wear, car seats and strollers were not part of the training data, and other ages, "
             "devices or wear sites have not been tested.")
     st.stop()

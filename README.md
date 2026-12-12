@@ -321,28 +321,6 @@ Children are labeled with the pseudonyms of the supporting data (P01–P48).
 Outputs are written to the experiment folders; `results/` holds the aggregate tables under the
 same names.
 
-### Reproducibility notes
-
-- Random seeds are fixed in the configurations and scripts, and cuDNN runs in deterministic
-  mode, but GPU training can still differ slightly across hardware, drivers and library
-  versions. The validation scripts (60c, 61c, 62b, 68b) check each experiment's outputs
-  independently.
-- Bootstrap intervals use 10,000 child resamples. Script 140 reuses the published intervals of
-  the primary summary instead of redrawing them; all other intervals are drawn by the script
-  that reports them.
-- The error analyses (74, 80) were originally run together with exploratory models that are not
-  reported in the paper. For the public code release they were restricted to the paper's configurations;
-  because the bootstrap intervals share one random stream across models, the draws of the
-  removed model that preceded scratch HARNet5 are replayed (`REPLAY_AFTER` in
-  `src/toddler_ar/error_analysis4.py`), so every reported value is reproduced unchanged.
-- Scripts 75 and 151b were written for the public code release: the CARRIED agreement and the
-  further results of MS-TCN++ on raw acceleration were computed during the analysis without a
-  standalone script. Both read saved predictions only, and their outputs match the published
-  values.
-- Scripts 09, 10, 29, 30, 37 and 55 come from development experiments; the LOSO scripts import
-  their training and inference functions, so they are included, but they are not run on their
-  own for the paper.
-
 ## Applying the trained models to a new recording
 
 For a point-and-click interface, see the activity segmenter in [`app/`](app/README.md); the
@@ -381,26 +359,6 @@ pytest
 
 Tests of the HARNet wrappers are skipped unless `third_party/ssl-wearables` is present; two
 checks of study outputs are skipped without the restricted data.
-
-## Changes from the analysis code used for the paper
-
-Model code, training settings and evaluation are unchanged. For the public code release:
-
-- upstream paths point to `third_party/`;
-- the participant ID used as the default example subject in `11_prepare_tal_adapter.py` was
-  removed (`--subject` is now required);
-- `57_prepare_four_group_data.py` gained `--timeline-only` (its default run also rebuilds
-  annotation files for a development experiment that is not part of this repository);
-- the error analyses 74 and 80 were restricted to the reported configurations, as described
-  above, and 74 no longer selects example cases for an internal report;
-- the folders of the published reference values (`TODDLER_AR_REFERENCE`) and of the annotation
-  exports (`TODDLER_AR_RAW_DATA`) can be set by environment variables;
-- tests that need the study outputs or upstream code skip when those are absent;
-- scripts 75 and 151b and `paper_tools/render_result_figures.py` were added (see the
-  reproducibility notes);
-- the figure tools read the published supporting information, create their output folders and
-  carry the axis and legend labels of the submitted figures (for example "HARNet5 + MS-TCN++"
-  instead of "MS-TCN++", and eight instead of seven configurations in Fig 1).
 
 ## Licence
 

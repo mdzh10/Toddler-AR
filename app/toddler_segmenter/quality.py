@@ -8,9 +8,10 @@ import numpy as np
 
 from .readers import Recording
 
-# Per-axis medians (g) of the 48 study recordings: ActiGraph wGT3X-BT on the hip, X Y Z as
-# exported by ActiLife. Filled in from the study data; used only to warn about unusual orientation.
-STUDY_AXIS_MEDIANS: dict[str, tuple[float, float]] | None = None
+# Range of the per-axis medians (g) of the 48 study recordings (ActiGraph wGT3X-BT on the hip, axes as
+# in the study files): X -0.73 to 0.63, Y -0.96 to 0.01, Z -0.01 to 0.68, each widened by 0.15 g.
+# A recording whose median lies outside gets a warning (e.g. a device worn upside down has Y near +1 g).
+STUDY_AXIS_MEDIANS: dict[str, tuple[float, float]] | None = {"X": (-0.88, 0.78), "Y": (-1.11, 0.16), "Z": (-0.16, 0.83)}
 
 
 @dataclass
