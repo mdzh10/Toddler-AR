@@ -63,6 +63,12 @@ and shows a color-coded timeline, the time spent in each group and downloadable 
 combines three of the study's temporal models (HARNet5 + MS-TCN++, MS-TCN++ on raw
 acceleration and MonoSelfPAB). Everything runs on your computer; recordings are not uploaded.
 
+**Demo video** ([`app/demo/toddler-activity-recognition-demo.mp4`](app/demo/toddler-activity-recognition-demo.mp4)):
+a 7-minute walkthrough of the app with on-screen captions, using two real study
+recordings (a CSV file with video-coded labels and an ActiGraph `.gt3x` file) added together.
+
+[![Demo video of the Toddler Activity Recognition app (7 min 43 s)](app/demo/demo-poster.jpg)](app/demo/toddler-activity-recognition-demo.mp4)
+
 It needs Python 3.10 or 3.11, git and the trained weights (to be released later; see
 [`weights/README.md`](weights/README.md)).
 
