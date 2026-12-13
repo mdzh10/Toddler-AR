@@ -288,7 +288,9 @@ with st.sidebar.expander("Advanced"):
                           f"out); Quick averages {QUICK_MODELS} of them and is several times faster.")
     device = st.selectbox("Run on", ["auto", "cpu", "cuda"], help="'auto' uses an NVIDIA GPU when one is available.")
     if len(runnable) > 1:
-        model_key = st.selectbox("Model", runnable, format_func=lambda k: config["models"][k]["label"],
+        model_key = st.selectbox("Model", runnable,
+                                 format_func=lambda k: "Recommended" if k == config["default"]
+                                 else config["models"][k]["label"],
                                  help="The first model is recommended; the others are for comparison.")
 
 ok, problem = models_available()
