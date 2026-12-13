@@ -414,29 +414,6 @@ Run the tests with `pytest app/tests`. The engine test needs the weights; the `.
 `pygt3x` and the environment variable `PYGT3X_SAMPLE` pointing to
 `tests/resources/ISM_Enabled.gt3x` of the [pygt3x repository](https://github.com/actigraph/pygt3x).
 
-## Troubleshooting
-
-- **"The trained model weights were not found"**: the weights are not released yet, or the
-  `.zip` files are not in `weights/`, or a part is missing (the terminal says which). Start the app
-  with `python app/launch.py`, which unpacks them. Set `TODDLER_AR_WEIGHTS` to use another folder.
-- **"HARNet5 architecture code was not found"**: `python app/launch.py` downloads it when git is
-  installed; otherwise see [Start the app](#start-the-app). Set `TODDLER_AR_UPSTREAM` to use another folder.
-- **`.gt3x` files are not accepted**: install `pygt3x` (`pip install pygt3x`; it supports
-  Python 3.10–3.13), or export the recording from ActiLife as a RAW `.csv` file.
-- **"This looks like an activity-counts (epoch) file"**: the file holds counts per epoch, not raw
-  acceleration. Upload the `.gt3x` file or export RAW data from ActiLife.
-- **"The reference labels … do not overlap the recording"**: the label times and the recording use
-  different clocks or origins. Give the labels in the same time format as the recording (for
-  example clock times when the recording states its start time, or seconds from its start).
-- **"The reference labels give clock times, but the start time of the recording is unknown"**: the
-  recording has no header or time column; give the label times as seconds from the start instead.
-- **"… has no time column and N labels, but the recording has M samples"**: a label file without
-  times needs exactly one label per sample; otherwise add a time column.
-- **Labels "not recognized"**: assign them a group in **Reference labels and their groups** (or
-  leave them out), or rename them to the study's activities.
-- **Large files**: the upload limit is 2 GB per file; for very long recordings, use the command line.
-- **Another program uses port 8501**: `python app/launch.py --server.port 8502`.
-
 ## Licences
 
 The app code is MIT-licensed, like the rest of the repository. The HARNet5 weights it uses are
