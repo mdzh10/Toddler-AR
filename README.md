@@ -134,34 +134,6 @@ HARNet5 from scratch and MS-TCN++ on raw acceleration use no pretrained weights.
 pretrained weights are the starting point for training; the weights of the models trained in
 this study will be released later (see [`weights/README.md`](weights/README.md)).
 
-## Checking the published results without the study data
-
-The child-level results are published with the article as S1–S6 Data, using pseudonymous child
-codes. The paired tests, child-level summaries, evaluation coverage and several duration
-statistics in the paper can be recomputed from them:
-
-```bash
-pip install numpy pandas scipy matplotlib pillow
-python tools/supporting_data_statistics.py --supporting <folder with S1_Data.csv, S4_Data.zip and S6_Data.zip>
-python tools/build_results_summary.py
-```
-
-The first command writes `results/supporting_data_statistics/`; the second rebuilds
-`results/README.md` from all tables in `results/`.
-
-The figures that summarize results can also be drawn without the study data, from the
-supporting information and `results/`:
-
-```bash
-# Fig 5, Fig 6, Fig 8, S1 Fig B and S1 Fig C (needs S1_Data.csv, S2_Data.csv and S4_Data.zip)
-python paper_tools/render_result_figures.py --supporting <supporting folder> --output figures --check
-# Fig 1, Fig 4 and S1 Fig D (needs S1_Data.csv and S6_Data.zip; written to <supporting folder>/figures/)
-python paper_tools/render_seven_configuration_figures.py --paper <supporting folder>
-```
-
-`--check` confirms that S2 Data reproduce the activity summary in
-`results/80_subject_fine_activity_error_analysis/`.
-
 ## Reproducing the analyses from the study data
 
 ### 1. What you need
