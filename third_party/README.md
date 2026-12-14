@@ -14,6 +14,28 @@ MS-TCN++ ([sj-li/MS-TCN2](https://github.com/sj-li/MS-TCN2), commit
 `f423a9e65f4ccb1cd7322eb9f94946a19e787993`) is re-implemented in
 `src/toddler_ar/deep_models.py` and does not need to be cloned.
 
+## Pretrained models
+
+Two configurations start from models pretrained by other groups on large unlabeled adult
+accelerometry datasets. Their weights are published by their authors:
+
+| Model | Pretraining data | Pretrained weights | Used by |
+|---|---|---|---|
+| HARNet5 ([OxWearables/ssl-wearables](https://github.com/OxWearables/ssl-wearables); Yuan et al., 2024) | More than 700,000 person-days of wrist accelerometry from over 100,000 UK Biobank participants, multi-task self-supervised learning | [`model_check_point/mtl_5_best.mdl`](https://github.com/OxWearables/ssl-wearables/blob/150550ea5d41800229c95e36f88f5bf0d2e7cf04/model_check_point/mtl_5_best.mdl) at commit `150550e`; also available with `torch.hub.load("OxWearables/ssl-wearables", "harnet5", class_num=5, pretrained=True)` | HARNet5, pretrained; HARNet5 + MS-TCN++ (scripts 61, 62, 89) |
+| MonoSelfPAB ([ntnu-ai-lab/SelfPAB](https://github.com/ntnu-ai-lab/SelfPAB); Logacjov and Bach, 2024) | Unlabeled accelerometer recordings from the HUNT4 study, self-supervised masked reconstruction | [`params/MonoSelfPAB_upstream/upstream_model.ckpt`](https://github.com/ntnu-ai-lab/SelfPAB/blob/main/params/MonoSelfPAB_upstream/upstream_model.ckpt) (Git LFS) | MonoSelfPAB (script 63) |
+
+HARNet5 from scratch and MS-TCN++ on raw acceleration use no pretrained weights. The pretrained
+weights are the starting point for training; the weights of the models trained in this study will
+be released later (see [`../weights/README.md`](../weights/README.md)).
+
+If you use these pretrained weights, cite their original publications:
+
+* Yuan H, Chan S, Creagh AP, Tong C, Acquah A, Clifton DA, et al. Self-supervised learning for
+  human activity recognition using 700,000 person-days of wearable data. *npj Digit Med.*
+  2024;7:91.
+* Logacjov A, Bach K. Self-supervised learning with randomized cross-sensor masked
+  reconstruction for human activity recognition. *Eng Appl Artif Intell.* 2024;128:107478.
+
 ## HARNet5
 
 ```bash

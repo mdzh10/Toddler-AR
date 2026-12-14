@@ -24,7 +24,7 @@ pretrained HARNet5 followed by MS-TCN++ (HARNet5 + MS-TCN++).
 | MonoSelfPAB | 0.733 (0.701 to 0.761) | 0.461 | 0.804 |
 | **HARNet5 + MS-TCN++** | **0.755 (0.727 to 0.780)** | **0.487** | **0.733** |
 
-All results reported in the paper, with links to the tables they come from, are in
+All results reported in the paper, with the tables and scripts they come from, are in
 [`results/README.md`](results/README.md).
 
 > **Trained model weights will be released later.** The weights of the models trained in this
@@ -41,7 +41,7 @@ configs/          settings of each experiment (one YAML file per experiment)
 src/toddler_ar/   shared library: resampling, labels, features, splits, models, metrics
 scripts/          numbered analysis scripts, run in the order given below
 results/          aggregate result tables and their summary (README.md)
-paper_tools/      scripts that draw manuscript figures
+paper_tools/      scripts that draw the manuscript figures (README.md)
 tools/            helper tools (reference data, statistics from the supporting data,
                   results summary, export of trained weights)
 inference/        applies the trained models to new recordings (needs the trained weights,
@@ -50,7 +50,8 @@ app/              local app that segments new recordings into the four groups, w
                   color-coded timeline, downloadable results and an optional comparison
                   with observed labels (see app/README.md)
 tests/            unit tests
-third_party/      where upstream repositories are placed (not included)
+third_party/      where upstream repositories are placed (not included), with the pretrained
+                  models the study starts from and how to cite them (README.md)
 weights/          where the trained weights will be placed once released (not included)
 ```
 
@@ -111,28 +112,6 @@ python app/segment_files.py --input child01.csv --reference child01_labels.csv -
 
 [`app/README.md`](app/README.md) describes the input files and labels in detail, the outputs and
 how the model works.
-
-## Pretrained models
-
-Two configurations start from models pretrained by other groups on large unlabeled adult
-accelerometry datasets. Their weights are published by their authors:
-
-| Model | Pretraining data | Pretrained weights | Used by |
-|---|---|---|---|
-| HARNet5 ([OxWearables/ssl-wearables](https://github.com/OxWearables/ssl-wearables); Yuan et al., 2024) | More than 700,000 person-days of wrist accelerometry from over 100,000 UK Biobank participants, multi-task self-supervised learning | [`model_check_point/mtl_5_best.mdl`](https://github.com/OxWearables/ssl-wearables/blob/150550ea5d41800229c95e36f88f5bf0d2e7cf04/model_check_point/mtl_5_best.mdl) at commit `150550e` (SHA-256 `74ffaefbafb467b7253d121ef71fe734ee03bc802ba33c33a6aa1aef7f91de5e`); also available with `torch.hub.load("OxWearables/ssl-wearables", "harnet5", class_num=5, pretrained=True)` | HARNet5, pretrained; HARNet5 + MS-TCN++ (scripts 61, 62, 89) |
-| MonoSelfPAB ([ntnu-ai-lab/SelfPAB](https://github.com/ntnu-ai-lab/SelfPAB); Logacjov and Bach, 2024) | Unlabeled accelerometer recordings from the HUNT4 study, self-supervised masked reconstruction | [`params/MonoSelfPAB_upstream/upstream_model.ckpt`](https://github.com/ntnu-ai-lab/SelfPAB/blob/main/params/MonoSelfPAB_upstream/upstream_model.ckpt) (Git LFS) | MonoSelfPAB (script 63) |
-
-If you use these pretrained weights, cite their original publications:
-
-* Yuan H, Chan S, Creagh AP, Tong C, Acquah A, Clifton DA, et al. Self-supervised learning for
-  human activity recognition using 700,000 person-days of wearable data. *npj Digit Med.*
-  2024;7:91.
-* Logacjov A, Bach K. Self-supervised learning with randomized cross-sensor masked
-  reconstruction for human activity recognition. *Eng Appl Artif Intell.* 2024;128:107478.
-
-HARNet5 from scratch and MS-TCN++ on raw acceleration use no pretrained weights. These
-pretrained weights are the starting point for training; the weights of the models trained in
-this study will be released later (see [`weights/README.md`](weights/README.md)).
 
 ## Reproducing the analyses from the study data
 
@@ -299,59 +278,9 @@ python scripts/96_analyze_rate_sensitivity.py
 Script 74 must run after step B; scripts 75, 80, 88, 140 and 96 read its aligned predictions.
 Script 151b reads the outputs of step 152.
 
-**D. Results summary and figures**
-
-```bash
-python tools/supporting_data_statistics.py --supporting <folder with S1_Data.csv, S4_Data.zip, S6_Data.zip>
-python tools/build_results_summary.py
-```
-
-The scripts in `paper_tools/` draw the manuscript figures:
-
-| Script | Figures | Inputs |
-|---|---|---|
-| `render_methods_figures.py --out <folder>` | Fig 1, Fig 3 | none (schematics) |
-| `render_seven_configuration_figures.py --paper <folder>` | Fig 1, Fig 4, S1 Fig D (saved as `AppendixFigB`) | S1 and S6 Data in `<folder>` |
-| `render_extended_segmentation.py --paper <folder>` | Fig 4 | S6 Data in `<folder>` |
-| `render_result_figures.py --supporting <folder> --output <folder>` | Fig 5, Fig 6, Fig 8, S1 Fig B, S1 Fig C | S1, S2 and S4 Data; `results/74_four_class_loso_error_analysis/` |
-| `render_placement_signals.py --project . --paper <folder>` | Fig 2 | four-group timeline of script 57; the placement drawing `<folder>/assets/figure2_placement.png` (not included) |
-| `render_full_context_signals.py --project . --paper <folder>` | Fig 7, S1 Fig E (saved as `AppendixFigD`) | outputs of scripts 61, 62, 74 and 80; study data |
-
-The other tools write to `<folder>/figures/`. Script 103 draws S1 Fig A
-(`103_reviewer_reporting/AppendixFigE`), and script 88 also draws S1 Fig C from the study outputs
-(`88_revision_validation/duration_agreement`).
-Children are labeled with the pseudonyms of the supporting data (P01–P48).
-
-### 5. Where each result in the paper comes from
-
-| Paper | Produced by | Output |
-|---|---|---|
-| Table 1, annotated activity | 58 | `58_four_class_descriptives/four_class_summary.csv` |
-| Table 2, performance of the eight configurations | 140; 151 for MS-TCN++ on raw acceleration | `140_retained_temporal_evaluation/analysis/model_summary.csv`, `149_raw_mstcnpp_four_class_loso/analysis/model_summary.csv` |
-| Table 3, duration agreement | 88, 140 | `88_revision_validation/duration_class_summary.csv`, `140_retained_temporal_evaluation/analysis/duration_exposure_summary.csv` |
-| Fig 1 (workflow) and Fig 3 (model architectures) | `paper_tools/render_methods_figures.py` | |
-| Fig 2, sensor placement and signals | `paper_tools/render_placement_signals.py` | |
-| Fig 4, segmentation | 140; `paper_tools/render_extended_segmentation.py` | `140_retained_temporal_evaluation/analysis/` |
-| Fig 5, confusions and errors by context | 74; `paper_tools/render_result_figures.py` | `74_four_class_loso_error_analysis/confusion_long.csv`, `context_contrasts.csv` |
-| Errors near group boundaries, in mixed windows and shared by all configurations (Results text) | 74 | `74_four_class_loso_error_analysis/summary.json` |
-| CARRIED as a binary task (kappa and accuracy, Results text) | 75 | `74_four_class_loso_error_analysis/carried_binary_agreement.csv` |
-| Fig 6, the 23 activities | 80; `paper_tools/render_result_figures.py` | `80_subject_fine_activity_error_analysis/activity_summary.csv` (S2 Data) |
-| Fig 7, signal examples | 80; `paper_tools/render_full_context_signals.py` | `80_subject_fine_activity_error_analysis/examples.csv` |
-| Fig 8, child-level performance | 140, 80; `paper_tools/render_result_figures.py` | child-level tables (S1 and S2 Data) |
-| S1 Appendix: settings and selection | `configs/`; 60, 61, 62, 63, 68, 149 | `configs/*.yaml` |
-| S1 Appendix: window selection (Table B, Fig A) | 103 | `103_reviewer_reporting/` |
-| S1 Appendix: class metrics | 74 | `74_four_class_loso_error_analysis/class_metrics.csv` |
-| S1 Appendix: paired comparisons | `tools/supporting_data_statistics.py` (from S1 Data) | `supporting_data_statistics/pairwise_tests.csv` |
-| S1 Appendix: segmentation, timing, bout recovery, exposure | 140 | `140_retained_temporal_evaluation/analysis/` |
-| S1 Appendix: durations of every configuration and Bland–Altman plots (Table I, Fig C) | 88; `paper_tools/render_result_figures.py` | `88_revision_validation/duration_class_summary.csv` (S4 Data) |
-| S1 Appendix: activities and children (Table C, Figs B and D) | 80; `paper_tools/render_result_figures.py`, `paper_tools/render_seven_configuration_figures.py` | `80_subject_fine_activity_error_analysis/activity_summary.csv`; S1 and S2 Data |
-| S1 Appendix: spectral example (Fig E) | 80; `paper_tools/render_full_context_signals.py` | `80_subject_fine_activity_error_analysis/examples.csv` |
-| S1 Appendix: 30 and 50 Hz | 89, 96 | `96_revision_closure/rate_sensitivity/` |
-| S1 Appendix: excluded children | 132 | `132_exclusion_audit/` |
-| S1 Appendix: MS-TCN++ on raw acceleration (Tables M and N, text) | 151, 151b | `149_raw_mstcnpp_four_class_loso/analysis/` |
-
-Outputs are written to the experiment folders; `results/` holds the aggregate tables under the
-same names.
+**D. Results summary and figures.** [`results/README.md`](results/README.md) explains how to
+rebuild the results summary, and [`paper_tools/README.md`](paper_tools/README.md) lists the
+scripts that draw the manuscript figures.
 
 ## Applying the trained models to a new recording
 
