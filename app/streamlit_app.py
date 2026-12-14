@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import dataclasses
 import hashlib
-import json
 import os
 import sys
 import tempfile
@@ -160,14 +159,6 @@ def reference_settings(key: str, upload, info: readers.FileInfo, options: reader
     return ref
 
 
-def available_models() -> list[str]:
-    try:
-        manifest = json.loads((WEIGHTS / "manifest.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return []
-    return engine.models_for(engine.members_in_manifest(manifest))
-
-
 def models_available() -> tuple[bool, str]:
     missing = setup_local.missing_weight_files(WEIGHTS)
     if missing:
@@ -276,22 +267,16 @@ if uploads:
         file_settings[key] = (upload, info, options, not missing, reference_file)
 
 st.sidebar.subheader("3  Model")
-runnable = available_models()
-default_key = runnable[0] if runnable else config["default"]
-model_key = default_key
-if runnable and default_key != config["default"]:
-    st.sidebar.info("The recommended model needs model weights that are not in the weights folder, so a simpler "
-                    "model is used instead.")
+model_key = config["default"]
 with st.sidebar.expander("Advanced"):
     speed = st.radio("Speed", ["Standard", "Quick"], horizontal=True,
                      help="Standard averages the models of all 48 study folds (each trained with one child left "
                           f"out); Quick averages {QUICK_MODELS} of them and is several times faster.")
     device = st.selectbox("Run on", ["auto", "cpu", "cuda"], help="'auto' uses an NVIDIA GPU when one is available.")
-    if len(runnable) > 1:
-        model_key = st.selectbox("Model", runnable,
-                                 format_func=lambda k: "Recommended" if k == config["default"]
-                                 else config["models"][k]["label"],
-                                 help="The first model is recommended; the others are for comparison.")
+    model_key = st.selectbox("Model", engine.model_keys(),
+                             format_func=lambda k: "Recommended" if k == config["default"]
+                             else config["models"][k]["label"],
+                             help="The first model is recommended; the others are for comparison.")
 
 ok, problem = models_available()
 ready_files = [v for v in file_settings.values() if v[3]]

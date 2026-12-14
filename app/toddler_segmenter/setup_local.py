@@ -57,8 +57,6 @@ def missing_weight_files(weights: Path) -> list[str] | None:
     except (OSError, ValueError):
         return None
     entries = [entry for fold in manifest.get("folds", []) for entry in fold.values() if isinstance(entry, dict)]
-    if isinstance(manifest.get("monoselfpab"), dict):
-        entries.append(manifest["monoselfpab"])
     return [entry["file"] for entry in entries if "file" in entry and not (weights / entry["file"]).is_file()]
 
 

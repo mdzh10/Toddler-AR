@@ -41,7 +41,7 @@ def fake_result(recording, reference, flip_every=7):
     frame = pd.DataFrame(np.full((len(centres), 4), 0.25), columns=[f"prob_{g}" for g in GROUPS])
     frame.insert(0, "time_s", centres)
     frame["group"], frame["certainty"] = predicted, 0.6
-    segmentation = engine.Segmentation(frame, "ensemble", "test", 8, "cpu", [(0.0, recording.duration_seconds)], {})
+    segmentation = engine.Segmentation(frame, "harnet5_mstcnpp", "test", 8, "cpu", [(0.0, recording.duration_seconds)])
     return Result(recording, segmentation, reference)
 
 

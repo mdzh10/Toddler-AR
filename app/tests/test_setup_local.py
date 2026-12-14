@@ -9,11 +9,9 @@ MANIFEST = {
     "format": "test",
     "folds": [{"name": "fold_01", "harnet5": {"file": "fold_01/harnet5.pt"}, "mstcnpp": {"file": "fold_01/mstcnpp.pt"}},
               {"name": "fold_02", "harnet5": {"file": "fold_02/harnet5.pt"}, "mstcnpp": {"file": "fold_02/mstcnpp.pt"}}],
-    "monoselfpab": {"file": "monoselfpab.pt"},
 }
 FILES = {
     "manifest.json": json.dumps(MANIFEST),
-    "monoselfpab.pt": "m",
     "fold_01/harnet5.pt": "h1",
     "fold_01/mstcnpp.pt": "t1",
     "fold_02/harnet5.pt": "h2",
@@ -37,9 +35,9 @@ def test_unpacks_all_parts_once(tmp_path):
     assert (tmp_path / "fold_02" / "harnet5.pt").read_text() == "h2"
     assert not (tmp_path / "README_WEIGHTS.txt").exists()
     assert setup_local.missing_weight_files(tmp_path) == []
-    (tmp_path / "monoselfpab.pt").write_text("kept")
+    (tmp_path / "fold_01" / "harnet5.pt").write_text("kept")
     assert setup_local.unpack_weight_archives(tmp_path, log=QUIET)
-    assert (tmp_path / "monoselfpab.pt").read_text() == "kept"  # nothing is unpacked a second time
+    assert (tmp_path / "fold_01" / "harnet5.pt").read_text() == "kept"  # nothing is unpacked a second time
 
 
 def test_unpacked_by_hand_and_archives_deleted(tmp_path):
@@ -51,16 +49,16 @@ def test_unpacked_by_hand_and_archives_deleted(tmp_path):
 
 def test_partly_unpacked_by_hand_is_completed(tmp_path):
     write_parts(tmp_path, 3)
-    for name in ("manifest.json", "monoselfpab.pt"):  # as if only the first part had been unzipped
+    for name in ("manifest.json", "fold_01/harnet5.pt"):  # as if only the first part had been unzipped
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_text(FILES[name])
-    assert len(setup_local.missing_weight_files(tmp_path)) == 4
+    assert len(setup_local.missing_weight_files(tmp_path)) == 3
     assert setup_local.unpack_weight_archives(tmp_path, log=QUIET)
     assert setup_local.missing_weight_files(tmp_path) == []
 
 
 def test_partly_unpacked_without_archives_is_reported(tmp_path):
     (tmp_path / "manifest.json").write_text(FILES["manifest.json"])
-    (tmp_path / "monoselfpab.pt").write_text("m")
     messages = []
     assert not setup_local.unpack_weight_archives(tmp_path, log=messages.append)
     assert "4 of the files" in messages[0]

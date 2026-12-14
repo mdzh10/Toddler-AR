@@ -28,9 +28,9 @@ All results reported in the paper, with links to the tables they come from, are 
 [`results/README.md`](results/README.md).
 
 > **Trained model weights will be released later.** The weights of the models trained in this
-> study (HARNet5, HARNet5 + MS-TCN++ and MS-TCN++ on raw acceleration for each of the 48
-> leave-one-subject-out folds, and one MonoSelfPAB model) are not yet available in this
-> repository. They will be published later as a GitHub release asset. The analysis code,
+> study (HARNet5 and HARNet5 + MS-TCN++, one model pair for each of the 48 leave-one-subject-out
+> folds) are not yet available in this repository. They will be published later as a GitHub
+> release asset. The analysis code,
 > configurations and result tables do not depend on them; only the Toddler Activity Recognition
 > app in `app/` and the inference script in `inference/` need them.
 
@@ -60,8 +60,8 @@ Toddler Activity Recognition, in [`app/`](app/README.md), is a local app for res
 reads raw accelerometer recordings (ActiGraph `.gt3x`, ActiLife RAW `.csv`, other `.csv`/`.txt`
 files with X, Y and Z columns, Excel or `.npy`), labels every 0.5 s as CARRIED, SED, LPA or MVPA,
 and shows a color-coded timeline, the time spent in each group and downloadable results. It
-combines three of the study's temporal models (HARNet5 + MS-TCN++, MS-TCN++ on raw
-acceleration and MonoSelfPAB). Everything runs on your computer; recordings are not uploaded.
+uses the study's best model, HARNet5 + MS-TCN++. Everything runs on your computer; recordings are
+not uploaded.
 
 **Demo video** ([`app/demo/toddler-activity-recognition-demo.mp4`](app/demo/toddler-activity-recognition-demo.mp4)):
 a 7-minute walkthrough of the app with on-screen captions, using two real study
@@ -109,8 +109,8 @@ python app/segment_files.py --input path/to/recordings/ --output results/
 python app/segment_files.py --input child01.csv --reference child01_labels.csv --output results/
 ```
 
-[`app/README.md`](app/README.md) describes the input files and labels in detail, the outputs,
-how the models were chosen and how they performed, and troubleshooting.
+[`app/README.md`](app/README.md) describes the input files and labels in detail, the outputs and
+how the model works.
 
 ## Pretrained models
 

@@ -1,7 +1,7 @@
 # Trained model weights
 
 **The trained weights are not yet available. They will be released later** as a GitHub
-release asset (`toddler-ar-weights-v1.zip`, about 1.3 GB) rather than in git, because the
+release asset (`toddler-ar-weights-v1.zip`, about 0.9 GB) rather than in git, because the
 models are too large for the repository. This page describes the files and how to use them once they are
 released.
 
@@ -22,34 +22,26 @@ unpacked files can be committed by mistake.
 ```
 weights/
 ├── manifest.json          architecture, preprocessing and SHA-256 of every file
-├── monoselfpab.pt         MonoSelfPAB fitted on all 48 children (used by the app's ensemble)
 ├── fold_01/
 │   ├── harnet5.pt         fine-tuned HARNet5 (encoder + classification head)
-│   ├── mstcnpp.pt         MS-TCN++ trained on that HARNet5's embeddings
-│   └── raw_mstcnpp.pt     MS-TCN++ on raw acceleration, with its normalization statistics
+│   └── mstcnpp.pt         MS-TCN++ trained on that HARNet5's embeddings
 ├── fold_02/
 └── ...
 ```
 
 ## What the files are
 
-Each fold holds the final models of one leave-one-subject-out fold of the
-paper, trained on 47 of the 48 children: HARNet5 and MS-TCN++ (Experiments 61
-and 62) and MS-TCN++ on raw acceleration (Experiment 149). The paper's
-leave-one-subject-out MonoSelfPAB models (Experiment 63) were not kept, so
-`monoselfpab.pt` is one model fitted on all 48 children with the paper's recipe
-(`app/model_selection/train_monoselfpab_release.py`); repeating that recipe for
-one fold reproduced the paper's checkpoint byte for byte. The files hold model
-parameters only; participant identifiers and training metadata were removed
-with `tools/export_release_weights.py`, and folds are numbered rather than
-named after participants.
+Each fold is the final model pair from one leave-one-subject-out fold of the
+paper (Experiments 61 and 62): HARNet5 and MS-TCN++, trained on 47 of the 48
+children. The files hold model parameters only; participant identifiers and
+training metadata were removed with `tools/export_release_weights.py`, and
+folds are numbered rather than named after participants.
 
-`inference/predict.py` uses HARNet5 + MS-TCN++ and averages the class
-probabilities of all folds present by default (`--folds` selects a subset). The
-Toddler Activity Recognition app in `app/` combines all three models (see
-`app/README.md`).
-Averaging over folds is an implementation choice for applying the models to new
-recordings; the paper evaluated each fold model only on its own held-out child.
+`inference/predict.py` and the Toddler Activity Recognition app in `app/` use
+HARNet5 + MS-TCN++ and average the class probabilities of all folds present by
+default (`--folds` selects a subset). Averaging over folds is an implementation
+choice for applying the models to new recordings; the paper evaluated each fold
+model only on its own held-out child.
 
 ## Licence
 
@@ -57,14 +49,11 @@ The HARNet5 weights are fine-tuned from the OxWearables ssl-wearables
 checkpoint and will therefore be distributed under the University of Oxford
 Academic Use Licence: non-commercial academic research only, and the same
 conditions apply to anyone who receives them. Copyright © 2022, University of
-Oxford. See `third_party/README.md`. MonoSelfPAB is fine-tuned from the SelfPAB
-checkpoint (MIT licence); MS-TCN++ on raw acceleration uses no pretrained weights.
+Oxford. See `third_party/README.md`.
 
 ## Preparing the release (for the authors)
 
-On the computer holding the Experiment 61, 62 and 149 outputs, after running
-`app/model_selection/train_monoselfpab_release.py` (which writes
-`166_monoselfpab_release/`):
+On the computer holding the Experiment 61 and 62 outputs:
 
 ```bash
 python tools/export_release_weights.py --project-root "<analysis folder>" \

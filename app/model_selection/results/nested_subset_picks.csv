@@ -1,3 +1,0 @@
-ensemble,children
-geometric: RandomForest + MS-TCN++ raw XYZ + MonoSelfPAB + HARNet5+MS-TCN++,46
-geometric: XGBoost + MS-TCN++ raw XYZ + MonoSelfPAB + HARNet5+MS-TCN++,2
